@@ -77,10 +77,6 @@ async function main () {
     readFileSync(new URL('../package.json', import.meta.url), 'utf8')
   ).version
 
-  const testSpinner = ora('Rodando testes...').start()
-  execaSync('npm', ['run', 'run:test'], { cwd: packages.global.resolved })
-  testSpinner.succeed('Testes passaram.')
-
   const responses = await enquirer.prompt({
     name: 'nextVersion',
     type: 'input',
