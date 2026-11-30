@@ -2,3 +2,6 @@
 . "$(dirname "$0")/_/husky.sh"
 
 npm run lint
+
+STAGED=$(git diff --cached --name-only | tr '\n' ' ')
+npx vitest related $STAGED --run --passWithNoTests
