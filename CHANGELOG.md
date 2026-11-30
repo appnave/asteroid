@@ -18,7 +18,11 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 ### BREAKING CHANGES
 - `QasGridGenerator`: `use-empty-result` agora funciona. Campos com lista ou objeto vazio passam a exibir "-" e, com `false`, campos vazios são escondidos.
 
+### Adicionado
+- Testes unitários nos componentes, composables, helpers, mixins e plugins.
+
 ### Corrigido
+- `filterObject` (helper): Corrigido erro ao chamar sem o segundo argumento, que quebrava com `Cannot read properties of undefined`. Adicionado valor padrão `[]` para `models`.
 - `QasBoardGenerator`: 
  - Corrigido o erro sem tratamento no console ao clicar em "Tentar novamente" ou "Ver mais" quando a coluna falha de novo.
  - Removido `console.log` de depuração ao buscar as colunas.
@@ -26,12 +30,15 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 - `QasDateTimeInput`: Corrigida a validação de datas que não existem (ex: `31/04` ou `29/02` em ano não bissexto), que eram salvas como a data seguinte sem aviso. Agora exibe "Data inválida.".
 - `QasDialog`: Corrigido o evento `validate` com `use-form`, que emitia uma Promise no lugar do boolean.
 - `QasDialogFilePreview`: Corrigido o aviso "Erro ao carregar imagem.", que continuava aparecendo ao abrir outra imagem depois de uma falha.
+- `QasDialogFilePreview`: Corrigido o download, que salvava o arquivo como "undefined" por usar um prop inexistente (`fileName`) com o argumento errado no helper. Agora usa o prop `fileName` quando fornecido, ou o nome derivado da URL pelo próprio navegador como fallback.
 - `QasFilters`: Corrigido erro ao abrir ou navegar em uma tela com filtros na URL quando a entidade não tem store (ex: `QasListView` com `use-store` false).
 - `QasFormView`: Corrigida a prop `ignore-keys-in-unsaved-changes`, que não ignorava as chaves ao verificar se havia alterações não salvas.
 - `QasFormView`: Corrigido o evento `delete-success`, que continuava sendo ouvido após o componente ser desmontado.
+- `QasGallery`: Corrigido o `update:modelValue` ao excluir sem `use-object-model`, que emitia lista de objetos `{ url }` em vez da lista de URLs original.
 - `QasGridGenerator`: Corrigida a prop `use-empty-result`, que não tinha efeito. Com `false`, os campos vazios são escondidos. No padrão (`true`), campos com lista ou objeto vazio, que antes eram escondidos, agora aparecem com "-".
 - `QasHeader`: Corrigido o slot `actions`, que não era exibido quando o header não tinha label nem descrição.
 - `QasInfiniteScroll`: Corrigido o `refresh`, que não buscava a lista de novo depois de um erro (ex: ao trocar de aba no histórico da venda).
+- `QasOptionGroup`: Corrigido o `type="checkbox"` (e `toggle`), que não tinha efeito e sempre renderizava radio buttons. A prop `type` agora é repassada ao `QOptionGroup` do Quasar.
 - `QasPasswordStrengthChecker`: Corrigido erro que quebrava o componente quando a senha não atendia nenhum critério (ex: só "ç" ou espaço). Agora exibe "Muito fraco".
 - `QasReportsFilters`: Corrigido o botão "Filtrar", que ficava habilitado quando um filtro obrigatório era limpo.
 - `QasSearchBox` e `QasSelect`: Corrigida a prop `options-to-exclude`, que removia as opções direto do array recebido em `list`/`options`, alterando a lista do componente pai.
@@ -41,6 +48,7 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 - `QasTableGenerator`: Corrigida a limpeza do scroll (observer, gradiente e eventos), que não era executada ao desmontar o componente, inclusive o listener de `resize` quando a tabela não ultrapassava a largura da tela.
 - `QasTableGenerator` e `QasGridGenerator`: Corrigido erro que quebrava o componente quando um campo `select` com `multiple` vinha sem valor.
 - `QasTextTruncate`: Corrigido o dialog, que exibia o HTML do conteúdo como texto (ex: `<b>`, `&amp;`) quando o texto vinha pelo slot.
+- `QasTooltip`: Corrigida a referência compartilhada `activeTooltip`, que não era limpa ao desmontar o componente.
 - `QasTransfer`: Corrigida a quantidade de itens, que não aparecia nos títulos das colunas, e a sincronização com `options` e `v-model`: os selecionados não duplicam mais quando as `options` mudam, e limpar o model por fora limpa as selecionadas.
 - `QasTreeGenerator`: Corrigida a validação de campo obrigatório no nome do ramo, que permitia salvar com o campo vazio.
 - `QasWhatsappLink`: Corrigido o texto da mensagem, que era cortado ao conter caracteres como `#` e `&`.

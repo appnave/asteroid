@@ -244,11 +244,15 @@ function onDelete (image, index) {
 function onDeleteSuccess () {
   normalizedImages.value.splice(imageToBeDestroyed.value.index, 1)
 
-  emit('update:modelValue', normalizedImages.value)
+  const updatedModel = props.useObjectModel
+    ? normalizedImages.value
+    : normalizedImages.value.map(image => image.url)
+
+  emit('update:modelValue', updatedModel)
 
   emit(
     'delete-success',
-    { data: normalizedImages.value, index: imageToBeDestroyed.value.index }
+    { data: updatedModel, index: imageToBeDestroyed.value.index }
   )
 }
 

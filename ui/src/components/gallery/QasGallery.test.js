@@ -107,8 +107,7 @@ describe('QasGallery', () => {
       expect(wrapper.emitted('delete-success')[0][0]).toMatchObject({ index: 0 })
     })
 
-    // Problema listado no documento: sem "use-object-model", o model (lista de URLs) volta como lista de objetos.
-    it.fails('com lista de URLs, ao excluir emite o model ainda como lista de URLs', async () => {
+    it('com lista de URLs, ao excluir emite o model ainda como lista de URLs', async () => {
       const wrapper = await mountGallery({ props: { useDestroy: true, modelValue: ['/a.png', '/b.png'] } })
 
       await destroyImage(wrapper, 0)
