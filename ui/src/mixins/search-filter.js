@@ -181,7 +181,6 @@ export default {
     },
 
     async mx_fetchOptions () {
-      // Valida antes do try, pois dentro dele o erro seria capturado pelo catch e a mensagem nunca apareceria.
       if (!this.entity) this.mx_setMissingPropsMessage('entity')
       if (!this.name) this.mx_setMissingPropsMessage('name')
 
