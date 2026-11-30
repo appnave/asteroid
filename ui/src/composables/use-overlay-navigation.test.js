@@ -37,24 +37,15 @@ beforeEach(async () => {
 })
 
 describe('useOverlayNavigation — callbacks', () => {
-  it('onBackgroundChange registra callback chamado ao triggerBackgroundChange', async () => {
+  it.each([
+    ['onBackgroundChange', 'triggerBackgroundChange'],
+    ['onOverlayChange', 'triggerOverlayChange'],
+  ])('%s registra callback chamado ao %s', async (register, trigger) => {
     const nav = await createNav()
     const cb = vi.fn()
-
-    nav.onBackgroundChange(cb)
-    nav.triggerBackgroundChange({ id: 1 })
-
+    nav[register](cb)
+    nav[trigger]({ id: 1 })
     expect(cb).toHaveBeenCalledWith({ id: 1 })
-  })
-
-  it('onOverlayChange registra callback chamado ao triggerOverlayChange', async () => {
-    const nav = await createNav()
-    const cb = vi.fn()
-
-    nav.onOverlayChange(cb)
-    nav.triggerOverlayChange({ step: 2 })
-
-    expect(cb).toHaveBeenCalledWith({ step: 2 })
   })
 
   it('callbacks de entidades diferentes são isolados', async () => {
@@ -191,21 +182,14 @@ describe('useOverlayNavigation — histórico', () => {
     expect(nav.historyRoute.currentIndex).toBe(1)
   })
 
-  it('goBack não faz nada sem rota anterior', async () => {
+  it('goBack e goForward não fazem nada nos limites', async () => {
     const nav = await createNav()
 
     nav.addRouteToHistory(makeRoute('/a'), makeRoute('/'))
     nav.goBack()
-
     expect(nav.historyRoute.currentIndex).toBe(0)
-  })
 
-  it('goForward não faz nada sem rota posterior', async () => {
-    const nav = await createNav()
-
-    nav.addRouteToHistory(makeRoute('/a'), makeRoute('/'))
     nav.goForward()
-
     expect(nav.historyRoute.currentIndex).toBe(0)
   })
 

@@ -8,15 +8,9 @@ describe('filterObject', () => {
     phone: { label: 'Telefone', value: 3 }
   }
 
-  it('sem models retorna fields intacto', () => {
+  it('sem models (padrão, undefined ou []) retorna fields intacto', () => {
     expect(filterObject(fields)).toBe(fields)
-  })
-
-  it('sem models (undefined) não quebra e retorna fields', () => {
     expect(filterObject(fields, undefined)).toBe(fields)
-  })
-
-  it('com models vazio retorna fields intacto', () => {
     expect(filterObject(fields, [])).toBe(fields)
   })
 

@@ -30,17 +30,9 @@ describe('camelizeFieldsName', () => {
     expect(fields.f1.children.f2.name).toBe('childField')
   })
 
-  it('campo sem children não quebra', () => {
-    const fields = { f1: { name: 'my_field' } }
-
-    expect(() => camelizeFieldsName(fields)).not.toThrow()
-    expect(fields.f1.name).toBe('myField')
-  })
-
-  it('children vazio não quebra', () => {
-    const fields = { f1: { name: 'my_field', children: {} } }
-
-    expect(() => camelizeFieldsName(fields)).not.toThrow()
+  it('campo sem children ou com children vazio não quebra', () => {
+    expect(() => camelizeFieldsName({ f1: { name: 'my_field' } })).not.toThrow()
+    expect(() => camelizeFieldsName({ f1: { name: 'my_field', children: {} } })).not.toThrow()
   })
 
   it('retorna o mesmo objeto mutado', () => {

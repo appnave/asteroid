@@ -24,32 +24,20 @@ async function mountForm ({ routeName = 'HomeEdit', editMode } = {}) {
 }
 
 describe('useForm', () => {
-  describe('mode', () => {
-    it('rota terminando em "Edit" retorna mode "replace" por padrão', async () => {
-      const vm = await mountForm({ routeName: 'HomeEdit' })
-      expect(vm.mode).toBe('replace')
-    })
-
-    it('rota sem "Edit" retorna mode "create"', async () => {
-      const vm = await mountForm({ routeName: 'HomeCreate' })
-      expect(vm.mode).toBe('create')
-    })
-
-    it('editMode "update" é respeitado em rota de edição', async () => {
-      const vm = await mountForm({ routeName: 'HomeEdit', editMode: 'update' })
-      expect(vm.mode).toBe('update')
-    })
+  it('rota terminando em "Edit" → mode "replace", isEditMode true', async () => {
+    const vm = await mountForm({ routeName: 'HomeEdit' })
+    expect(vm.mode).toBe('replace')
+    expect(vm.isEditMode).toBe(true)
   })
 
-  describe('isEditMode', () => {
-    it('true quando rota termina em "Edit"', async () => {
-      const vm = await mountForm({ routeName: 'HomeEdit' })
-      expect(vm.isEditMode).toBe(true)
-    })
+  it('rota sem "Edit" → mode "create", isEditMode false', async () => {
+    const vm = await mountForm({ routeName: 'HomeCreate' })
+    expect(vm.mode).toBe('create')
+    expect(vm.isEditMode).toBe(false)
+  })
 
-    it('false quando rota não termina em "Edit"', async () => {
-      const vm = await mountForm({ routeName: 'HomeCreate' })
-      expect(vm.isEditMode).toBe(false)
-    })
+  it('editMode "update" sobrescreve em rota de edição', async () => {
+    const vm = await mountForm({ routeName: 'HomeEdit', editMode: 'update' })
+    expect(vm.mode).toBe('update')
   })
 })

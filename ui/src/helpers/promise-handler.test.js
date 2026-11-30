@@ -88,22 +88,18 @@ describe('promiseHandler', () => {
       expect(NotifySuccess).toHaveBeenCalledWith('Salvo!')
     })
 
-    it('sem successMessage não chama NotifySuccess', async () => {
+    it('sem successMessage nem errorMessage não chama os notifiers', async () => {
       await promiseHandler(Promise.resolve())
+      await promiseHandler(Promise.reject(new Error()))
 
       expect(NotifySuccess).not.toHaveBeenCalled()
+      expect(NotifyError).not.toHaveBeenCalled()
     })
 
     it('com errorMessage chama NotifyError ao rejeitar', async () => {
       await promiseHandler(Promise.reject(new Error()), { errorMessage: 'Erro ao salvar.' })
 
       expect(NotifyError).toHaveBeenCalledWith('Erro ao salvar.')
-    })
-
-    it('sem errorMessage não chama NotifyError', async () => {
-      await promiseHandler(Promise.reject(new Error()))
-
-      expect(NotifyError).not.toHaveBeenCalled()
     })
   })
 })

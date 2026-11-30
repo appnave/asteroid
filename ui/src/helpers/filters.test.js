@@ -22,12 +22,9 @@ describe('date', () => {
     expect(date(new Date(2026, 0, 15))).toBe('15/01/2026')
   })
 
-  it('retorna vazio para valor vazio', () => {
+  it('retorna vazio para valor vazio ou inválido', () => {
     expect(date('')).toBe('')
     expect(date(null)).toBe('')
-  })
-
-  it('retorna vazio para data inválida', () => {
     expect(date('nao-e-data')).toBe('')
   })
 
@@ -51,11 +48,8 @@ describe('money', () => {
     expect(money(1234.56)).toContain('1.234,56')
   })
 
-  it('retorna vazio para null', () => {
+  it('retorna vazio para null ou NaN', () => {
     expect(money(null)).toBe('')
-  })
-
-  it('retorna vazio para NaN', () => {
     expect(money('texto')).toBe('')
   })
 })
@@ -63,14 +57,11 @@ describe('money', () => {
 describe('decimal', () => {
   it('formata número com separador de milhar', () => {
     expect(decimal(1234)).toBe('1.234')
+    expect(decimal('9876')).toBe('9.876')
   })
 
   it('0 retorna vazio', () => {
     expect(decimal(0)).toBe('')
-  })
-
-  it('formata string numérica', () => {
-    expect(decimal('9876')).toBe('9.876')
   })
 })
 
@@ -88,9 +79,6 @@ describe('percent', () => {
 describe('squareArea', () => {
   it('formata número com sufixo m²', () => {
     expect(squareArea(100)).toBe('100 m²')
-  })
-
-  it('formata número grande', () => {
     expect(squareArea(1500)).toBe('1.500 m²')
   })
 
@@ -141,30 +129,20 @@ describe('optionLabel', () => {
     expect(optionLabel(options, '2')).toBe('Dois')
   })
 
-  it('retorna vazio quando não encontra', () => {
+  it('retorna vazio quando não encontra ou lista está vazia', () => {
     expect(optionLabel(options, 99)).toBe('')
-  })
-
-  it('sem options retorna vazio', () => {
     expect(optionLabel([], 1)).toBe('')
   })
 })
 
 describe('booleanLabel', () => {
-  it('true retorna "Sim"', () => {
-    expect(booleanLabel(true)).toBe('Sim')
-  })
-
-  it('false retorna "Não"', () => {
-    expect(booleanLabel(false)).toBe('Não')
-  })
-
-  it('"true" (string) retorna "Sim"', () => {
-    expect(booleanLabel('true')).toBe('Sim')
-  })
-
-  it('"false" (string) retorna "Não"', () => {
-    expect(booleanLabel('false')).toBe('Não')
+  it.each([
+    [true, 'Sim'],
+    [false, 'Não'],
+    ['true', 'Sim'],
+    ['false', 'Não'],
+  ])('booleanLabel(%s) → "%s"', (value, expected) => {
+    expect(booleanLabel(value)).toBe(expected)
   })
 
   it('valor não parseável retorna o valor original', () => {

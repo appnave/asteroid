@@ -12,11 +12,8 @@ describe('filterListByHandle', () => {
     expect(filterListByHandle(list)).toEqual(['a', 'c'])
   })
 
-  it('lista vazia retorna []', () => {
+  it('lista vazia ou sem argumentos retorna []', () => {
     expect(filterListByHandle([])).toEqual([])
-  })
-
-  it('sem argumentos retorna []', () => {
     expect(filterListByHandle()).toEqual([])
   })
 

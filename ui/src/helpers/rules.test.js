@@ -6,20 +6,8 @@ describe('required', () => {
     expect(required('João')).toBeTruthy()
   })
 
-  it('string vazia retorna a mensagem de erro', () => {
-    expect(required('')).toBe('Campo obrigatório.')
-  })
-
-  it('sem valor (default) retorna a mensagem de erro', () => {
-    expect(required()).toBe('Campo obrigatório.')
-  })
-
-  it('null retorna a mensagem de erro', () => {
-    expect(required(null)).toBe('Campo obrigatório.')
-  })
-
-  it('undefined retorna a mensagem de erro', () => {
-    expect(required(undefined)).toBe('Campo obrigatório.')
+  it.each(['', null, undefined])('valor "%s" retorna a mensagem de erro', value => {
+    expect(required(value)).toBe('Campo obrigatório.')
   })
 
   it('número zero é aceito (string "0" tem length 1)', () => {

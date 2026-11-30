@@ -22,27 +22,15 @@ async function mountMixin (routeName = 'HomeEdit') {
 }
 
 describe('formMixin', () => {
-  describe('mx_mode', () => {
-    it('rota terminando em "Edit" retorna "replace"', async () => {
-      const vm = await mountMixin('HomeEdit')
-      expect(vm.mx_mode).toBe('replace')
-    })
-
-    it('rota sem "Edit" retorna "create"', async () => {
-      const vm = await mountMixin('HomeCreate')
-      expect(vm.mx_mode).toBe('create')
-    })
+  it('rota terminando em "Edit" → mx_mode "replace", mx_isEditMode true', async () => {
+    const vm = await mountMixin('HomeEdit')
+    expect(vm.mx_mode).toBe('replace')
+    expect(vm.mx_isEditMode).toBe(true)
   })
 
-  describe('mx_isEditMode', () => {
-    it('true quando rota termina em "Edit"', async () => {
-      const vm = await mountMixin('HomeEdit')
-      expect(vm.mx_isEditMode).toBe(true)
-    })
-
-    it('false quando rota não termina em "Edit"', async () => {
-      const vm = await mountMixin('HomeCreate')
-      expect(vm.mx_isEditMode).toBe(false)
-    })
+  it('rota sem "Edit" → mx_mode "create", mx_isEditMode false', async () => {
+    const vm = await mountMixin('HomeCreate')
+    expect(vm.mx_mode).toBe('create')
+    expect(vm.mx_isEditMode).toBe(false)
   })
 })
