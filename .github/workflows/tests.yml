@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  pull_request:
+    branches: [develop, main]
+    # roda só em PRs abertos: ao abrir, reabrir e a cada push no PR. Push em branch sem PR não dispara
+    types: [opened, reopened, synchronize]
+
+# uma execução nova no mesmo PR cancela a anterior
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            ui/package-lock.json
+
+      - name: Instalar dependências
+        run: npm ci
+
+      # o vitest.config.ts usa o "@bildvitta/store-adapter" de ui/node_modules
+      - name: Instalar dependências do ui
+        run: npm ci --prefix ui
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Testes
+        run: npm run run:test
