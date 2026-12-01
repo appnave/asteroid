@@ -69,8 +69,7 @@ describe('QasTooltip', () => {
     await vi.waitFor(() => expect(activeTooltip.value === null).toBe(true))
   })
 
-  // Problema listado no documento: no onUnmounted a ref do template já é null, então a referência nunca é limpa.
-  it.fails('ao desmontar a tooltip ativa, limpa a referência', async () => {
+  it('ao desmontar a tooltip ativa, limpa a referência', async () => {
     const wrapper = await mountTooltip()
 
     await show(wrapper)

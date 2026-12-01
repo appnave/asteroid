@@ -3,7 +3,6 @@ import { flushPromises } from '@vue/test-utils'
 import axios from 'axios'
 
 import QasTreeGenerator from './QasTreeGenerator.vue'
-import QasDialog from '../dialog/QasDialog.vue'
 
 import NotifyError from '../../plugins/notify-error/NotifyError.js'
 import NotifySuccess from '../../plugins/notify-success/NotifySuccess.js'
@@ -36,13 +35,47 @@ async function mountTreeGenerator ({ props = {}, ...options } = {}) {
 }
 
 const getTree = wrapper => wrapper.findComponent({ name: 'QTree' })
+const getNodeHeaders = wrapper => wrapper.findAll('.q-tree__node-header-content')
 // o primeiro span de cada nó é o label, o segundo é o menu
-const getNodeLabels = wrapper => wrapper.findAll('.q-tree__node-header-content > div > span:first-child').map(label => label.text())
-const getDialogs = wrapper => wrapper.findAllComponents(QasDialog)
-const getFormDialog = wrapper => getDialogs(wrapper)[1]
+const getNodeLabels = wrapper => getNodeHeaders(wrapper).map(header => header.find('span').text())
+
+// o menu e os dialogs do Quasar são renderizados no body, fora do wrapper
+const findAllInBody = selector => [...document.body.querySelectorAll(selector)]
 
 async function expandNode (wrapper, uuid) {
   getTree(wrapper).vm.setExpanded(uuid, true)
+  await flushPromises()
+}
+
+async function openNodeMenu (wrapper, label) {
+  const header = getNodeHeaders(wrapper).find(header => header.find('span').text() === label)
+
+  await header.find('button').trigger('click')
+  await flushPromises()
+}
+
+// cada opção tem o ícone e o texto, aqui pego só o texto do menu aberto por último
+const getMenuItems = () => [...findAllInBody('.q-menu').at(-1).querySelectorAll('.q-item')]
+const getItemText = item => item.querySelector('.q-item__section:last-child').textContent.trim()
+const getMenuOptions = () => getMenuItems().map(getItemText)
+
+async function clickMenuOption (wrapper, label, option) {
+  await openNodeMenu(wrapper, label)
+
+  getMenuItems().find(item => getItemText(item) === option).click()
+  await flushPromises()
+}
+
+async function clickInDialog (dataCy) {
+  document.body.querySelector(`.q-dialog [data-cy="${dataCy}"]`).click()
+  await flushPromises()
+}
+
+async function typeInDialog (value, index = 0) {
+  const input = findAllInBody('.q-dialog input')[index]
+
+  input.value = value
+  input.dispatchEvent(new Event('input'))
   await flushPromises()
 }
 
@@ -72,22 +105,33 @@ describe('QasTreeGenerator', () => {
     it('com "readonly", não exibe o menu', async () => {
       const wrapper = await mountTreeGenerator({ props: { readonly: true } })
 
-      expect(wrapper.findAllComponents({ name: 'QasBtn' })).toHaveLength(0)
+      expect(wrapper.findAll('button')).toHaveLength(0)
     })
 
-    it('não permite excluir o primeiro nó, a não ser com "use-destroy-on-first-node"', async () => {
+    it('não permite excluir o primeiro nó', async () => {
       const wrapper = await mountTreeGenerator()
-      const withFirstNode = await mountTreeGenerator({ props: { useDestroyOnFirstNode: true } })
 
-      expect(wrapper.vm.hasDestroyButton({ uuid: 'root' })).toBe(false)
-      expect(wrapper.vm.hasDestroyButton({ uuid: 'sales' })).toBe(true)
-      expect(withFirstNode.vm.hasDestroyButton({ uuid: 'root' })).toBe(true)
+      await expandNode(wrapper, 'root')
+
+      await openNodeMenu(wrapper, 'Empresa')
+      expect(getMenuOptions()).toEqual(['Adicionar subnível', 'Editar'])
+
+      await openNodeMenu(wrapper, 'Vendas')
+      expect(getMenuOptions()).toContain('Excluir')
+    })
+
+    it('com "use-destroy-on-first-node", permite excluir o primeiro nó', async () => {
+      const wrapper = await mountTreeGenerator({ props: { useDestroyOnFirstNode: true } })
+
+      await openNodeMenu(wrapper, 'Empresa')
+
+      expect(getMenuOptions()).toEqual(['Adicionar subnível', 'Editar', 'Excluir'])
     })
 
     it('sem nenhuma ação, não exibe o menu', async () => {
       const wrapper = await mountTreeGenerator({ props: { useAddButton: false, useEditButton: false, useDestroyButton: false } })
 
-      expect(wrapper.findAllComponents({ name: 'QasBtn' })).toHaveLength(0)
+      expect(wrapper.findAll('button')).toHaveLength(0)
     })
   })
 
@@ -98,14 +142,8 @@ describe('QasTreeGenerator', () => {
       const wrapper = await mountTreeGenerator()
 
       await expandNode(wrapper, 'root')
-
-      const finance = wrapper.vm.parsedNodes[0].children.find(node => node.uuid === 'finance')
-
-      wrapper.vm.onDestroy(finance)
-      await flushPromises()
-
-      getDialogs(wrapper)[0].props('ok').onClick()
-      await flushPromises()
+      await clickMenuOption(wrapper, 'Financeiro', 'Excluir')
+      await clickInDialog('dialog-ok-btn')
 
       expect(axios.delete).toHaveBeenCalledWith('departments/finance')
       expect(NotifySuccess).toHaveBeenCalledWith('Item deletado com sucesso!')
@@ -117,12 +155,12 @@ describe('QasTreeGenerator', () => {
 
       const wrapper = await mountTreeGenerator()
 
-      wrapper.vm.onDestroy(wrapper.vm.parsedNodes[0])
-      getDialogs(wrapper)[0].props('ok').onClick()
-      await flushPromises()
+      await expandNode(wrapper, 'root')
+      await clickMenuOption(wrapper, 'Financeiro', 'Excluir')
+      await clickInDialog('dialog-ok-btn')
 
       expect(NotifyError).toHaveBeenCalledWith('Ops! Não foi possível deletar o item.')
-      expect(getNodeLabels(wrapper)).toEqual(['Empresa'])
+      expect(getNodeLabels(wrapper)).toEqual(['Empresa', 'Vendas', 'Financeiro'])
     })
   })
 
@@ -130,11 +168,10 @@ describe('QasTreeGenerator', () => {
     it('editar abre o dialog com o nome atual', async () => {
       const wrapper = await mountTreeGenerator()
 
-      wrapper.vm.handleTreeFormDialog(wrapper.vm.parsedNodes[0])
-      await flushPromises()
+      await clickMenuOption(wrapper, 'Empresa', 'Editar')
 
-      expect(getFormDialog(wrapper).props()).toMatchObject({ modelValue: true, title: 'Editar ramo' })
-      expect(wrapper.vm.editModel).toBe('Empresa')
+      expect(findAllInBody('.q-dialog').map(dialog => dialog.textContent)).toEqual([expect.stringContaining('Editar ramo')])
+      expect(findAllInBody('.q-dialog input')[0].value).toBe('Empresa')
     })
 
     it('ao salvar a edição, envia o nome para a API e atualiza o nó', async () => {
@@ -142,47 +179,43 @@ describe('QasTreeGenerator', () => {
 
       const wrapper = await mountTreeGenerator()
 
-      wrapper.vm.handleTreeFormDialog(wrapper.vm.parsedNodes[0])
-      wrapper.vm.editModel = 'Empresa Nova'
-
-      await wrapper.vm.onValidate(true)
-      await flushPromises()
+      await clickMenuOption(wrapper, 'Empresa', 'Editar')
+      await typeInDialog('Empresa Nova')
+      await clickInDialog('dialog-ok-btn')
 
       expect(axios.put).toHaveBeenCalledWith('departments/root', { name: 'Empresa Nova', uuid: 'root', lazy: true })
       expect(getNodeLabels(wrapper)[0]).toBe('Empresa Nova')
     })
 
+    it('não salva a edição com o nome vazio', async () => {
+      const wrapper = await mountTreeGenerator()
+
+      await clickMenuOption(wrapper, 'Empresa', 'Editar')
+      await typeInDialog('')
+      await clickInDialog('dialog-ok-btn')
+
+      expect(axios.put).not.toHaveBeenCalled()
+    })
+
     it('ao adicionar, cria um item na API para cada linha e coloca no nó', async () => {
       axios.post.mockImplementation(async (_url, { name }) => ({ data: { result: { name, uuid: `uuid-${name}` } } }))
 
-      const wrapper = await mountTreeGenerator({ props: { labelKey: 'name' } })
-
-      wrapper.vm.handleTreeFormDialog(wrapper.vm.parsedNodes[0], true)
-      wrapper.vm.nestedModel = [{ label: 'Jurídico' }, { label: 'RH' }]
-
-      await wrapper.vm.onValidate(true)
-      await flushPromises()
-
-      expect(axios.post).toHaveBeenCalledWith('departments', { parent: 'root', name: 'Jurídico', lazy: true })
-      // abrir o nó carrega os filhos que já existiam, e os novos entram no final
-      expect(wrapper.vm.parsedNodes[0].children.map(node => node.label)).toEqual(['Vendas', 'Financeiro', 'Jurídico', 'RH'])
-    })
-
-    it('não salva a edição com o nome vazio', async () => {
-      axios.put.mockResolvedValue({})
-
       const wrapper = await mountTreeGenerator()
 
-      wrapper.vm.handleTreeFormDialog(wrapper.vm.parsedNodes[0])
-      await flushPromises()
+      await clickMenuOption(wrapper, 'Empresa', 'Adicionar subnível')
 
-      wrapper.vm.editModel = ''
-      await flushPromises()
+      await clickInDialog('nested-fields-add-btn')
+      await clickInDialog('nested-fields-add-btn')
 
-      document.body.querySelector('.q-dialog form').dispatchEvent(new Event('submit', { cancelable: true }))
-      await flushPromises()
+      // o primeiro input é o nome do nó (desabilitado), os seguintes são as linhas novas
+      await typeInDialog('Jurídico', 1)
+      await typeInDialog('RH', 2)
+      await clickInDialog('dialog-ok-btn')
 
-      expect(axios.put).not.toHaveBeenCalled()
+      expect(axios.post).toHaveBeenCalledWith('departments', { parent: 'root', name: 'Jurídico', lazy: true })
+      expect(axios.post).toHaveBeenCalledWith('departments', { parent: 'root', name: 'RH', lazy: true })
+      // abrir o nó carrega os filhos que já existiam, e os novos entram no final
+      expect(getNodeLabels(wrapper)).toEqual(['Empresa', 'Vendas', 'Financeiro', 'Jurídico', 'RH'])
     })
   })
 })

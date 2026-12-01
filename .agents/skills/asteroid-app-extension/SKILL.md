@@ -1,3 +1,8 @@
+---
+name: asteroid-app-extension
+description: "Módulo app-extension/ (@bildvitta/quasar-app-extension-asteroid): index.js, boot files (api, before-each, notifications, overlay-navigation etc.), asteroid.config.js, install.js e helpers. Use ao alterar a integração do Asteroid com a aplicação host Quasar."
+---
+
 # Módulo App Extension (`app-extension/`)
 
 O pacote `@bildvitta/quasar-app-extension-asteroid` é a **Quasar App Extension** que integra o Asteroid em qualquer projeto Quasar. Ao instalar via `quasar ext add @appnave/asteroid`, ele configura automaticamente boots, aliases, plugins, CSS, e transpilações necessárias.

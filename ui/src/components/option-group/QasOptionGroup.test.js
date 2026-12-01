@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach, vi } from 'vitest'
+import { describe, it, expect, afterEach } from 'vitest'
 import { Screen } from 'quasar'
 
 import QasOptionGroup from './QasOptionGroup.vue'
@@ -45,14 +45,8 @@ describe('QasOptionGroup', () => {
     expect(wrapper.emitted('update:modelValue')).toEqual([['boleto']])
   })
 
-  // Problema listado no documento: a prop "type" é declarada mas não é repassada, então sempre usa radio.
-  it.fails('com "type" checkbox, exibe checkboxes', async () => {
-    // enquanto o problema existe, o QOptionGroup fica como radio e reclama do model em lista
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
-
+  it('com "type" checkbox, exibe checkboxes', async () => {
     const wrapper = await mountOptionGroup({ props: { type: 'checkbox', modelValue: [] } })
-
-    consoleError.mockRestore()
 
     expect(getQOptionGroup(wrapper).props('type')).toBe('checkbox')
   })

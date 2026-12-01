@@ -19,6 +19,15 @@ export default defineConfig({
       'ui/src/components/**/*.{js,ts}'
     ],
 
+    deps: {
+      optimizer: {
+        client: {
+          enabled: true,
+          include: ['date-fns', 'date-fns/locale']
+        }
+      }
+    },
+
     alias: {
       asteroid: path.resolve(__dirname, 'ui/src/asteroid.js'),
       'asteroid-config': path.resolve(__dirname, 'docs/asteroid.config.js'),

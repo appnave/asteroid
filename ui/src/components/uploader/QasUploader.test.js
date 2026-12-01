@@ -269,6 +269,8 @@ describe('QasUploader', () => {
         attrs: { multiple: true }
       })
 
+      // exceção: pela tela todo card corresponde a um arquivo do model, então o caso só é alcançável chamando o
+      // método. Ele protege o "findIndex" -1, que no "splice" apagaria o último arquivo
       wrapper.vm.removeFile('inexistente.png', { files: [] }, { isUploaded: false }, 0)
 
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
@@ -334,80 +336,58 @@ describe('QasUploader', () => {
   })
 
   describe('seleção de arquivos pelo input', () => {
-    function selectFiles (wrapper, files) {
+    const image = (type = 'image/png') => new File(['x'], 'foto.png', { type })
+
+    /**
+     * Escolhe os arquivos no input como o usuário faria e devolve o que o QasUploader entregou ao
+     * QUploader para envio (o envio em si é do Quasar e não roda no jsdom).
+     */
+    async function selectFiles (wrapper, files) {
+      // o QUploader usa "expose", então o spy precisa ser na mesma referência que o QasUploader usa
+      const addFiles = vi.spyOn(wrapper.vm.$refs.uploader, 'addFiles').mockImplementation(() => {})
       const input = wrapper.find('input.qas-uploader__input')
 
       Object.defineProperty(input.element, 'files', { value: files, configurable: true })
 
-      return input.trigger('change')
+      await input.trigger('change')
+      await flushPromises()
+
+      return addFiles.mock.calls.at(-1)?.[0]
     }
 
     it('ao escolher arquivos, adiciona eles ao QUploader para envio', async () => {
       const { wrapper } = await mountUploader({ props: { useResize: false } })
-      // o QasUploader usa a referência do QUploader guardada no mounted
-      const addFiles = vi.spyOn(wrapper.vm.uploader, 'addFiles').mockImplementation(() => {})
       const file = new File(['x'], 'doc.pdf', { type: 'application/pdf' })
 
-      await selectFiles(wrapper, [file])
-      await flushPromises()
-
-      expect(addFiles).toHaveBeenCalledWith([file])
+      expect(await selectFiles(wrapper, [file])).toEqual([file])
     })
-  })
-
-  describe('redimensionamento de imagens', () => {
-    const image = (type = 'image/png') => new File(['x'], 'foto.png', { type })
 
     it('redimensiona imagens maiores que o "size-limit" mantendo a proporção', async () => {
       vi.mocked(getImageSize).mockResolvedValue({ width: 2560, height: 1440 })
 
       const { wrapper } = await mountUploader()
-      const result = await wrapper.vm.resizeImage(image())
+      const [sent] = await selectFiles(wrapper, [image()])
 
       const canvas = picaResize.mock.calls[0][1]
 
       expect([canvas.width, canvas.height]).toEqual([1280, 720])
-      expect(result).toBeInstanceOf(File)
-      expect(result.name).toBe('foto.png')
+      expect(sent).toBeInstanceOf(File)
+      expect(sent.name).toBe('foto.png')
     })
 
-    // o "size-limit" é comparado com a largura, imagens em pé dentro dessa largura não são redimensionadas
-    it('não redimensiona imagens em pé cuja largura está dentro do "size-limit"', async () => {
-      vi.mocked(getImageSize).mockResolvedValue({ width: 900, height: 2400 })
+    it.each([
+      // o "size-limit" é comparado com a largura, imagens em pé dentro dessa largura não são redimensionadas
+      ['imagem em pé com a largura dentro do "size-limit"', { size: { width: 900, height: 2400 } }],
+      ['imagem dentro do limite', { size: { width: 800, height: 600 } }],
+      ['arquivo que não é imagem', { type: 'application/pdf' }],
+      ['"use-resize" false', { size: { width: 4000, height: 3000 }, props: { useResize: false } }]
+    ])('não redimensiona: %s', async (_case, { size, type, props }) => {
+      if (size) vi.mocked(getImageSize).mockResolvedValue(size)
 
-      const { wrapper } = await mountUploader()
-      const file = image()
+      const { wrapper } = await mountUploader({ props })
+      const file = image(type)
 
-      expect(await wrapper.vm.resizeImage(file)).toBe(file)
-      expect(picaResize).not.toHaveBeenCalled()
-    })
-
-    it('não redimensiona imagens dentro do limite', async () => {
-      vi.mocked(getImageSize).mockResolvedValue({ width: 800, height: 600 })
-
-      const { wrapper } = await mountUploader()
-      const file = image()
-
-      expect(await wrapper.vm.resizeImage(file)).toBe(file)
-      expect(picaResize).not.toHaveBeenCalled()
-    })
-
-    it('não redimensiona arquivos que não são imagem', async () => {
-      const { wrapper } = await mountUploader()
-      const file = image('application/pdf')
-
-      expect(await wrapper.vm.resizeImage(file)).toBe(file)
-      expect(getImageSize).not.toHaveBeenCalledWith(expect.anything(), 'application/pdf')
-      expect(picaResize).not.toHaveBeenCalled()
-    })
-
-    it('com "use-resize" false, não redimensiona', async () => {
-      vi.mocked(getImageSize).mockResolvedValue({ width: 4000, height: 3000 })
-
-      const { wrapper } = await mountUploader({ props: { useResize: false } })
-      const file = image()
-
-      expect(await wrapper.vm.resizeImage(file)).toBe(file)
+      expect(await selectFiles(wrapper, [file])).toEqual([file])
       expect(picaResize).not.toHaveBeenCalled()
     })
 
@@ -417,7 +397,7 @@ describe('QasUploader', () => {
       const { wrapper } = await mountUploader()
       const file = image()
 
-      expect(await wrapper.vm.resizeImage(file)).toBe(file)
+      expect(await selectFiles(wrapper, [file])).toEqual([file])
     })
   })
 })

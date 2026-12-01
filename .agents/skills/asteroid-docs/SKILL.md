@@ -1,3 +1,8 @@
+---
+name: asteroid-docs
+description: "Módulo docs/ (site de documentação do Asteroid): páginas markdown, componentes de documentação, menu lateral, build do markdown e como documentar um novo componente. Use ao criar ou alterar documentação de componentes."
+---
+
 # Módulo Docs (`docs/`)
 
 Aplicação Quasar dedicada à documentação do Asteroid, hospedada como PWA em https://asteroid-v3.vercel.app/.
