@@ -1,0 +1,133 @@
+<template>
+  <div class="pv-interactions-form">
+    <pv-interactions-tabs v-model="tab" :disable="props.disable" :tabs="props.tabs" />
+
+    <qas-form-generator v-model="values" class="q-mt-md" v-bind="props.formGeneratorProps" :disable="props.disable" :errors="props.errors" :fields="props.fields" :fields-props="normalizedFieldsProps" />
+
+    <qas-uploader ref="uploader" v-model="attachments" v-model:uploading="isUploading" class="q-mt-md" v-bind="uploaderAttributes">
+      <template #bottom-list="{ context }">
+        <div class="items-center justify-between q-col-gutter-md row">
+          <div>
+            <qas-btn color="grey-10" :disable="props.disable" icon="sym_r_attach_file" label="Anexar arquivo" :use-label-on-small-screen="false" variant="tertiary" @click="context.dispatchUpload" />
+          </div>
+
+          <div>
+            <qas-btn :disable="isSubmitDisabled" :label="props.submitButtonLabel" :loading="props.submitting" :use-label-on-small-screen="false" variant="primary" @click="emit('submit')" />
+          </div>
+        </div>
+      </template>
+    </qas-uploader>
+  </div>
+</template>
+
+<script setup>
+import PvInteractionsTabs from './PvInteractionsTabs.vue'
+import QasBtn from '../../btn/QasBtn.vue'
+import QasFormGenerator from '../../form-generator/QasFormGenerator.vue'
+import QasUploader from '../../uploader/QasUploader.vue'
+
+import { computed, ref } from 'vue'
+
+defineOptions({ name: 'PvInteractionsForm' })
+
+const props = defineProps({
+  disable: {
+    type: Boolean
+  },
+
+  entity: {
+    type: String,
+    required: true
+  },
+
+  errors: {
+    type: Object,
+    default: () => ({})
+  },
+
+  fields: {
+    type: Object,
+    default: () => ({})
+  },
+
+  fieldsProps: {
+    type: Object,
+    default: () => ({})
+  },
+
+  formGeneratorProps: {
+    type: Object,
+    default: () => ({})
+  },
+
+  submitButtonLabel: {
+    type: String,
+    default: 'Adicionar interação'
+  },
+
+  submitting: {
+    type: Boolean
+  },
+
+  tabs: {
+    type: Array,
+    default: () => []
+  },
+
+  uploaderProps: {
+    type: Object,
+    default: () => ({})
+  }
+})
+
+defineExpose({ reset })
+
+// emits
+const emit = defineEmits(['submit'])
+
+// models
+const values = defineModel({ type: Object, default: () => ({}) })
+const tab = defineModel('tab', { type: String, default: '' })
+const attachments = defineModel('attachments', { type: Array, default: () => [] })
+
+// refs
+const uploader = ref(null)
+const isUploading = ref(false)
+
+// computeds
+const activeTab = computed(() => props.tabs.find(({ value }) => value === tab.value))
+
+/**
+ * Props dos campos mescladas com as props da aba ativa (ex: placeholder diferente para nota interna).
+ */
+const normalizedFieldsProps = computed(() => {
+  const tabFieldsProps = activeTab.value?.fieldsProps || {}
+  const fieldsProps = { ...props.fieldsProps }
+
+  for (const key in tabFieldsProps) {
+    fieldsProps[key] = { ...fieldsProps[key], ...tabFieldsProps[key] }
+  }
+
+  return fieldsProps
+})
+
+const isSubmitDisabled = computed(() => props.disable || props.submitting || isUploading.value)
+
+const uploaderAttributes = computed(() => ({
+  columns: { col: 12, sm: 6, md: 4 },
+  entity: props.entity,
+  multiple: true,
+  readonly: props.disable,
+  useDownload: false,
+  useEmptyResultText: false,
+  useGalleryCard: false,
+  useHeader: false,
+  useObjectModel: true,
+  ...props.uploaderProps
+}))
+
+// functions
+function reset () {
+  uploader.value?.reset()
+}
+</script>
