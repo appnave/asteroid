@@ -27,7 +27,7 @@
         </div>
       </div>
 
-      <div class="pv-interactions-item__box q-mt-xs">
+      <qas-box class="pv-interactions-item__box q-mt-xs" :outlined="hasOutline" unelevated>
         <div v-if="isInternalNote" class="items-center q-gutter-x-xs q-mb-sm row text-body2 text-grey-10">
           <q-icon name="sym_r_lock" size="xs" />
 
@@ -47,7 +47,7 @@
             <pv-interactions-attachment v-for="(attachment, index) in props.item.attachments" :key="index" :name="attachment.name" :url="attachment.url" />
           </div>
         </div>
-      </div>
+      </qas-box>
     </div>
   </div>
 </template>
@@ -55,6 +55,7 @@
 <script setup>
 import PvInteractionsAttachment from './PvInteractionsAttachment.vue'
 import QasBadge from '../../badge/QasBadge.vue'
+import QasBox from '../../box/QasBox.vue'
 
 import getInteractionConfig from '../helpers/get-interaction-config'
 import { InteractionType } from '../enums/InteractionType'
@@ -86,6 +87,9 @@ const config = computed(() => {
 })
 
 const isInternalNote = computed(() => config.value.layout === InteractionType.InternalNote)
+
+// mensagem recebida não tem borda.
+const hasOutline = computed(() => config.value.layout !== InteractionType.Received)
 
 const classes = computed(() => `pv-interactions-item--${config.value.layout}`)
 
@@ -144,12 +148,6 @@ const formattedDate = computed(() => {
     font-weight: 600;
   }
 
-  &__box {
-    border: 1px solid transparent;
-    border-radius: var(--qas-generic-border-radius);
-    padding: var(--qas-spacing-md);
-  }
-
   &__message {
     overflow-wrap: anywhere;
     white-space: pre-line;
@@ -161,8 +159,9 @@ const formattedDate = computed(() => {
       color: $grey-8;
     }
 
+    // !important para sobrescrever o "bg-white" do QasBox.
     .pv-interactions-item__box {
-      background-color: $grey-2;
+      background-color: $grey-2 !important;
     }
   }
 
@@ -172,22 +171,19 @@ const formattedDate = computed(() => {
       color: $primary;
     }
 
-    .pv-interactions-item__box {
-      background-color: white;
-      border-color: var(--qas-border-grey);
-    }
   }
 
   &--internal_note {
     .pv-interactions-item__icon {
-      background-color: $yellow-1;
+      background-color: $yellow-2;
       border: 1px solid $yellow-8;
       color: $grey-10;
     }
 
+    // !important para sobrescrever o "bg-white" e o "border-grey" do QasBox.
     .pv-interactions-item__box {
-      background-color: $yellow-1;
-      border-color: $yellow-8;
+      background-color: $yellow-2 !important;
+      border-color: $yellow-8 !important;
     }
   }
 }

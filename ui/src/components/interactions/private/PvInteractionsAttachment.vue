@@ -1,17 +1,20 @@
 <template>
-  <div class="items-center no-wrap pv-interactions-attachment q-gutter-x-xs row">
-    <div class="ellipsis text-body1 text-grey-10">
-      {{ props.name }}
+  <qas-box class="pv-interactions-attachment" outlined spacing-y="sm" unelevated>
+    <div class="items-center no-wrap q-gutter-x-xs row">
+      <div class="ellipsis text-body1 text-grey-10">
+        {{ props.name }}
+      </div>
+
+      <qas-actions-menu :button-props="{ color: 'grey-10' }" :list="actionsList" use-dropdown-always :use-label="false" />
     </div>
 
-    <qas-actions-menu :button-props="{ color: 'grey-10' }" :list="actionsList" use-dropdown-always :use-label="false" />
-
     <qas-dialog-file-preview v-if="isPreviewable" v-model="isPreviewOpen" :title="props.name" :url="props.url" />
-  </div>
+  </qas-box>
 </template>
 
 <script setup>
 import QasActionsMenu from '../../actions-menu/QasActionsMenu.vue'
+import QasBox from '../../box/QasBox.vue'
 import QasDialogFilePreview from '../../dialog-file-preview/QasDialogFilePreview.vue'
 
 import downloadFile from '../../../helpers/download-file'
@@ -62,9 +65,6 @@ const actionsList = computed(() => ({
 
 <style lang="scss">
 .pv-interactions-attachment {
-  border: 1px solid var(--qas-border-grey);
-  border-radius: var(--qas-generic-border-radius);
   max-width: 100%;
-  padding: var(--qas-spacing-sm) var(--qas-spacing-sm) var(--qas-spacing-sm) var(--qas-spacing-md);
 }
 </style>
