@@ -36,7 +36,7 @@ Sem tempo real por enquanto (sem websocket): a lista é atualizada após cada en
 - B) Componente só lista e emite eventos para o produto enviar — descartada: cada produto repetiria código.
 
 ### Scroll invertido (carregar mais antigas ao rolar para cima)
-- **1) Nova prop `reverse` no `QasInfiniteScroll`** — **escolhida**. Repassa `reverse` ao `QInfiniteScroll` (que já mantém a posição do scroll ao inserir no topo) e insere cada nova página no início da lista. Aditiva, beneficia outros produtos.
+- **1) Nova prop `reverse` no `QasInfiniteScroll`** — **escolhida**. Repassa `reverse` ao `QInfiniteScroll` (que já mantém a posição do scroll ao inserir no topo); cada nova página (que vem da mais recente para a mais antiga) é invertida e inserida no início da lista, então o model já fica em ordem de exibição. Aditiva, beneficia outros produtos.
 - 2) Scroll próprio dentro do `QasInteractions` — descartada: duplica lógica de offset/limit/loading.
 - 3) `column-reverse` via CSS — descartada: comportamento instável entre navegadores e detecção de "fim" confusa.
 
@@ -61,7 +61,7 @@ Sem tempo real por enquanto (sem websocket): a lista é atualizada após cada en
 │ Status da ocorrência ▾          (campo vindo por prop, meia largura)  │
 │ Escreva uma resposta para o cliente...   (campo vindo por prop)      │
 │                                                              0 / 200 │
-│ [chips dos arquivos selecionados]                                    │
+│ [arquivos selecionados (uploader)]                                  │
 │ 📎 Anexar arquivo                              [Adicionar interação] │
 └──────────────────────────────────────────────────────────────────────┘
 ```
@@ -108,7 +108,7 @@ Estados do form: normal, erro (campos em vermelho com "Campo obrigatório." vind
 
 **POST `url`** — payload:
 ```json
-{ "type": "<value da aba ativa>", "...campos do form": "…", "attachments": ["<url>", "…"] }
+{ "type": "<value da aba ativa>", "...campos do form": "…", "attachments": [{ "name": "foto.jpg", "url": "<url>", "format": "image/jpeg" }] }
 ```
 Erro de validação (padrão Asteroid, mesmo formato tratado pelo `QasFormView`) preenche os erros dos campos.
 
@@ -117,10 +117,10 @@ Erro de validação (padrão Asteroid, mesmo formato tratado pelo `QasFormView`)
 Novo diretório `ui/src/components/interactions/`:
 
 - **`QasInteractions.vue`** — orquestra: `QasBox` + `QasHeader` (título), lista e form; faz o POST; após sucesso, reseta o form (mantém a aba), limpa anexos, recarrega a lista (`refresh`) e rola até o fim.
-- **`private/PvInteractionsList.vue`** — `QasInfiniteScroll` com `reverse` + `max-height`; reordena a lista para exibição (mais antiga → mais recente); abre rolado até o fim; renderiza `PvInteractionsItem`.
+- **`private/PvInteractionsList.vue`** — `QasInfiniteScroll` com `reverse` + `max-height` (o model já vem em ordem de exibição); abre rolado até o fim; renderiza `PvInteractionsItem`.
 - **`private/PvInteractionsItem.vue`** — layout por tipo (tabela acima), mensagem com `white-space: pre-line`, `QasBadge` de status, anexos.
 - **`private/PvInteractionsAttachment.vue`** — card com nome do arquivo + `QasActionsMenu` (Visualizar → `QasDialogFilePreview`; Baixar).
-- **`private/PvInteractionsForm.vue`** — abas + descrição, `QasFormGenerator` com os campos da prop, anexos (`QasUploader` sem header/gallery card, disparado pelo botão "Anexar arquivo", arquivos exibidos como chips removíveis), botão "Adicionar interação" (`QasBtn`, desabilitado durante upload/envio).
+- **`private/PvInteractionsForm.vue`** — abas + descrição, `QasFormGenerator` com os campos da prop, anexos (`QasUploader` sem header/gallery card, disparado pelo botão "Anexar arquivo", arquivos exibidos pela listagem nativa do uploader, com progresso e remoção), botão "Adicionar interação" (`QasBtn`, desabilitado durante upload/envio).
 - **`private/PvInteractionsTabs.vue`** — abas segmentadas.
 - **`QasInteractions.yml`** — API da doc.
 

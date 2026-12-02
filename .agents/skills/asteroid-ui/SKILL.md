@@ -82,7 +82,7 @@ components/
 | **Mídia** | `QasAvatar`, `QasGallery`, `QasGalleryCard`, `QasCardImage`, `QasUploader`, `QasSignaturePad`, `QasSignatureUploader`, `QasPdfViewer`, `QasMap`, `QasChartView` |
 | **Ações** | `QasBtn`, `QasBtnDropdown`, `QasActions`, `QasActionsMenu`, `QasCopy`, `QasDelete`, `QasWhatsappLink` |
 | **Dados** | `QasBoardGenerator`, `QasTreeGenerator`, `QasTransfer`, `QasSortable`, `QasSelectList`, `QasSelectListDialog`, `QasSearchBox`, `QasSearchInput`, `QasReportsFilters`, `QasFilters` |
-| **Display** | `QasCard`, `QasBox`, `QasLabel`, `QasBreakline`, `QasHeader`, `QasPageHeader`, `QasProfile`, `QasTimeline`, `QasTextTruncate`, `QasExpansionItem`, `QasWelcome`, `QasResizer`, `QasGrabbable`, `QasToggleVisibility` |
+| **Display** | `QasCard`, `QasBox`, `QasLabel`, `QasBreakline`, `QasHeader`, `QasPageHeader`, `QasProfile`, `QasTimeline`, `QasInteractions`, `QasTextTruncate`, `QasExpansionItem`, `QasWelcome`, `QasResizer`, `QasGrabbable`, `QasToggleVisibility` |
 | **Páginas** | `NotFound` (404), `Forbidden` (403), `ServerError` (500), `Unauthorized` (401) |
 
 ### Componentes-Chave (Core)
