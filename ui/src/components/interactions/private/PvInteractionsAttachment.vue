@@ -16,6 +16,7 @@ import QasDialogFilePreview from '../../dialog-file-preview/QasDialogFilePreview
 
 import downloadFile from '../../../helpers/download-file'
 import isPreviewableFile from '../helpers/is-previewable-file'
+import isSafeUrl from '../helpers/is-safe-url'
 
 import { computed, ref } from 'vue'
 
@@ -48,11 +49,14 @@ const actionsList = computed(() => ({
     }
   }),
 
-  download: {
-    icon: 'sym_r_download',
-    label: 'Baixar',
-    handler: () => downloadFile({ url: props.url, name: props.name })
-  }
+  // URLs inseguras (ex: "javascript:") não têm ações.
+  ...(isSafeUrl(props.url) && {
+    download: {
+      icon: 'sym_r_download',
+      label: 'Baixar',
+      handler: () => downloadFile({ url: props.url, name: props.name })
+    }
+  })
 }))
 </script>
 

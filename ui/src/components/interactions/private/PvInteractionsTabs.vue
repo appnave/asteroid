@@ -1,6 +1,6 @@
 <template>
   <div class="items-center justify-between pv-interactions-tabs q-col-gutter-md row">
-    <div>
+    <div class="pv-interactions-tabs__group-container">
       <div class="pv-interactions-tabs__group">
         <qas-btn v-for="tab in props.tabs" :key="tab.value" v-bind="getTabProps(tab)" @click="onTabClick(tab)" />
       </div>
@@ -49,7 +49,6 @@ function getTabProps (tab) {
     icon: tab.icon,
     label: tab.label,
     size: 'md',
-    useLabelOnSmallScreen: false,
     variant: 'tertiary'
   }
 }
@@ -61,19 +60,27 @@ function onTabClick ({ value }) {
 
 <style lang="scss">
 .pv-interactions-tabs {
+  &__group-container {
+    max-width: 100%;
+  }
+
   &__group {
     border: 1px solid var(--qas-border-grey);
     border-radius: var(--qas-generic-border-radius);
     column-gap: var(--qas-spacing-xs);
     display: inline-flex;
     flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
     padding: var(--qas-spacing-xs);
   }
 
   // especificidade maior que ".qas-btn--tertiary" (que zera o padding com !important).
   & &__tab.qas-btn {
     border-radius: var(--qas-generic-border-radius);
+    flex-shrink: 0;
     padding: var(--qas-spacing-xs) var(--qas-spacing-sm) !important;
+    white-space: nowrap;
   }
 
   & &__tab--active.qas-btn {

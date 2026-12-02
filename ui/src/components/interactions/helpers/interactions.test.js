@@ -4,6 +4,8 @@ import getNormalizedTabs, { defaultTabs } from './get-normalized-tabs'
 import getInteractionConfig from './get-interaction-config'
 import getSubmitPayload from './get-submit-payload'
 import isPreviewableFile from './is-previewable-file'
+import getValidTab from './get-valid-tab'
+import isSafeUrl from './is-safe-url'
 
 describe('getNormalizedTabs', () => {
   it('returns defaults when empty', () => {
@@ -64,5 +66,35 @@ describe('isPreviewableFile', () => {
     ['', false]
   ])('%s → %s', (url, expected) => {
     expect(isPreviewableFile(url)).toBe(expected)
+  })
+})
+
+describe('getValidTab', () => {
+  const tabs = [{ value: 'broker' }, { value: 'internal_note' }]
+
+  it('keeps the value when it exists in tabs', () => {
+    expect(getValidTab({ tabs, value: 'internal_note' })).toBe('internal_note')
+  })
+
+  it('falls back to the first tab when the value does not exist', () => {
+    expect(getValidTab({ tabs, value: 'sent' })).toBe('broker')
+  })
+})
+
+describe('isSafeUrl', () => {
+  it.each([
+    ['https://s3/a.pdf', true],
+    ['http://s3/a.pdf', true],
+    ['/media/a.pdf', true],
+    ['javascript:alert(1)//.pdf', false],
+    ['JavaScript:alert(1)', false],
+    ['data:text/html;base64,PHNjcmlwdD4=', false],
+    ['', false]
+  ])('%s → %s', (url, expected) => {
+    expect(isSafeUrl(url)).toBe(expected)
+  })
+
+  it('unsafe url is never previewable', () => {
+    expect(isPreviewableFile('javascript:alert(1)//.pdf')).toBe(false)
   })
 })

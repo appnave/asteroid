@@ -21,6 +21,7 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 
 ### Corrigido
 - `QasInfiniteScroll`: quando a prop `max-height` é definida, o scroll passa a ser o próprio container do componente (inclusive dentro de overlay) em vez de um seletor global, evitando conflito entre múltiplas instâncias e o scroll do drawer.
+- `QasInfiniteScroll`: o método `refresh` agora volta a buscar os itens mesmo após uma busca anterior com erro.
 
 ## [4.0.0-beta.4] - 02-12-2026
 ### Adicionado

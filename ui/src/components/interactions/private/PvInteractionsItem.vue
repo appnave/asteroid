@@ -9,7 +9,7 @@
     </div>
 
     <div class="col pv-interactions-item__content">
-      <div class="items-center justify-between no-wrap q-gutter-x-md row">
+      <div class="items-center justify-between pv-interactions-item__header row">
         <div class="items-center q-gutter-x-xs row">
           <span class="pv-interactions-item__author text-body2 text-grey-10">
             {{ props.item.author?.name }}
@@ -133,6 +133,11 @@ const formattedDate = computed(() => {
     min-width: 0;
     padding-bottom: var(--qas-spacing-xl);
     padding-top: var(--qas-spacing-xs);
+  }
+
+  &__header {
+    column-gap: var(--qas-spacing-md);
+    row-gap: var(--qas-spacing-xs);
   }
 
   &__author {

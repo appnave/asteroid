@@ -4,15 +4,15 @@
 
     <qas-form-generator v-model="values" class="q-mt-md" v-bind="props.formGeneratorProps" :disable="props.disable" :errors="props.errors" :fields="props.fields" :fields-props="normalizedFieldsProps" />
 
-    <qas-uploader ref="uploader" v-model="attachments" v-model:uploading="isUploading" class="q-mt-md" v-bind="uploaderAttributes">
+    <qas-uploader ref="uploader" v-model="attachments" class="q-mt-md" v-bind="uploaderAttributes">
       <template #bottom-list="{ context }">
         <div class="items-center justify-between q-col-gutter-md row">
           <div>
-            <qas-btn color="grey-10" :disable="props.disable" icon="sym_r_attach_file" label="Anexar arquivo" :use-label-on-small-screen="false" variant="tertiary" @click="context.dispatchUpload" />
+            <qas-btn color="grey-10" :disable="props.disable" icon="sym_r_attach_file" label="Anexar arquivo" variant="tertiary" @click="context.dispatchUpload" />
           </div>
 
           <div>
-            <qas-btn :disable="isSubmitDisabled" :label="props.submitButtonLabel" :loading="props.submitting" :use-label-on-small-screen="false" variant="primary" @click="emit('submit')" />
+            <qas-btn :disable="isSubmitDisabled" :label="props.submitButtonLabel" :loading="props.submitting" variant="primary" @click="emit('submit')" />
           </div>
         </div>
       </template>
@@ -123,7 +123,14 @@ const uploaderAttributes = computed(() => ({
   useGalleryCard: false,
   useHeader: false,
   useObjectModel: true,
-  ...props.uploaderProps
+  ...props.uploaderProps,
+
+  /**
+   * Usa os eventos "start" e "finish" do QUploader (repassados pelo QasUploader), que consideram a busca das
+   * credenciais, todos os arquivos e falhas, diferente do "update:uploading" que é atualizado por arquivo.
+   */
+  onStart: () => { isUploading.value = true },
+  onFinish: () => { isUploading.value = false }
 }))
 
 // functions

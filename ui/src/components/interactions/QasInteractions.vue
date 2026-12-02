@@ -17,13 +17,14 @@ import QasBox from '../box/QasBox.vue'
 import QasHeader from '../header/QasHeader.vue'
 
 import getNormalizedTabs from './helpers/get-normalized-tabs'
+import getValidTab from './helpers/get-valid-tab'
 import getSubmitPayload from './helpers/get-submit-payload'
 import { InteractionType } from './enums/InteractionType'
 
 import NotifyError from '../../plugins/notify-error/NotifyError.js'
 import NotifySuccess from '../../plugins/notify-success/NotifySuccess.js'
 
-import { computed, inject, ref } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 
 defineOptions({ name: 'QasInteractions' })
 
@@ -140,6 +141,16 @@ const defaultHeaderProps = computed(() => ({
     ...props.headerProps.labelProps
   }
 }))
+
+// watchers
+/**
+ * Garante que a aba ativa exista (ex: abas customizadas sem "sent" e sem v-model:tab).
+ */
+watch(normalizedTabs, tabs => {
+  const validTab = getValidTab({ tabs, value: tab.value })
+
+  if (validTab !== tab.value) tab.value = validTab
+}, { immediate: true })
 
 // functions
 /**
