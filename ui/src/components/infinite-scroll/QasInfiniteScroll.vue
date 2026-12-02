@@ -1,5 +1,5 @@
 <template>
-  <div class="qas-infinite-scroll" :style="containerStyle">
+  <div ref="root" class="qas-infinite-scroll" :style="containerStyle">
     <q-infinite-scroll
       ref="infiniteScroll"
       v-bind="attributes"
@@ -27,6 +27,8 @@ import QasEmptyResultText from '../empty-result-text/QasEmptyResultText.vue'
 import { ref, computed, inject, nextTick } from 'vue'
 
 import NotifyError from '../../plugins/notify-error/NotifyError.js'
+import getInfiniteScrollTarget from '../../helpers/private/get-infinite-scroll-target'
+import mergeInfiniteList from '../../helpers/private/merge-infinite-list'
 import { useOverlayNavigation } from '../../composables'
 
 defineOptions({ name: 'QasInfiniteScroll' })
@@ -65,6 +67,10 @@ const props = defineProps({
   maxHeight: {
     type: String,
     default: ''
+  },
+
+  reverse: {
+    type: Boolean
   }
 })
 
@@ -84,6 +90,7 @@ const axios = inject('axios')
 const { isOverlay } = useOverlayNavigation()
 
 // refs
+const root = ref(null)
 const infiniteScroll = ref(null)
 
 const hasFetchingError = ref(false)
@@ -97,19 +104,17 @@ const listLength = computed(() => modelList.value.length)
 
 const attributes = computed(() => {
   /**
-   * Quando o componente é utilizado dentro de um overlay, o scroll target deve ser o container do conteúdo do drawer,
-   * para que o infinite scroll funcione corretamente. Caso contrário, o scroll target é a própria div do infinite
-   * scroll, mas apenas se a prop maxHeight for definida, garantindo que haja um container com scroll.
-   * Se maxHeight não for definido, o infinite scroll irá escutar o scroll da janela por padrão.
+   * Se a prop maxHeight for definida, o scroll target é o próprio container do infinite scroll (inclusive dentro
+   * de um overlay, já que o scroll acontece no container e não no drawer). Sem maxHeight, dentro de um overlay
+   * o scroll target é o container do conteúdo do drawer, e fora dele o infinite scroll escuta o scroll da janela.
    */
-  const scrollTarget = isOverlay
-    ? '.pv-layout-overlay-drawer__content'
-    : props.maxHeight ? '.qas-infinite-scroll' : undefined
+  const scrollTarget = getInfiniteScrollTarget({ element: root.value, isOverlay, maxHeight: props.maxHeight })
 
   return {
     offset: 100,
     debounce: 0,
     scrollTarget,
+    reverse: props.reverse,
     ...props.infiniteScrollProps
   }
 })
@@ -145,7 +150,7 @@ async function fetchList () {
       params: { offset: offset.value, limit: props.limitPerPage, ...props.params }
     })
 
-    const newList = [...modelList.value, ...(data.results || [])]
+    const newList = mergeInfiniteList({ list: modelList.value, results: data.results || [], reverse: props.reverse })
 
     modelList.value = newList
     offset.value = newList.length
