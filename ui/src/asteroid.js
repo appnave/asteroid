@@ -55,6 +55,7 @@ export const QasGridItem = defineAsyncComponent(() => import('./components/grid-
 export const QasHeader = defineAsyncComponent(() => import('./components/header/QasHeader.vue'))
 export const QasInfiniteScroll = defineAsyncComponent(() => import('./components/infinite-scroll/QasInfiniteScroll.vue'))
 export const QasInput = defineAsyncComponent(() => import('./components/input/QasInput.vue'))
+export const QasInteractions = defineAsyncComponent(() => import('./components/interactions/QasInteractions.vue'))
 export const QasLabel = defineAsyncComponent(() => import('./components/label/QasLabel.vue'))
 export const QasLayout = defineAsyncComponent(() => import('./components/layout/QasLayout.vue'))
 export const QasListItems = defineAsyncComponent(() => import('./components/list-items/QasListItems.vue'))

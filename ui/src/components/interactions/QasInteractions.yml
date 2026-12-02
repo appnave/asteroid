@@ -1,0 +1,142 @@
+type: component
+
+meta:
+  desc: Componente de interações entre usuários (ex. responder uma ocorrência, movimentar status, adicionar nota interna). Exibe uma timeline com infinite scroll invertido (mais recente embaixo) e um formulário sempre visível abaixo dela. O próprio componente faz as requisições de listagem (GET) e criação (POST) na "url".
+
+props:
+  action-labels:
+    desc: 'Sobrescreve o texto da ação exibido ao lado do autor, por tipo de interação. O "action_label" vindo no item da API tem prioridade.'
+    default: {}
+    type: Object
+    examples: ["{ sent: 'respondeu ao corretor' }"]
+
+  before-submit:
+    desc: Callback para interceptar o envio, caso exista, é responsabilidade de quem usa chamar o "resolve" para seguir com o envio (mesmo padrão do QasFormView).
+    type: Function
+    params:
+      payload:
+        desc: Objeto contendo "payload" (corpo do POST) e "url".
+        type: Object
+      resolve:
+        desc: 'Função que faz o envio, aceita um objeto opcional com "payload" e "url" customizados.'
+        type: Function
+
+  disable:
+    desc: Desabilita o formulário (abas, campos, anexar arquivo e botão de envio). O formulário continua visível.
+    default: false
+    type: Boolean
+
+  entity:
+    desc: Entidade repassada para o QasUploader, utilizada na API do `/upload-credentials/` para o upload dos anexos.
+    required: true
+    type: String
+
+  fields:
+    desc: Campos do formulário (mesmo formato do QasFormGenerator). O campo de anexar arquivo sempre existe e não precisa ser passado.
+    default: {}
+    type: Object
+
+  fields-props:
+    desc: Propriedades repassadas para cada campo do QasFormGenerator. É mesclado com o "fieldsProps" da aba ativa.
+    default: {}
+    type: Object
+
+  form-generator-props:
+    desc: Propriedades repassadas para o QasFormGenerator.
+    default: {}
+    type: Object
+
+  header-props:
+    desc: Propriedades repassadas para o QasHeader do topo do componente.
+    default: "{ label: 'Interações' }"
+    type: Object
+    examples: ["{ label: 'Interações da equipe' }"]
+
+  limit-per-page:
+    desc: Quantidade de interações buscadas por página.
+    default: 12
+    type: Number
+
+  max-height:
+    desc: Altura máxima da área da timeline (onde acontece o scroll).
+    default: 500px
+    type: String
+
+  params:
+    desc: Parâmetros extras enviados no GET da listagem.
+    default: {}
+    type: Object
+
+  submit-button-label:
+    desc: Label do botão de envio.
+    default: Adicionar interação
+    type: String
+
+  tab:
+    desc: 'Model da aba ativa, o valor da aba é enviado como "type" no POST.'
+    default: sent
+    type: String
+    examples: [v-model:tab="tab"]
+    model: true
+
+  tabs:
+    desc: 'Abas customizadas. Cada aba aceita "value", "label", "icon", "description", "descriptionIcon" e "fieldsProps". Sem abas, são usadas "Responder ao cliente" (sent) e "Nota interna" (internal_note). A aba de nota interna é obrigatória, caso não exista (value "internal_note"), é adicionada ao final.'
+    default: []
+    type: Array
+    examples: ["[{ value: 'broker', label: 'Responder ao corretor', icon: 'sym_r_support_agent', description: 'Visível para o corretor', descriptionIcon: 'sym_r_visibility', fieldsProps: { message: { placeholder: 'Escreva para o corretor...' } } }]"]
+
+  uploader-props:
+    desc: Propriedades repassadas para o QasUploader dos anexos.
+    default: {}
+    type: Object
+
+  url:
+    desc: URL usada no GET da listagem (com "offset" e "limit") e no POST de criação.
+    required: true
+    type: String
+
+events:
+  '@update:tab -> function (value)':
+    desc: Dispara quando a aba ativa muda, também utilizado para v-model:tab.
+    params:
+      value:
+        desc: Valor da nova aba ativa.
+        type: String
+
+  '@submit-success -> function (response)':
+    desc: Dispara quando a interação é criada com sucesso.
+    params:
+      response:
+        desc: Resposta da API.
+        type: Object
+
+  '@submit-error -> function (error)':
+    desc: Dispara quando ocorre erro ao criar a interação.
+    params:
+      error:
+        desc: Erro da API.
+        type: Object
+
+  '@fetch-success -> function ({ count, list, offset })':
+    desc: Dispara toda vez que a listagem é buscada com sucesso.
+    params:
+      count:
+        desc: Quantidade total de interações.
+        type: Number
+      list:
+        desc: Lista em ordem de exibição (mais antiga para mais recente).
+        type: Array
+      offset:
+        desc: Posição atual da paginação.
+        type: Number
+
+  '@fetch-error -> function (error)':
+    desc: Dispara quando ocorre erro ao buscar a listagem.
+    params:
+      error:
+        desc: Erro da API.
+        type: Object
+
+methods:
+  'refresh: () => void':
+    desc: Recarrega a listagem de interações e rola até a mais recente.
