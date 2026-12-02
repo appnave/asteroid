@@ -1,5 +1,5 @@
 <template>
-  <div ref="root" class="qas-infinite-scroll" :style="containerStyle">
+  <div :id="containerId" class="qas-infinite-scroll" :style="containerStyle">
     <q-infinite-scroll
       ref="infiniteScroll"
       v-bind="attributes"
@@ -25,6 +25,7 @@
 import QasEmptyResultText from '../empty-result-text/QasEmptyResultText.vue'
 
 import { ref, computed, inject, nextTick } from 'vue'
+import { uid } from 'quasar'
 
 import NotifyError from '../../plugins/notify-error/NotifyError.js'
 import getInfiniteScrollTarget from '../../helpers/private/get-infinite-scroll-target'
@@ -89,8 +90,10 @@ const axios = inject('axios')
 // composables
 const { isOverlay } = useOverlayNavigation()
 
+// id único para o container, usado como scroll target quando existir maxHeight.
+const containerId = `qas-infinite-scroll-${uid()}`
+
 // refs
-const root = ref(null)
 const infiniteScroll = ref(null)
 
 const hasFetchingError = ref(false)
@@ -108,7 +111,7 @@ const attributes = computed(() => {
    * de um overlay, já que o scroll acontece no container e não no drawer). Sem maxHeight, dentro de um overlay
    * o scroll target é o container do conteúdo do drawer, e fora dele o infinite scroll escuta o scroll da janela.
    */
-  const scrollTarget = getInfiniteScrollTarget({ element: root.value, isOverlay, maxHeight: props.maxHeight })
+  const scrollTarget = getInfiniteScrollTarget({ selector: `#${containerId}`, isOverlay, maxHeight: props.maxHeight })
 
   return {
     offset: 100,

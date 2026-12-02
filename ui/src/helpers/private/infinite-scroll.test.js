@@ -25,17 +25,17 @@ describe('mergeInfiniteList', () => {
 })
 
 describe('getInfiniteScrollTarget', () => {
-  const element = document.createElement('div')
+  const selector = '#qas-infinite-scroll-1'
 
-  it('uses own element when maxHeight is set, even inside overlay', () => {
-    expect(getInfiniteScrollTarget({ element, isOverlay: true, maxHeight: '400px' })).toBe(element)
+  it('uses own container selector when maxHeight is set, even inside overlay', () => {
+    expect(getInfiniteScrollTarget({ selector, isOverlay: true, maxHeight: '400px' })).toBe(selector)
   })
 
   it('uses overlay content when inside overlay without maxHeight', () => {
-    expect(getInfiniteScrollTarget({ element, isOverlay: true, maxHeight: '' })).toBe('.pv-layout-overlay-drawer__content')
+    expect(getInfiniteScrollTarget({ selector, isOverlay: true, maxHeight: '' })).toBe('.pv-layout-overlay-drawer__content')
   })
 
   it('returns undefined (window) otherwise', () => {
-    expect(getInfiniteScrollTarget({ element, isOverlay: false, maxHeight: '' })).toBeUndefined()
+    expect(getInfiniteScrollTarget({ selector, isOverlay: false, maxHeight: '' })).toBeUndefined()
   })
 })
