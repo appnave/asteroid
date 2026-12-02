@@ -48,9 +48,9 @@ props:
 
   header-props:
     desc: Propriedades repassadas para o QasHeader do topo do componente.
-    default: "{ label: 'Interações' }"
+    default: "{ labelProps: { label: 'Interações' } }"
     type: Object
-    examples: ["{ label: 'Interações da equipe' }"]
+    examples: ["{ labelProps: { label: 'Interações da equipe' } }"]
 
   limit-per-page:
     desc: Quantidade de interações buscadas por página.
@@ -83,7 +83,7 @@ props:
     desc: 'Abas customizadas. Cada aba aceita "value", "label", "icon", "description", "descriptionIcon" e "fieldsProps". Sem abas, são usadas "Responder ao cliente" (sent) e "Nota interna" (internal_note). A aba de nota interna é obrigatória, caso não exista (value "internal_note"), é adicionada ao final.'
     default: []
     type: Array
-    examples: ["[{ value: 'broker', label: 'Responder ao corretor', icon: 'sym_r_support_agent', description: 'Visível para o corretor', descriptionIcon: 'sym_r_visibility', fieldsProps: { message: { placeholder: 'Escreva para o corretor...' } } }]"]
+    examples: ["[{ value: 'broker', label: 'Responder ao corretor', icon: 'sym_r_support_agent', description: 'Visível para o corretor', descriptionIcon: 'sym_r_visibility', fieldsProps: { message: { label: 'Escreva para o corretor...' } } }]"]
 
   uploader-props:
     desc: Propriedades repassadas para o QasUploader dos anexos.

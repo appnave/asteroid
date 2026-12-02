@@ -133,8 +133,12 @@ const isSubmitting = ref(false)
 const normalizedTabs = computed(() => getNormalizedTabs(props.tabs))
 
 const defaultHeaderProps = computed(() => ({
-  label: 'Interações',
-  ...props.headerProps
+  ...props.headerProps,
+
+  labelProps: {
+    label: 'Interações',
+    ...props.headerProps.labelProps
+  }
 }))
 
 // functions

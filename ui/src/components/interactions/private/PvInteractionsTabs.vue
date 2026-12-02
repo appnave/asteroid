@@ -1,7 +1,7 @@
 <template>
   <div class="items-center justify-between pv-interactions-tabs q-col-gutter-md row">
     <div>
-      <div class="inline-flex no-wrap pv-interactions-tabs__group">
+      <div class="pv-interactions-tabs__group">
         <qas-btn v-for="tab in props.tabs" :key="tab.value" v-bind="getTabProps(tab)" @click="onTabClick(tab)" />
       </div>
     </div>
@@ -64,19 +64,23 @@ function onTabClick ({ value }) {
   &__group {
     border: 1px solid var(--qas-border-grey);
     border-radius: var(--qas-generic-border-radius);
-    column-gap: var(--qas-spacing-2xs);
-    padding: var(--qas-spacing-2xs);
+    column-gap: var(--qas-spacing-xs);
+    display: inline-flex;
+    flex-wrap: nowrap;
+    padding: var(--qas-spacing-xs);
   }
 
-  &__tab {
+  // especificidade maior que ".qas-btn--tertiary" (que zera o padding com !important).
+  & &__tab.qas-btn {
     border-radius: var(--qas-generic-border-radius);
-    padding: var(--qas-spacing-2xs) var(--qas-spacing-xs) !important;
+    padding: var(--qas-spacing-xs) var(--qas-spacing-sm) !important;
+  }
 
-    &--active {
-      background-color: $light-blue-1;
-    }
+  & &__tab--active.qas-btn {
+    background-color: $light-blue-1;
 
-    &--active.disabled {
+    &:disabled,
+    &.disabled {
       background-color: $grey-2;
     }
   }

@@ -61,6 +61,6 @@ const actionsList = computed(() => ({
   border: 1px solid var(--qas-border-grey);
   border-radius: var(--qas-generic-border-radius);
   max-width: 100%;
-  padding: var(--qas-spacing-xs) var(--qas-spacing-xs) var(--qas-spacing-xs) var(--qas-spacing-md);
+  padding: var(--qas-spacing-sm) var(--qas-spacing-sm) var(--qas-spacing-sm) var(--qas-spacing-md);
 }
 </style>
