@@ -1,8 +1,8 @@
 <template>
   <div class="pv-chat-welcome" data-cy="chat-welcome">
     <div class="pv-chat-welcome__content q-pa-md">
-      <h1 class="q-ma-none text-h4" data-cy="chat-welcome-title">{{ props.title }}</h1>
-      <p class="q-mb-none q-mt-sm text-grey-7">{{ props.subtitle }}</p>
+      <h1 class="pv-chat-welcome__title q-ma-none text-h3 text-magic-ai" data-cy="chat-welcome-title">{{ props.title }}</h1>
+      <p class="q-mb-none q-mt-sm text-body1 text-grey-8">{{ props.subtitle }}</p>
 
       <div class="q-mt-lg">
         <slot />
@@ -54,6 +54,15 @@ const emit = defineEmits(['pick'])
     margin: auto;
     max-width: 760px;
     width: 100%;
+  }
+
+  // Sem isso o título some: o gradiente é removido e a cor transparente fica.
+  @media (forced-colors: active) {
+    &__title.text-magic-ai {
+      -webkit-text-fill-color: currentColor;
+      background: none;
+      color: CanvasText;
+    }
   }
 }
 </style>

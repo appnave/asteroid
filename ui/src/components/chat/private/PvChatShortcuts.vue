@@ -3,13 +3,15 @@
     <button
       v-for="(shortcut, index) in props.shortcuts"
       :key="index"
-      class="pv-chat-shortcuts__item"
+      class="bg-white pv-chat-shortcuts__item q-pa-md rounded-borders shadow-2"
       data-cy="chat-shortcut"
       type="button"
       @click="emit('pick', shortcut.prompt)"
     >
-      <span class="text-bold">{{ shortcut.title }}</span>
-      <span v-if="shortcut.description" class="text-caption text-grey-7">{{ shortcut.description }}</span>
+      <q-icon v-if="shortcut.icon" class="q-mb-md text-primary" :name="shortcut.icon" size="md" />
+
+      <span class="text-subtitle1">{{ shortcut.title }}</span>
+      <span v-if="shortcut.description" class="q-mt-xs text-body2 text-grey-8">{{ shortcut.description }}</span>
     </button>
   </div>
 </template>
@@ -30,7 +32,7 @@ const emit = defineEmits(['pick'])
 <style lang="scss">
 .pv-chat-shortcuts {
   display: grid;
-  gap: 12px;
+  gap: var(--qas-spacing-md);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
   @media (max-width: $breakpoint-xs-max) {
@@ -38,25 +40,25 @@ const emit = defineEmits(['pick'])
   }
 
   &__item {
-    background-color: transparent;
-    border: 1px solid $separator-color;
-    border-radius: $generic-border-radius;
+    align-items: flex-start;
+    border: 2px solid transparent;
     color: inherit;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     font: inherit;
-    gap: 4px;
-    padding: 12px 16px;
+    height: 100%;
     text-align: left;
+    transition: border-color var(--qas-generic-transition);
+    word-wrap: break-word;
 
-    &:hover {
-      background-color: $grey-2;
+    &:hover,
+    &:focus-visible {
+      border-color: var(--q-primary-contrast);
     }
 
     &:focus-visible {
-      outline: 2px solid $primary;
-      outline-offset: 2px;
+      outline: none;
     }
   }
 }
