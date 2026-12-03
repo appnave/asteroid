@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { renderMarkdown } from './render-markdown'
+import { renderMarkdown } from './render-markdown.js'
 
 function render (text) {
   const el = document.createElement('div')

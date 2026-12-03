@@ -1,7 +1,7 @@
 type: component
 
 meta:
-  desc: Página de chat com IA somente visual. Recebe tudo por props (conversas, mensagens, status e avisos), emite eventos e ocupa 100% da altura do elemento pai. Não conhece Worker, Hub, token nem requisições.
+  desc: Página de chat com IA somente visual. Recebe tudo por props (conversas, mensagens, status e avisos), emite eventos e ocupa 100% da altura do elemento pai. Não faz requisições.
 
 props:
   chats:
@@ -9,7 +9,7 @@ props:
     default: []
     type: Array
 
-  activeChatId:
+  active-chat-id:
     desc: Id da conversa ativa. Vazio com `messages` vazio mostra a tela inicial; preenchido com `messages` vazio mostra a conversa vazia.
     default: ''
     type: String
@@ -30,12 +30,12 @@ props:
     default: []
     type: Array
 
-  loadingChats:
+  loading-chats:
     desc: Mostra skeleton no lugar da lista de conversas.
     default: false
     type: Boolean
 
-  loadingMessages:
+  loading-messages:
     desc: Mostra skeleton no lugar das mensagens.
     default: false
     type: Boolean
@@ -48,12 +48,12 @@ props:
       - "{ type: 'blocked', title: 'Limite diário atingido', message: 'Você usou todas as perguntas de hoje. O limite renova à meia-noite.' }"
       - "{ type: 'warning', message: 'Restam 3 perguntas hoje.' }"
 
-  welcomeTitle:
+  welcome-title:
     desc: Título da tela inicial.
     default: Como posso ajudar?
     type: String
 
-  welcomeSubtitle:
+  welcome-subtitle:
     desc: Subtítulo da tela inicial.
     default: Pergunte o que quiser sobre os dados da sua operação.
     type: String

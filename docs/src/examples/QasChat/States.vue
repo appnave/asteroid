@@ -3,15 +3,7 @@
     <q-option-group v-model="state" inline :options="options" />
 
     <div class="chat-example">
-      <qas-chat
-        active-chat-id="c1"
-        :chats
-        :loading-chats="state === 'loading-chats'"
-        :loading-messages="state === 'loading-messages'"
-        :messages="currentMessages"
-        :notice="currentNotice"
-        :status="state === 'error' ? 'error' : 'ready'"
-      />
+      <qas-chat v-bind="chatProps" />
     </div>
   </div>
 </template>
@@ -38,7 +30,11 @@ const chats = [
   { id: 'c2', title: 'Pedidos em atraso', updatedAt: '2026-12-02T15:30:00' }
 ]
 
-const question = { id: 'u1', role: 'user', parts: [{ type: 'text', text: 'Como foram as vendas da semana?' }] }
+const question = {
+  id: 'u1',
+  role: 'user',
+  parts: [{ type: 'text', text: 'Como foram as vendas da semana?' }]
+}
 
 const answer = {
   id: 'a1',
@@ -58,6 +54,18 @@ const currentMessages = computed(() => {
   const metadata = answerMetadata[state.value]
 
   return [question, metadata ? { ...answer, metadata } : answer]
+})
+
+const chatProps = computed(() => {
+  return {
+    activeChatId: 'c1',
+    chats,
+    loadingChats: state.value === 'loading-chats',
+    loadingMessages: state.value === 'loading-messages',
+    messages: currentMessages.value,
+    notice: currentNotice.value,
+    status: state.value === 'error' ? 'error' : 'ready'
+  }
 })
 
 const currentNotice = computed(() => {

@@ -1,15 +1,7 @@
 <template>
-  <aside class="column no-wrap pv-chat-history">
+  <aside class="column full-height no-wrap">
     <div class="items-center no-wrap q-pa-sm row">
-      <qas-btn
-        class="col"
-        data-cy="chat-history-new"
-        icon="sym_r_add"
-        label="Nova conversa"
-        use-magic-ai-color
-        variant="secondary"
-        @click="emit('new-chat')"
-      />
+      <qas-btn class="col" v-bind="newChatButtonProps" />
     </div>
 
     <div class="col overflow-auto q-pb-sm q-px-sm">
@@ -22,28 +14,21 @@
       </div>
 
       <q-list v-else>
-        <pv-chat-history-item
-          v-for="chat in sortedChats"
-          :key="chat.id"
-          :active="chat.id === props.activeChatId"
-          :chat="chat"
-          @delete="emit('delete-chat', $event)"
-          @rename="emit('rename-chat', $event)"
-          @select="emit('select-chat', $event)"
-        />
+        <pv-chat-history-item v-for="chat in sortedChats" :key="chat.id" v-bind="getItemProps(chat)" />
       </q-list>
     </div>
   </aside>
 </template>
 
 <script setup>
-import { computed } from 'vue'
-
 import PvChatHistoryItem from './PvChatHistoryItem.vue'
 import QasBtn from '../../btn/QasBtn.vue'
 import QasEmptyResultText from '../../empty-result-text/QasEmptyResultText.vue'
 import QasSkeleton from '../../skeleton/QasSkeleton.vue'
-import { sortChats } from '../helpers/chat-state'
+
+import { sortChats } from '../helpers/chat-state.js'
+
+import { computed } from 'vue'
 
 defineOptions({ name: 'PvChatHistory' })
 
@@ -64,16 +49,52 @@ const props = defineProps({
   }
 })
 
+// emits
 const emit = defineEmits(['new-chat', 'select-chat', 'rename-chat', 'delete-chat'])
 
-const sortedChats = computed(() => sortChats(props.chats))
-</script>
+// consts
+const newChatButtonProps = {
+  'data-cy': 'chat-history-new',
+  icon: 'sym_r_add',
+  label: 'Nova conversa',
+  useMagicAiColor: true,
+  variant: 'secondary',
 
-<style lang="scss">
-.pv-chat-history {
-  border-right: 1px solid $border-grey;
-  flex-shrink: 0;
-  height: 100%;
-  width: 280px;
+  // events
+  onClick: onNewChat
 }
-</style>
+
+// computeds
+const sortedChats = computed(() => {
+  return sortChats(props.chats)
+})
+
+// functions
+function getItemProps (chat) {
+  return {
+    active: chat.id === props.activeChatId,
+    chat,
+
+    // events
+    onDelete,
+    onRename,
+    onSelect
+  }
+}
+
+function onNewChat () {
+  emit('new-chat')
+}
+
+function onSelect (id) {
+  emit('select-chat', id)
+}
+
+function onRename (payload) {
+  emit('rename-chat', payload)
+}
+
+function onDelete (id) {
+  emit('delete-chat', id)
+}
+</script>

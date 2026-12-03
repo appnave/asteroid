@@ -3,10 +3,10 @@
     <button
       v-for="(shortcut, index) in props.shortcuts"
       :key="index"
-      class="bg-white pv-chat-shortcuts__item q-pa-md rounded-borders shadow-2"
+      class="bg-white column full-height items-start no-wrap pv-chat-shortcuts__item q-pa-md rounded-borders shadow-2"
       data-cy="chat-shortcut"
       type="button"
-      @click="emit('pick', shortcut.prompt)"
+      @click="onPick(shortcut)"
     >
       <q-icon v-if="shortcut.icon" class="q-mb-md text-primary" :name="shortcut.icon" size="md" />
 
@@ -26,7 +26,13 @@ const props = defineProps({
   }
 })
 
+// emits
 const emit = defineEmits(['pick'])
+
+// functions
+function onPick ({ prompt }) {
+  emit('pick', prompt)
+}
 </script>
 
 <style lang="scss">
@@ -39,15 +45,12 @@ const emit = defineEmits(['pick'])
     grid-template-columns: minmax(0, 1fr);
   }
 
+  // Reset do <button> nativo para virar card.
   &__item {
-    align-items: flex-start;
     border: 2px solid transparent;
     color: inherit;
     cursor: pointer;
-    display: flex;
-    flex-direction: column;
     font: inherit;
-    height: 100%;
     text-align: left;
     transition: border-color var(--qas-generic-transition);
     word-wrap: break-word;

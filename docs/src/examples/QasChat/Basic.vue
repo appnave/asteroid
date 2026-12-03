@@ -1,28 +1,18 @@
 <template>
   <div class="chat-example">
-    <qas-chat
-      :active-chat-id="activeChatId"
-      :chats
-      :messages
-      :shortcuts
-      :status
-      @delete-chat="deleteChat"
-      @new-chat="newChat"
-      @rename-chat="renameChat"
-      @retry="retry"
-      @select-chat="selectChat"
-      @send="send"
-      @stop="stop"
-    />
+    <qas-chat v-bind="chatProps" />
   </div>
 </template>
 
 <script setup>
-import { ref, onBeforeUnmount } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 
 defineOptions({ name: 'Basic' })
 
-const longUrl = 'https://exemplo.com.br/relatorios/operacao/vendas/2026/dezembro?filtro=pedidos-pendentes&ordenacao=data-decrescente&pagina=1&itens=100'
+const longUrl = [
+  'https://exemplo.com.br/relatorios/operacao/vendas/2026/dezembro',
+  '?filtro=pedidos-pendentes&ordenacao=data-decrescente&pagina=1&itens=100'
+].join('')
 
 const answerText = `Encontrei os dados da sua consulta.
 
@@ -35,10 +25,30 @@ const answerText = `Encontrei os dados da sua consulta.
 Você pode ver o relatório completo em ${longUrl}.`
 
 const shortcuts = [
-  { icon: 'sym_r_insights', title: 'Resumo do dia', description: 'Veja os principais números de hoje.', prompt: 'Faça um resumo do dia.' },
-  { icon: 'sym_r_pending_actions', title: 'Pedidos pendentes', description: 'Liste o que ainda precisa de atenção.', prompt: 'Quais pedidos estão pendentes?' },
-  { icon: 'sym_r_leaderboard', title: 'Maiores clientes', description: 'Ranking do mês atual.', prompt: 'Quem são os maiores clientes do mês?' },
-  { icon: 'sym_r_compare_arrows', title: 'Comparar períodos', description: 'Este mês contra o anterior.', prompt: 'Compare este mês com o mês anterior.' }
+  {
+    icon: 'sym_r_insights',
+    title: 'Resumo do dia',
+    description: 'Veja os principais números de hoje.',
+    prompt: 'Faça um resumo do dia.'
+  },
+  {
+    icon: 'sym_r_pending_actions',
+    title: 'Pedidos pendentes',
+    description: 'Liste o que ainda precisa de atenção.',
+    prompt: 'Quais pedidos estão pendentes?'
+  },
+  {
+    icon: 'sym_r_leaderboard',
+    title: 'Maiores clientes',
+    description: 'Ranking do mês atual.',
+    prompt: 'Quem são os maiores clientes do mês?'
+  },
+  {
+    icon: 'sym_r_compare_arrows',
+    title: 'Comparar períodos',
+    description: 'Este mês contra o anterior.',
+    prompt: 'Compare este mês com o mês anterior.'
+  }
 ]
 
 const chats = ref([
@@ -49,16 +59,16 @@ const chats = ref([
 
 const conversations = ref({
   c1: [
-    { id: 'c1-u1', role: 'user', parts: [{ type: 'text', text: 'Como foram as vendas da semana?' }] },
-    { id: 'c1-a1', role: 'assistant', parts: [{ type: 'text', text: 'As vendas da semana somaram **R$ 48.200**, 12% acima da semana anterior.' }] }
+    createTextMessage('c1-u1', 'user', 'Como foram as vendas da semana?'),
+    createTextMessage('c1-a1', 'assistant', 'As vendas da semana somaram **R$ 48.200**, 12% acima da semana anterior.')
   ],
   c2: [
-    { id: 'c2-u1', role: 'user', parts: [{ type: 'text', text: 'Quais pedidos estão em atraso?' }] },
-    { id: 'c2-a1', role: 'assistant', parts: [{ type: 'text', text: 'Há **128 pedidos** em atraso. O maior atraso é de *3 dias*.' }] }
+    createTextMessage('c2-u1', 'user', 'Quais pedidos estão em atraso?'),
+    createTextMessage('c2-a1', 'assistant', 'Há **128 pedidos** em atraso. O maior atraso é de *3 dias*.')
   ],
   c3: [
-    { id: 'c3-u1', role: 'user', parts: [{ type: 'text', text: 'Quem são os maiores clientes do mês?' }] },
-    { id: 'c3-a1', role: 'assistant', parts: [{ type: 'text', text: 'Os três maiores clientes do mês somam **R$ 21.400** em compras.' }] }
+    createTextMessage('c3-u1', 'user', 'Quem são os maiores clientes do mês?'),
+    createTextMessage('c3-a1', 'assistant', 'Os três maiores clientes do mês somam **R$ 21.400** em compras.')
   ]
 })
 
@@ -66,8 +76,31 @@ const activeChatId = ref('')
 const messages = ref([])
 const status = ref('ready')
 
+const chatProps = computed(() => {
+  return {
+    activeChatId: activeChatId.value,
+    chats: chats.value,
+    messages: messages.value,
+    shortcuts,
+    status: status.value,
+
+    // events
+    onDeleteChat: deleteChat,
+    onNewChat: newChat,
+    onRenameChat: renameChat,
+    onRetry: retry,
+    onSelectChat: selectChat,
+    onSend: send,
+    onStop: stop
+  }
+})
+
 let timers = []
 let counter = 0
+
+function createTextMessage (id, role, text) {
+  return { id, role, parts: [{ type: 'text', text }] }
+}
 
 function nextId (prefix) {
   counter += 1
@@ -136,7 +169,7 @@ function send (text) {
     messages.value = []
   }
 
-  messages.value.push({ id: nextId('u'), role: 'user', parts: [{ type: 'text', text }] })
+  messages.value.push(createTextMessage(nextId('u'), 'user', text))
   syncConversation()
   simulateAnswer()
 }
@@ -152,9 +185,7 @@ function stop () {
 
   if (message?.role === 'assistant') {
     // ferramenta que ainda rodava não fica com "Consultando…" para sempre
-    message.parts = message.parts.map(part => {
-      return part.type.startsWith('tool-') && part.state !== 'output-available' ? { ...part, state: 'output-error' } : part
-    })
+    message.parts = message.parts.map(getStoppedPart)
 
     message.metadata = { ...message.metadata, aborted: true }
   } else if (message && status.value === 'submitted') {
@@ -164,6 +195,16 @@ function stop () {
 
   status.value = 'ready'
   syncConversation()
+}
+
+function isToolPart ({ type }) {
+  return type.startsWith('tool-') || type === 'dynamic-tool'
+}
+
+function getStoppedPart (part) {
+  const isRunningTool = isToolPart(part) && part.state !== 'output-available'
+
+  return isRunningTool ? { ...part, state: 'output-error' } : part
 }
 
 function retry (messageId) {

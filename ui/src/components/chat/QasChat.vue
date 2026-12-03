@@ -1,90 +1,27 @@
 <template>
   <div class="no-wrap qas-chat row" data-cy="chat">
-    <pv-chat-history
-      v-if="!isMobile"
-      :active-chat-id="props.activeChatId"
-      :chats="props.chats"
-      :loading="props.loadingChats"
-      @delete-chat="emit('delete-chat', $event)"
-      @new-chat="onNewChat"
-      @rename-chat="emit('rename-chat', $event)"
-      @select-chat="onSelectChat"
-    />
+    <pv-chat-history v-if="!isMobile" class="border-grey border-right qas-chat__history" v-bind="historyProps" />
 
-    <qas-drawer
-      v-if="isMobile"
-      v-model="isHistoryOpen"
-      position="left"
-      title="Conversas"
-    >
-      <div class="qas-chat__drawer" data-cy="chat-mobile-history">
-        <pv-chat-history
-          :active-chat-id="props.activeChatId"
-          :chats="props.chats"
-          :loading="props.loadingChats"
-          @delete-chat="emit('delete-chat', $event)"
-          @new-chat="onNewChat"
-          @rename-chat="emit('rename-chat', $event)"
-          @select-chat="onSelectChat"
-        />
+    <qas-drawer v-if="isMobile" v-model="isHistoryOpen" position="left" title="Conversas">
+      <div data-cy="chat-mobile-history">
+        <pv-chat-history v-bind="historyProps" />
       </div>
     </qas-drawer>
 
     <div class="col column no-wrap qas-chat__main">
       <div v-if="isMobile" class="q-pa-sm">
-        <qas-btn
-          :aria-expanded="isHistoryOpen ? 'true' : 'false'"
-          aria-haspopup="dialog"
-          data-cy="chat-mobile-toggle"
-          icon="sym_r_menu"
-          label="Conversas"
-          variant="tertiary"
-          @click="isHistoryOpen = true"
-        />
+        <qas-btn v-bind="historyButtonProps" />
       </div>
 
-      <pv-chat-welcome
-        v-if="isWelcome"
-        class="col"
-        :shortcuts="props.shortcuts"
-        :subtitle="props.welcomeSubtitle"
-        :title="props.welcomeTitle"
-        @pick="onPick"
-      >
-        <pv-chat-prompt
-          ref="promptRef"
-          v-model="text"
-          :disclaimer="props.disclaimer"
-          :notice="props.notice"
-          :placeholder="props.placeholder"
-          :status="props.status"
-          @send="onSend"
-          @stop="emit('stop')"
-        />
+      <pv-chat-welcome v-if="isWelcome" class="col" v-bind="welcomeProps">
+        <pv-chat-prompt ref="prompt" v-model="text" v-bind="promptProps" />
       </pv-chat-welcome>
 
       <div v-else class="col column no-wrap qas-chat__conversation" data-cy="chat-conversation">
-        <pv-chat-messages
-          ref="messagesRef"
-          :can-retry="canRetry"
-          class="col qas-chat__messages"
-          :loading="props.loadingMessages"
-          :messages="props.messages"
-          :status="props.status"
-          @retry="emit('retry', $event)"
-        />
+        <pv-chat-messages ref="messages" class="col qas-chat__messages" v-bind="messagesProps" />
 
-        <div class="q-pa-md qas-chat__prompt">
-          <pv-chat-prompt
-            ref="promptRef"
-            v-model="text"
-            :disclaimer="props.disclaimer"
-            :notice="props.notice"
-            :placeholder="props.placeholder"
-            :status="props.status"
-            @send="onSend"
-            @stop="emit('stop')"
-          />
+        <div class="full-width q-mx-auto q-pa-md qas-chat__prompt">
+          <pv-chat-prompt ref="prompt" v-model="text" v-bind="promptProps" />
         </div>
       </div>
     </div>
@@ -145,7 +82,9 @@ const props = defineProps({
   notice: {
     type: Object,
     default: null,
-    validator: value => value === null || (['blocked', 'warning'].includes(value?.type) && typeof value?.message === 'string')
+    validator: value => {
+      return value === null || (['blocked', 'warning'].includes(value?.type) && typeof value?.message === 'string')
+    }
   },
 
   welcomeTitle: {
@@ -169,39 +108,123 @@ const props = defineProps({
   }
 })
 
+// emits
 const emit = defineEmits(['send', 'stop', 'retry', 'new-chat', 'select-chat', 'rename-chat', 'delete-chat'])
 
+// composables
 const screen = useScreen()
 
-const messagesRef = useTemplateRef('messagesRef')
-const promptRef = useTemplateRef('promptRef')
+// template refs
+const messagesRef = useTemplateRef('messages')
+const promptRef = useTemplateRef('prompt')
 
+// refs
 const text = ref('')
 const isHistoryOpen = ref(false)
 
+// Após enviar, o pai pode demorar (rede) para criar a conversa e anexar a mensagem.
+// Por isso a rolagem e o foco esperam a conversa aparecer, em vez de um tick fixo.
+const isPendingSend = ref(false)
+
+// computeds
 const isMobile = computed(() => screen.untilLarge)
 const isWelcome = computed(() => !props.activeChatId && !props.messages.length)
+
 // Aviso inválido nunca bloqueia: só 'blocked' esconde "Tentar novamente".
 const canRetry = computed(() => props.notice?.type !== 'blocked')
 
+const historyProps = computed(() => {
+  return {
+    activeChatId: props.activeChatId,
+    chats: props.chats,
+    loading: props.loadingChats,
+
+    // events
+    onDeleteChat,
+    onNewChat,
+    onRenameChat,
+    onSelectChat
+  }
+})
+
+const historyButtonProps = computed(() => {
+  return {
+    'aria-expanded': isHistoryOpen.value ? 'true' : 'false',
+    'aria-haspopup': 'dialog',
+    'data-cy': 'chat-mobile-toggle',
+    icon: 'sym_r_menu',
+    label: 'Conversas',
+    variant: 'tertiary',
+
+    // events
+    onClick: openHistory
+  }
+})
+
+const welcomeProps = computed(() => {
+  return {
+    shortcuts: props.shortcuts,
+    subtitle: props.welcomeSubtitle,
+    title: props.welcomeTitle,
+
+    // events
+    onPick
+  }
+})
+
+const promptProps = computed(() => {
+  return {
+    disclaimer: props.disclaimer,
+    notice: props.notice,
+    placeholder: props.placeholder,
+    status: props.status,
+
+    // events
+    onSend,
+    onStop
+  }
+})
+
+const messagesProps = computed(() => {
+  return {
+    canRetry: canRetry.value,
+    loading: props.loadingMessages,
+    messages: props.messages,
+    status: props.status,
+
+    // events
+    onRetry
+  }
+})
+
+// watch
 // O painel do celular não sobrevive à troca para desktop (nem reabre sozinho ao voltar).
 watch(isMobile, value => {
   if (!value) isHistoryOpen.value = false
 })
 
-// Após enviar, o pai pode demorar (rede) para criar a conversa e anexar a mensagem.
-// Por isso a rolagem e o foco esperam a conversa aparecer, em vez de um tick fixo.
-let isPendingSend = false
+watch([isWelcome, () => props.messages.length], () => {
+  if (!isPendingSend.value || isWelcome.value) return
 
+  finishSend()
+  isPendingSend.value = false
+}, { flush: 'post' })
+
+// Não deixa o aviso preso se a resposta terminou sem nova mensagem.
+watch(() => props.status, status => {
+  if (['ready', 'error'].includes(status)) isPendingSend.value = false
+})
+
+// functions
 function finishSend () {
-  if (isPendingSend && isWelcome.value) return
+  if (isPendingSend.value && isWelcome.value) return
 
   messagesRef.value?.scrollToBottom()
   promptRef.value?.focus()
 }
 
 async function onSend (value) {
-  isPendingSend = true
+  isPendingSend.value = true
 
   emit('send', value)
 
@@ -211,17 +234,13 @@ async function onSend (value) {
   if (!isWelcome.value) finishSend()
 }
 
-watch([isWelcome, () => props.messages.length], () => {
-  if (!isPendingSend || isWelcome.value) return
+function onStop () {
+  emit('stop')
+}
 
-  finishSend()
-  isPendingSend = false
-}, { flush: 'post' })
-
-// Não deixa o aviso preso se a resposta terminou sem nova mensagem.
-watch(() => props.status, status => {
-  if (['ready', 'error'].includes(status)) isPendingSend = false
-})
+function onRetry (messageId) {
+  emit('retry', messageId)
+}
 
 async function onPick (prompt) {
   text.value = prompt
@@ -231,26 +250,45 @@ async function onPick (prompt) {
   promptRef.value?.focus()
 }
 
+function openHistory () {
+  isHistoryOpen.value = true
+}
+
 // Trocar de conversa descarta o foco/rolagem pendente de um envio anterior.
 function onNewChat () {
-  isPendingSend = false
+  isPendingSend.value = false
   isHistoryOpen.value = false
   emit('new-chat')
 }
 
 function onSelectChat (id) {
-  isPendingSend = false
+  isPendingSend.value = false
   isHistoryOpen.value = false
   emit('select-chat', id)
+}
+
+function onRenameChat (payload) {
+  emit('rename-chat', payload)
+}
+
+function onDeleteChat (id) {
+  emit('delete-chat', id)
 }
 </script>
 
 <style lang="scss">
 .qas-chat {
+  --qas-chat-max-width: 760px;
+
   height: 100%;
   min-height: 0;
   overflow: hidden;
   position: relative;
+
+  &__history {
+    flex-shrink: 0;
+    width: 280px;
+  }
 
   &__main {
     min-height: 0;
@@ -263,16 +301,7 @@ function onSelectChat (id) {
   }
 
   &__prompt {
-    margin: 0 auto;
-    max-width: 760px;
-    width: 100%;
-  }
-
-  &__drawer {
-    .pv-chat-history {
-      border-right: 0;
-      width: 100%;
-    }
+    max-width: var(--qas-chat-max-width);
   }
 }
 </style>

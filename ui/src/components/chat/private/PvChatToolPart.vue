@@ -1,5 +1,5 @@
 <template>
-  <div class="pv-chat-tool-part text-body2 text-grey-8" data-cy="chat-tool-part" :data-state="state">
+  <div class="items-center no-wrap pv-chat-tool-part row text-body2 text-grey-8" data-cy="chat-tool-part" :data-state="state">
     <q-spinner v-if="state === 'running'" class="pv-chat-tool-part__icon" size="xs" />
     <q-icon v-else class="pv-chat-tool-part__icon" :color="iconColor" :name="icon" size="xs" />
 
@@ -8,9 +8,9 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { getToolState } from '../helpers/chat-state.js'
 
-import { getToolState } from '../helpers/chat-state'
+import { computed } from 'vue'
 
 defineOptions({ name: 'PvChatToolPart' })
 
@@ -21,22 +21,25 @@ const props = defineProps({
   }
 })
 
-const LABELS = {
+// consts
+const Labels = {
   running: 'Consultando…',
   done: 'Consulta concluída',
   error: 'Não foi possível concluir a consulta'
 }
 
-const state = computed(() => getToolState(props.part))
-const label = computed(() => LABELS[state.value])
+// computeds
+const state = computed(() => {
+  return getToolState(props.part)
+})
+
+const label = computed(() => Labels[state.value])
 const icon = computed(() => state.value === 'done' ? 'sym_r_check_circle' : 'sym_r_error')
 const iconColor = computed(() => state.value === 'done' ? 'positive' : 'negative')
 </script>
 
 <style lang="scss">
 .pv-chat-tool-part {
-  align-items: center;
-  display: flex;
   gap: var(--qas-spacing-xs);
 
   &__icon {

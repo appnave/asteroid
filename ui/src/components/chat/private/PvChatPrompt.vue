@@ -1,13 +1,6 @@
 <template>
   <div class="pv-chat-prompt">
-    <qas-alert
-      v-if="props.notice"
-      class="full-width q-mb-sm"
-      data-cy="chat-notice"
-      :data-type="props.notice.type"
-      :role="noticeRole"
-      :status="noticeStatus"
-    >
+    <qas-alert v-if="props.notice" class="full-width q-mb-sm" v-bind="noticeProps">
       <span v-if="props.notice.title" class="block text-subtitle2">
         {{ props.notice.title }}
       </span>
@@ -15,31 +8,9 @@
       <span class="block">{{ props.notice.message }}</span>
     </qas-alert>
 
-    <qas-input
-      ref="input"
-      :aria-label="inputLabel"
-      autogrow
-      class="pv-chat-prompt__input"
-      data-cy="chat-prompt-input"
-      :disable="isInputDisabled"
-      hide-bottom-space
-      :model-value="props.modelValue"
-      outlined
-      :placeholder="props.placeholder"
-      type="textarea"
-      @keydown="onKeydown"
-      @update:model-value="emit('update:modelValue', $event)"
-    >
+    <qas-input ref="input" v-model="model" class="pv-chat-prompt__input" v-bind="inputProps">
       <template #append>
-        <qas-btn
-          :aria-label="buttonLabel"
-          data-cy="chat-prompt-submit"
-          :disable="isSubmitDisabled"
-          :icon="buttonIcon"
-          use-magic-ai-color
-          variant="primary"
-          @click="onSubmit"
-        />
+        <qas-btn v-bind="submitButtonProps" />
       </template>
     </qas-input>
 
@@ -59,11 +30,6 @@ import { computed, useTemplateRef } from 'vue'
 defineOptions({ name: 'PvChatPrompt' })
 
 const props = defineProps({
-  modelValue: {
-    type: String,
-    default: ''
-  },
-
   status: {
     type: String,
     default: 'ready'
@@ -85,31 +51,71 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['update:modelValue', 'send', 'stop'])
+// models
+const model = defineModel({ type: String, default: '' })
 
+// emits
+const emit = defineEmits(['send', 'stop'])
+
+// expose
+defineExpose({ focus })
+
+// template refs
 const inputRef = useTemplateRef('input')
 
+// computeds
 const isBusy = computed(() => ['submitted', 'streaming'].includes(props.status))
 const isBlocked = computed(() => props.notice?.type === 'blocked')
-const trimmedText = computed(() => props.modelValue.trim())
+const trimmedText = computed(() => model.value.trim())
 
-const isInputDisabled = computed(() => isBlocked.value)
 // Parar nunca é desativado; Enviar exige texto e ausência de bloqueio.
 const isSubmitDisabled = computed(() => !isBusy.value && (isBlocked.value || !trimmedText.value))
 
-const noticeStatus = computed(() => isBlocked.value ? 'error' : 'warning')
-const noticeRole = computed(() => isBlocked.value ? 'alert' : 'status')
+const noticeProps = computed(() => {
+  return {
+    'data-cy': 'chat-notice',
+    'data-type': props.notice?.type,
+    role: isBlocked.value ? 'alert' : 'status',
+    status: isBlocked.value ? 'error' : 'warning'
+  }
+})
 
-const inputLabel = computed(() => props.placeholder || 'Pergunta')
+const inputProps = computed(() => {
+  return {
+    'aria-label': props.placeholder || 'Pergunta',
+    autogrow: true,
+    'data-cy': 'chat-prompt-input',
+    disable: isBlocked.value,
+    hideBottomSpace: true,
+    outlined: true,
+    placeholder: props.placeholder,
+    type: 'textarea',
 
-const buttonLabel = computed(() => isBusy.value ? 'Parar' : 'Enviar')
-const buttonIcon = computed(() => isBusy.value ? 'sym_r_stop' : 'sym_r_arrow_upward')
+    // events
+    onKeydown
+  }
+})
 
+const submitButtonProps = computed(() => {
+  return {
+    'aria-label': isBusy.value ? 'Parar' : 'Enviar',
+    'data-cy': 'chat-prompt-submit',
+    disable: isSubmitDisabled.value,
+    icon: isBusy.value ? 'sym_r_stop' : 'sym_r_arrow_upward',
+    useMagicAiColor: true,
+    variant: 'primary',
+
+    // events
+    onClick: onSubmit
+  }
+})
+
+// functions
 function send () {
   if (isBusy.value || isBlocked.value || !trimmedText.value) return
 
   emit('send', trimmedText.value)
-  emit('update:modelValue', '')
+  model.value = ''
 }
 
 function onSubmit () {
@@ -130,8 +136,6 @@ function focus () {
   // Foca o textarea direto: o focus() do QasInput depende do seu mounted, que pode vir depois do pai.
   inputRef.value?.$el?.querySelector('textarea')?.focus()
 }
-
-defineExpose({ focus })
 </script>
 
 <style lang="scss">

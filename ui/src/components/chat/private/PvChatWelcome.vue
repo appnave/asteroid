@@ -1,6 +1,6 @@
 <template>
-  <div class="pv-chat-welcome" data-cy="chat-welcome">
-    <div class="pv-chat-welcome__content q-pa-md">
+  <div class="column no-wrap pv-chat-welcome" data-cy="chat-welcome">
+    <div class="full-width pv-chat-welcome__content q-pa-md">
       <h1 class="pv-chat-welcome__title q-ma-none text-h3 text-magic-ai" data-cy="chat-welcome-title">{{ props.title }}</h1>
       <p class="q-mb-none q-mt-sm text-body1 text-grey-8">{{ props.subtitle }}</p>
 
@@ -8,12 +8,7 @@
         <slot />
       </div>
 
-      <pv-chat-shortcuts
-        v-if="props.shortcuts.length"
-        class="q-mt-lg"
-        :shortcuts="props.shortcuts"
-        @pick="emit('pick', $event)"
-      />
+      <pv-chat-shortcuts v-if="props.shortcuts.length" class="q-mt-lg" :shortcuts="props.shortcuts" @pick="onPick" />
     </div>
   </div>
 </template>
@@ -40,20 +35,23 @@ const props = defineProps({
   }
 })
 
+// emits
 const emit = defineEmits(['pick'])
+
+// functions
+function onPick (prompt) {
+  emit('pick', prompt)
+}
 </script>
 
 <style lang="scss">
 .pv-chat-welcome {
-  display: flex;
-  flex-direction: column;
   height: 100%;
   overflow-y: auto;
 
   &__content {
     margin: auto;
-    max-width: 760px;
-    width: 100%;
+    max-width: var(--qas-chat-max-width);
   }
 
   // Sem isso o título some: o gradiente é removido e a cor transparente fica.

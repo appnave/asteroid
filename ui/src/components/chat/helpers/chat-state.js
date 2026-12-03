@@ -1,6 +1,6 @@
 import { isValid } from 'date-fns'
 
-import { dateTime } from '../../../helpers/filters'
+import { dateTime } from '../../../helpers/filters.js'
 
 const TOOL_ERROR_STATES = ['output-error', 'output-denied']
 

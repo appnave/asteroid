@@ -3,11 +3,12 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
-
 import PvChatTextPart from './PvChatTextPart.vue'
 import PvChatToolPart from './PvChatToolPart.vue'
-import { isToolPart } from '../helpers/chat-state'
+
+import { isToolPart } from '../helpers/chat-state.js'
+
+import { computed } from 'vue'
 
 defineOptions({ name: 'PvChatMessagePart' })
 
@@ -18,14 +19,19 @@ const props = defineProps({
   }
 })
 
+// consts
 // Ponto de extensão: novos tipos de part (tabelas, fichas) entram neste mapa.
-const PART_COMPONENTS = {
+const PartComponents = {
   text: PvChatTextPart,
   tool: PvChatToolPart
 }
 
-const kind = computed(() => isToolPart(props.part) ? 'tool' : props.part?.type)
-const component = computed(() => PART_COMPONENTS[kind.value] || null)
+// computeds
+const kind = computed(() => {
+  return isToolPart(props.part) ? 'tool' : props.part?.type
+})
+
+const component = computed(() => PartComponents[kind.value] || null)
 
 const componentProps = computed(() => {
   return kind.value === 'text' ? { text: props.part.text } : { part: props.part }

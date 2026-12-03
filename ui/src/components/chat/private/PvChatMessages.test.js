@@ -138,6 +138,62 @@ describe('PvChatMessages', () => {
     expect(el.scrollTop).toBe(100)
   })
 
+  test('é uma região de log para o leitor de tela anunciar as respostas', () => {
+    const wrapper = createWrapper({ messages: [user('1')] })
+    const el = wrapper.get('[data-cy="chat-messages"]')
+
+    expect(el.attributes('role')).toBe('log')
+    expect(el.attributes('aria-live')).toBe('polite')
+    expect(el.attributes('aria-label')).toBe('Mensagens da conversa')
+  })
+
+  test('aria-busy só durante o streaming e o loading', async () => {
+    const wrapper = createWrapper({ messages: [user('1')], status: 'submitted' })
+    const busy = () => wrapper.get('[data-cy="chat-messages"]').attributes('aria-busy')
+
+    expect(busy()).toBe('false')
+
+    await wrapper.setProps({ status: 'streaming' })
+    expect(busy()).toBe('true')
+
+    await wrapper.setProps({ status: 'ready' })
+    expect(busy()).toBe('false')
+
+    await wrapper.setProps({ loading: true })
+    expect(busy()).toBe('true')
+  })
+
+  test('rola quando a última resposta ganha aviso de interrupção', async () => {
+    const messages = reactive([user('1'), assistant('2', 'parcial')])
+    const wrapper = createWrapper({ messages })
+    const el = wrapper.element
+
+    await nextTick() // deixa passar a rolagem da montagem
+
+    setGeometry(el, { scrollTop: 560 })
+    messages[1].metadata = { aborted: true }
+    await nextTick()
+    await nextTick()
+
+    expect(el.scrollTop).toBe(1000)
+  })
+
+  test('não reage a mudanças em mensagens antigas (sem watch deep)', async () => {
+    const tool = { type: 'tool-buscar', state: 'output-available', output: { rows: [1] } }
+    const messages = reactive([user('1'), { id: '2', role: 'assistant', parts: [tool] }, user('3')])
+    const wrapper = createWrapper({ messages })
+    const el = wrapper.element
+
+    await nextTick() // deixa passar a rolagem da montagem
+
+    setGeometry(el, { scrollTop: 560 })
+    messages[1].parts[0].output.rows.push(2)
+    await nextTick()
+    await nextTick()
+
+    expect(el.scrollTop).toBe(560)
+  })
+
   test('scrollToBottom() sempre rola', () => {
     const wrapper = createWrapper({ messages: [user('1')] })
     const el = wrapper.element

@@ -3,9 +3,9 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { renderMarkdown } from '../helpers/render-markdown.js'
 
-import { renderMarkdown } from '../helpers/render-markdown'
+import { computed } from 'vue'
 
 defineOptions({ name: 'PvChatTextPart' })
 
@@ -16,7 +16,10 @@ const props = defineProps({
   }
 })
 
-const html = computed(() => renderMarkdown(props.text))
+// computeds
+const html = computed(() => {
+  return renderMarkdown(props.text)
+})
 </script>
 
 <style lang="scss">

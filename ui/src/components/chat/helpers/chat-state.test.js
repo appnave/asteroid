@@ -8,7 +8,7 @@ import {
   isThinking,
   isToolPart,
   sortChats
-} from './chat-state'
+} from './chat-state.js'
 
 const user = (extra = {}) => ({ role: 'user', parts: [{ type: 'text', text: 'Oi' }], ...extra })
 const assistant = (parts, extra = {}) => ({ role: 'assistant', parts, ...extra })
