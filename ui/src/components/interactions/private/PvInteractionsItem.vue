@@ -1,17 +1,17 @@
 <template>
   <div class="no-wrap pv-interactions-item row" :class="classes">
     <div class="column items-center pv-interactions-item__aside">
-      <div class="flex flex-center pv-interactions-item__icon">
+      <div class="flex flex-center pv-interactions-item__icon" :class="iconClasses">
         <q-icon :name="config.icon" size="xs" />
       </div>
 
-      <div class="col pv-interactions-item__line" />
+      <div class="bg-grey-4 col pv-interactions-item__line" />
     </div>
 
-    <div class="col pv-interactions-item__content">
+    <div class="col pv-interactions-item__content q-pb-xl q-pt-xs">
       <div class="items-center justify-between pv-interactions-item__header row">
         <div class="items-center q-gutter-x-xs row">
-          <span class="pv-interactions-item__author text-body2 text-grey-10">
+          <span class="text-grey-10 text-subtitle2">
             {{ props.item.author?.name }}
           </span>
 
@@ -77,6 +77,13 @@ const props = defineProps({
   }
 })
 
+// consts
+const IconClasses = {
+  [InteractionType.Received]: 'bg-grey-2 text-grey-8',
+  [InteractionType.Sent]: 'bg-light-blue-1 text-primary',
+  [InteractionType.InternalNote]: 'bg-yellow-2 text-grey-10'
+}
+
 // computeds
 const config = computed(() => {
   return getInteractionConfig({
@@ -93,6 +100,10 @@ const hasOutline = computed(() => config.value.layout !== InteractionType.Receiv
 
 const classes = computed(() => {
   return `pv-interactions-item--${config.value.layout}`
+})
+
+const iconClasses = computed(() => {
+  return IconClasses[config.value.layout]
 })
 
 const hasStatus = computed(() => !!props.item.status?.label)
@@ -130,24 +141,17 @@ const formattedDate = computed(() => {
   }
 
   &__line {
-    background-color: $grey-4;
     min-height: var(--qas-spacing-lg);
     width: 2px;
   }
 
   &__content {
     min-width: 0;
-    padding-bottom: var(--qas-spacing-xl);
-    padding-top: var(--qas-spacing-xs);
   }
 
   &__header {
     column-gap: var(--qas-spacing-md);
     row-gap: var(--qas-spacing-xs);
-  }
-
-  &__author {
-    font-weight: 600;
   }
 
   &__message {
@@ -156,30 +160,16 @@ const formattedDate = computed(() => {
   }
 
   &--received {
-    .pv-interactions-item__icon {
-      background-color: $grey-2;
-      color: $grey-8;
-    }
-
     // !important para sobrescrever o "bg-white" do QasBox.
     .pv-interactions-item__box {
       background-color: $grey-2 !important;
     }
   }
 
-  &--sent {
-    .pv-interactions-item__icon {
-      background-color: $light-blue-1;
-      color: $primary;
-    }
-
-  }
-
   &--internal_note {
+    // não existe classe utilitária de borda amarela no DS.
     .pv-interactions-item__icon {
-      background-color: $yellow-2;
       border: 1px solid $yellow-8;
-      color: $grey-10;
     }
 
     // !important para sobrescrever o "bg-white" e o "border-grey" do QasBox.

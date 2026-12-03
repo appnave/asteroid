@@ -1,7 +1,7 @@
 <template>
   <div class="items-center justify-between pv-interactions-tabs q-col-gutter-md row">
     <div class="pv-interactions-tabs__group-container">
-      <div class="pv-interactions-tabs__group">
+      <div class="bordered inline no-wrap pv-interactions-tabs__group q-pa-xs row">
         <qas-btn v-for="tab in props.tabs" :key="tab.value" v-bind="getTabProps(tab)" @click="onTabClick(tab)" />
       </div>
     </div>
@@ -45,7 +45,7 @@ function getTabProps (tab) {
   const isActive = tab.value === model.value
 
   return {
-    class: ['pv-interactions-tabs__tab', { 'pv-interactions-tabs__tab--active': isActive }],
+    class: ['pv-interactions-tabs__tab', isActive && getActiveTabClass()],
     color: isActive ? 'primary' : 'grey-10',
     disable: props.disable,
     icon: tab.icon,
@@ -53,6 +53,10 @@ function getTabProps (tab) {
     size: 'md',
     variant: 'tertiary'
   }
+}
+
+function getActiveTabClass () {
+  return props.disable ? 'bg-grey-2' : 'bg-light-blue-1'
 }
 
 function onTabClick ({ value }) {
@@ -67,14 +71,9 @@ function onTabClick ({ value }) {
   }
 
   &__group {
-    border: 1px solid var(--qas-border-grey);
-    border-radius: var(--qas-generic-border-radius);
     column-gap: var(--qas-spacing-xs);
-    display: inline-flex;
-    flex-wrap: nowrap;
     max-width: 100%;
     overflow-x: auto;
-    padding: var(--qas-spacing-xs);
   }
 
   // especificidade maior que ".qas-btn--tertiary" (que zera o padding com !important).
@@ -83,15 +82,6 @@ function onTabClick ({ value }) {
     flex-shrink: 0;
     padding: var(--qas-spacing-xs) var(--qas-spacing-sm) !important;
     white-space: nowrap;
-  }
-
-  & &__tab--active.qas-btn {
-    background-color: $light-blue-1;
-
-    &:disabled,
-    &.disabled {
-      background-color: $grey-2;
-    }
   }
 }
 </style>
