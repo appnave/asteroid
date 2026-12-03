@@ -118,6 +118,10 @@ export default [
         path: '/components/chart-view'
       },
       {
+        name: 'Chat',
+        path: '/components/chat'
+      },
+      {
         name: 'Checkbox',
         path: '/components/checkbox'
       },
