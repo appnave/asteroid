@@ -59,7 +59,12 @@ const isUser = computed(() => props.message.role === 'user')
 const parts = computed(() => getVisibleParts(props.message))
 const userText = computed(() => parts.value.filter(part => part.type === 'text').map(part => part.text).join('\n'))
 const notice = computed(() => getNotice(props.message, { isLast: props.isLast, status: props.status }))
-const showRetry = computed(() => props.canRetry && (notice.value === 'aborted' || notice.value === 'error'))
+const isBusy = computed(() => ['submitted', 'streaming'].includes(props.status))
+
+// Só a última mensagem pode ser refeita, e nunca enquanto outra resposta está em andamento.
+const showRetry = computed(() => {
+  return props.canRetry && props.isLast && !isBusy.value && ['aborted', 'error'].includes(notice.value)
+})
 </script>
 
 <style lang="scss">

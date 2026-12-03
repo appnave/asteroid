@@ -76,7 +76,7 @@ describe('PvChatMessage', () => {
     ]
 
     for (const [extra, text, hasRetry] of cases) {
-      const wrapper = createWrapper({ message: textMessage('oi', extra) })
+      const wrapper = createWrapper({ message: textMessage('oi', extra), isLast: true })
 
       expect(wrapper.get('[data-test="chat-message-notice"]').text()).toContain(text)
       expect(wrapper.find('[data-test="chat-message-retry"]').exists()).toBe(hasRetry)
@@ -84,7 +84,7 @@ describe('PvChatMessage', () => {
   })
 
   test('Tentar novamente emite o id da mensagem', async () => {
-    const wrapper = createWrapper({ message: textMessage('oi', { metadata: { aborted: true } }) })
+    const wrapper = createWrapper({ message: textMessage('oi', { metadata: { aborted: true } }), isLast: true })
 
     const retry = wrapper.get('[data-test="chat-message-retry"]')
 
@@ -98,11 +98,32 @@ describe('PvChatMessage', () => {
   test('canRetry falso: o aviso aparece, o botão não', () => {
     const wrapper = createWrapper({
       message: textMessage('oi', { metadata: { finishReason: 'error' } }),
+      isLast: true,
       canRetry: false
     })
 
     expect(wrapper.get('[data-test="chat-message-notice"]').text()).toContain('Não foi possível responder.')
     expect(wrapper.find('[data-test="chat-message-retry"]').exists()).toBe(false)
+  })
+
+  test('mensagem antiga interrompida: o aviso aparece, o botão não', () => {
+    const wrapper = createWrapper({ message: textMessage('oi', { metadata: { aborted: true } }), isLast: false })
+
+    expect(wrapper.get('[data-test="chat-message-notice"]').text()).toContain('Esta resposta foi interrompida.')
+    expect(wrapper.find('[data-test="chat-message-retry"]').exists()).toBe(false)
+  })
+
+  test.each(['submitted', 'streaming'])('última mensagem durante %s: o aviso aparece, o botão não', status => {
+    const wrapper = createWrapper({ message: textMessage('oi', { metadata: { finishReason: 'error' } }), isLast: true, status })
+
+    expect(wrapper.get('[data-test="chat-message-notice"]').text()).toContain('Não foi possível responder.')
+    expect(wrapper.find('[data-test="chat-message-retry"]').exists()).toBe(false)
+  })
+
+  test('última mensagem com status ready mostra Tentar novamente', () => {
+    const wrapper = createWrapper({ message: textMessage('oi', { metadata: { aborted: true } }), isLast: true, status: 'ready' })
+
+    expect(wrapper.find('[data-test="chat-message-retry"]').exists()).toBe(true)
   })
 
   test('erro antes da resposta aparece abaixo da pergunta', async () => {
