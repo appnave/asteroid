@@ -135,13 +135,25 @@ function send (text) {
   simulateAnswer()
 }
 
+function isBusy () {
+  return ['submitted', 'streaming'].includes(status.value)
+}
+
 function stop () {
   clearTimers()
 
   const message = lastAssistant()
 
   if (message?.role === 'assistant') {
+    // ferramenta que ainda rodava não fica com "Consultando…" para sempre
+    message.parts = message.parts.map(part => {
+      return part.type.startsWith('tool-') && part.state !== 'output-available' ? { ...part, state: 'output-error' } : part
+    })
+
     message.metadata = { ...message.metadata, aborted: true }
+  } else if (message && status.value === 'submitted') {
+    // parou antes de chegar qualquer resposta: anexa uma resposta vazia interrompida
+    messages.value.push({ id: nextId('a'), role: 'assistant', parts: [], metadata: { aborted: true } })
   }
 
   status.value = 'ready'
@@ -153,12 +165,23 @@ function retry (messageId) {
 
   const index = messages.value.findIndex(message => message.id === messageId)
 
-  if (index !== -1) messages.value.splice(index)
+  if (index !== -1) {
+    // resposta com aviso: descarta e gera de novo; pergunta sem resposta: mantém a pergunta
+    const isUser = messages.value[index].role === 'user'
+
+    messages.value.splice(isUser ? index + 1 : index)
+  }
 
   simulateAnswer()
 }
 
+// Trocar de conversa no meio de uma resposta roda a lógica de parar antes.
+function stopIfBusy () {
+  if (isBusy()) stop()
+}
+
 function newChat () {
+  stopIfBusy()
   clearTimers()
   status.value = 'ready'
   activeChatId.value = ''
@@ -166,6 +189,7 @@ function newChat () {
 }
 
 function selectChat (id) {
+  stopIfBusy()
   clearTimers()
   status.value = 'ready'
   activeChatId.value = id
@@ -179,10 +203,11 @@ function renameChat ({ id, title }) {
 }
 
 function deleteChat (id) {
+  // sai da conversa antes de apagar, para o parar não regravá-la
+  if (activeChatId.value === id) newChat()
+
   chats.value = chats.value.filter(chat => chat.id !== id)
   delete conversations.value[id]
-
-  if (activeChatId.value === id) newChat()
 }
 
 onBeforeUnmount(clearTimers)
