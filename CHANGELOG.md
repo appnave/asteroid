@@ -53,6 +53,17 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 - `QasTreeGenerator`: Corrigida a validação de campo obrigatório no nome do ramo, que permitia salvar com o campo vazio.
 - `QasWhatsappLink`: Corrigido o texto da mensagem, que era cortado ao conter caracteres como `#` e `&`.
 
+## [4.0.0-beta.4] - 02-12-2026
+### Adicionado
+- `boot/notifications`: adicionado suporte ao Laravel Reverb como servidor de websocket. Quando a env `REVERB_APP_KEY` estiver definida, a conexão é feita no Reverb (`REVERB_HOST`, `REVERB_PORT` e `REVERB_SCHEME`); sem ela, continua conectando no Ably (`ABLY_KEY`), sem mudanças para as aplicações que ainda não migraram.
+- `boot/notifications`: em desenvolvimento local (`localhost`), a conexão passa a ser estabelecida quando o Reverb estiver configurado (`REVERB_APP_KEY`). Sem ela, o comportamento continua o mesmo (sem conexão).
+
+### Modificado
+- `app-extension`: atualizado `laravel-echo` de `^1.15.3` para `^1.16.0`, versão que introduz o broadcaster `reverb`.
+
+### Removido
+- `laravel-echo`: removida configuração local do soketi (`localhost:6001`, key `app-key`), que nunca era utilizada, já que o boot não conectava em `localhost`.
+
 ## [4.0.0-beta.3] - 26-11-2026
 ### BREAKING CHANGES
 - `setDefaultFiltersBeforeEnter` e `setDefaultFiltersBeforeEach`: Removido o parâmetro `next` (depreciado no `vue-router` 5), agora a rota de redirecionamento é retornada. Guards que repassam o `next` para essas funções devem removê-lo e retornar o resultado.
@@ -113,3 +124,4 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 [4.0.0-beta.1]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.1-alpha.5...v4.0.0-beta.1?expand=1
 [4.0.0-beta.2]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.2-alpha.3...v4.0.0-beta.2?expand=1
 [4.0.0-beta.3]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.2...v4.0.0-beta.3?expand=1
+[4.0.0-beta.4]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.4-alpha.1...v4.0.0-beta.4?expand=1
