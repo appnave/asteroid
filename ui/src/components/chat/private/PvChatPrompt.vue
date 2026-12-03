@@ -8,11 +8,11 @@
       :role="noticeRole"
       :status="noticeStatus"
     >
-      <div v-if="props.notice.title" class="text-subtitle2">
+      <span v-if="props.notice.title" class="block text-subtitle2">
         {{ props.notice.title }}
-      </div>
+      </span>
 
-      <div>{{ props.notice.message }}</div>
+      <span class="block">{{ props.notice.message }}</span>
     </qas-alert>
 
     <qas-input
@@ -139,6 +139,16 @@ defineExpose({ focus })
   &__input textarea {
     max-height: 200px;
     overflow-y: auto;
+  }
+
+  // Bloqueado, o campo fica desativado, mas o "Parar" (no append) precisa continuar clicável e com foco visível.
+  &__input.q-field--disabled .q-field__append {
+    pointer-events: auto;
+
+    .q-btn:focus-visible {
+      outline: 2px solid currentcolor !important;
+      outline-offset: 2px;
+    }
   }
 }
 </style>

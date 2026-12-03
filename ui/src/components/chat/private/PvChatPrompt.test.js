@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { mount } from '@vue/test-utils'
 import { describe, expect, test } from 'vitest'
 import { Quasar, QInput, QIcon, QBtn, QSpinner } from 'quasar'
@@ -217,5 +218,21 @@ describe('PvChatPrompt', () => {
     expect(document.activeElement).toBe(getTextarea(wrapper).element)
 
     wrapper.unmount()
+  })
+
+  test('mantém o Parar clicável com o campo desativado pelo bloqueio (regra de CSS)', () => {
+    const source = readFileSync('ui/src/components/chat/private/PvChatPrompt.vue', 'utf8')
+
+    expect(source).toMatch(/&__input\.q-field--disabled \.q-field__append \{\s*pointer-events: auto;/)
+    expect(source).toMatch(/\.q-btn:focus-visible \{\s*outline: [^;]*!important;/)
+  })
+
+  test('título e mensagem do aviso não são blocos dentro de inline', () => {
+    const wrapper = createWrapper({ notice: { type: 'warning', title: 'Atenção', message: 'Detalhe' } })
+    const notice = wrapper.get('[data-cy="chat-notice"]')
+
+    expect(notice.findAll('div.text-subtitle2')).toHaveLength(0)
+    expect(notice.get('span.text-subtitle2').text()).toBe('Atenção')
+    expect(notice.text()).toContain('Detalhe')
   })
 })

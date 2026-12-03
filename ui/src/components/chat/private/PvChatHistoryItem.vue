@@ -14,7 +14,7 @@
     </q-item-section>
 
     <q-item-section side @click.stop>
-      <qas-actions-menu data-cy="chat-history-item-menu" :list="actions" use-dropdown-always :use-label="false" />
+      <qas-actions-menu :button-props="{ 'aria-label': 'Ações da conversa' }" data-cy="chat-history-item-menu" :list="actions" use-dropdown-always :use-label="false" />
     </q-item-section>
 
     <qas-dialog

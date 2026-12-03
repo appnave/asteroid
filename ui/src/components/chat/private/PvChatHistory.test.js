@@ -174,6 +174,7 @@ describe('PvChatHistory', () => {
     const wrapper = createWrapper()
 
     expect(wrapper.findAllComponents({ name: 'QasActionsMenu' })).toHaveLength(3)
+    expect(wrapper.get('[data-cy="chat-history-item-menu"] button').attributes('aria-label')).toBe('Ações da conversa')
 
     await wrapper.findAll('[data-cy="chat-history-item-menu"] button')[0].trigger('click')
     await wait()
