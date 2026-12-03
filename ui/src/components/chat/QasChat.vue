@@ -11,24 +11,49 @@
       @select-chat="onSelectChat"
     />
 
-    <div v-if="isMobile && isHistoryOpen" class="qas-chat__overlay">
-      <div class="qas-chat__backdrop" data-test="chat-mobile-backdrop" @click="isHistoryOpen = false" />
-
-      <pv-chat-history
-        :active-chat-id="props.activeChatId"
-        :chats="props.chats"
-        class="qas-chat__drawer"
-        :loading="props.loadingChats"
-        @delete-chat="emit('delete-chat', $event)"
-        @new-chat="onNewChat"
-        @rename-chat="emit('rename-chat', $event)"
-        @select-chat="onSelectChat"
-      />
-    </div>
+    <q-dialog
+      v-if="isMobile"
+      v-model="isHistoryOpen"
+      full-height
+      position="left"
+      square
+    >
+      <div class="qas-chat__drawer" data-test="chat-mobile-history">
+        <pv-chat-history
+          :active-chat-id="props.activeChatId"
+          :chats="props.chats"
+          :loading="props.loadingChats"
+          @delete-chat="emit('delete-chat', $event)"
+          @new-chat="onNewChat"
+          @rename-chat="emit('rename-chat', $event)"
+          @select-chat="onSelectChat"
+        >
+          <template #header-append>
+            <qas-btn
+              aria-label="Fechar"
+              class="q-ml-sm"
+              color="grey-10"
+              data-test="chat-mobile-close"
+              icon="sym_r_close"
+              variant="tertiary"
+              @click="isHistoryOpen = false"
+            />
+          </template>
+        </pv-chat-history>
+      </div>
+    </q-dialog>
 
     <div class="col column no-wrap qas-chat__main">
       <div v-if="isMobile" class="q-pa-sm">
-        <qas-btn data-test="chat-mobile-toggle" icon="sym_r_menu" label="Conversas" variant="tertiary" @click="isHistoryOpen = true" />
+        <qas-btn
+          :aria-expanded="isHistoryOpen ? 'true' : 'false'"
+          aria-haspopup="dialog"
+          data-test="chat-mobile-toggle"
+          icon="sym_r_menu"
+          label="Conversas"
+          variant="tertiary"
+          @click="isHistoryOpen = true"
+        />
       </div>
 
       <pv-chat-welcome
@@ -170,6 +195,11 @@ const isWelcome = computed(() => !props.activeChatId && !props.messages.length)
 // Aviso inválido nunca bloqueia: só 'blocked' esconde "Tentar novamente".
 const canRetry = computed(() => props.notice?.type !== 'blocked')
 
+// O painel do celular não sobrevive à troca para desktop (nem reabre sozinho ao voltar).
+watch(isMobile, value => {
+  if (!value) isHistoryOpen.value = false
+})
+
 // Após enviar, o pai pode demorar (rede) para criar a conversa e anexar a mensagem.
 // Por isso a rolagem e o foco esperam a conversa aparecer, em vez de um tick fixo.
 let isPendingSend = false
@@ -246,25 +276,15 @@ function onSelectChat (id) {
     width: 100%;
   }
 
-  &__overlay {
-    inset: 0;
-    position: absolute;
-    z-index: 10;
-  }
-
-  &__backdrop {
-    background-color: $grey-9;
-    inset: 0;
-    opacity: 0.4;
-    position: absolute;
-  }
-
   &__drawer {
     background-color: $grey-1;
-    bottom: 0;
-    left: 0;
-    position: absolute;
-    top: 0;
+    height: 100%;
+    max-width: 85vw;
+
+    .pv-chat-history {
+      border-right: 0;
+      max-width: 100%;
+    }
   }
 }
 </style>

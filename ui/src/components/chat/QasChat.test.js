@@ -1,6 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { Quasar, QBtn, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner, Screen } from 'quasar'
+import { Quasar, QBtn, QDialog, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner, Screen } from 'quasar'
 import { nextTick } from 'vue'
 
 import QasChat from './QasChat.vue'
@@ -27,7 +27,7 @@ function createWrapper (props = {}) {
     props: { chats, shortcuts, ...props },
     attachTo: document.body,
     global: {
-      plugins: [[Quasar, { components: { QBtn, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner } }]],
+      plugins: [[Quasar, { components: { QBtn, QDialog, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner } }]],
       stubs: { QasDialog: true }
     }
   })
@@ -35,6 +35,21 @@ function createWrapper (props = {}) {
   wrappers.push(wrapper)
 
   return wrapper
+}
+
+// O Screen é ligado depois da montagem: a instalação do Quasar recalcula os breakpoints.
+async function createMobileWrapper (props) {
+  const wrapper = createWrapper(props)
+
+  Screen.lt.md = true
+  await nextTick()
+
+  return wrapper
+}
+
+async function openMobileHistory (wrapper) {
+  await wrapper.get('[data-test="chat-mobile-toggle"]').trigger('click')
+  await flushPromises()
 }
 
 describe('QasChat', () => {
@@ -177,29 +192,100 @@ describe('QasChat', () => {
     warn.mockRestore()
   })
 
-  test('celular: histórico escondido, botão Conversas abre e selecionar fecha', async () => {
-    Screen.lt.md = true
-    const wrapper = createWrapper({ activeChatId: 'a', messages: [user('1')] })
+  test('celular: histórico escondido, botão Conversas abre um diálogo modal e selecionar fecha', async () => {
+    const wrapper = await createMobileWrapper({ activeChatId: 'a', messages: [user('1')] })
+    const toggle = wrapper.get('[data-test="chat-mobile-toggle"]')
 
     expect(wrapper.findComponent(PvChatHistory).exists()).toBe(false)
+    expect(toggle.attributes('aria-expanded')).toBe('false')
 
-    await wrapper.find('[data-test="chat-mobile-toggle"]').trigger('click')
+    await openMobileHistory(wrapper)
+
+    const dialog = document.body.querySelector('[data-test="chat-mobile-history"]')
 
     expect(wrapper.findComponent(PvChatHistory).exists()).toBe(true)
+    expect(dialog.closest('[role="dialog"]').getAttribute('aria-modal')).toBe('true')
+    expect(toggle.attributes('aria-expanded')).toBe('true')
 
     wrapper.findComponent(PvChatHistory).vm.$emit('select-chat', 'a')
     await nextTick()
 
     expect(wrapper.emitted('select-chat')).toEqual([['a']])
     expect(wrapper.findComponent(PvChatHistory).exists()).toBe(false)
+    expect(toggle.attributes('aria-expanded')).toBe('false')
   })
 
-  test('celular: clicar no fundo fecha o histórico', async () => {
-    Screen.lt.md = true
-    const wrapper = createWrapper({ activeChatId: 'a', messages: [user('1')] })
+  test('celular: Nova conversa fecha o histórico e emite new-chat', async () => {
+    const wrapper = await createMobileWrapper({ activeChatId: 'a', messages: [user('1')] })
 
-    await wrapper.find('[data-test="chat-mobile-toggle"]').trigger('click')
-    await wrapper.find('[data-test="chat-mobile-backdrop"]').trigger('click')
+    await openMobileHistory(wrapper)
+
+    wrapper.findComponent(PvChatHistory).vm.$emit('new-chat')
+    await nextTick()
+
+    expect(wrapper.emitted('new-chat')).toHaveLength(1)
+    expect(wrapper.findComponent(PvChatHistory).exists()).toBe(false)
+  })
+
+  test('celular: o foco entra no histórico e Escape fecha devolvendo o foco ao botão Conversas', async () => {
+    const wrapper = await createMobileWrapper({ activeChatId: 'a', messages: [user('1')] })
+    const toggle = wrapper.get('[data-test="chat-mobile-toggle"]').element
+
+    // O QDialog só move o foco quando termina a transição de entrada.
+    vi.useFakeTimers()
+
+    try {
+      toggle.focus()
+      await openMobileHistory(wrapper)
+      vi.runAllTimers()
+      await flushPromises()
+
+      const dialog = document.body.querySelector('[data-test="chat-mobile-history"]').closest('[role="dialog"]')
+
+      expect(dialog.contains(document.activeElement)).toBe(true)
+
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27 }))
+      window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape', keyCode: 27 }))
+      await flushPromises()
+      vi.runAllTimers()
+      await flushPromises()
+
+      expect(wrapper.findComponent(PvChatHistory).exists()).toBe(false)
+      expect(document.activeElement).toBe(toggle)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  test('celular: botão Fechar fecha o histórico', async () => {
+    const wrapper = await createMobileWrapper({ activeChatId: 'a', messages: [user('1')] })
+
+    await openMobileHistory(wrapper)
+
+    const close = document.body.querySelector('[data-test="chat-mobile-close"]')
+
+    expect(close.getAttribute('aria-label')).toBe('Fechar')
+
+    close.click()
+    await nextTick()
+
+    expect(wrapper.findComponent(PvChatHistory).exists()).toBe(false)
+  })
+
+  test('celular: ao sair do tamanho de celular o painel fecha', async () => {
+    const wrapper = await createMobileWrapper({ activeChatId: 'a', messages: [user('1')] })
+
+    await openMobileHistory(wrapper)
+
+    Screen.lt.md = false
+    await nextTick()
+
+    // volta a ser desktop: só o histórico fixo, sem o diálogo
+    expect(wrapper.findAllComponents(PvChatHistory)).toHaveLength(1)
+    expect(document.body.querySelector('[data-test="chat-mobile-history"]')).toBeNull()
+
+    Screen.lt.md = true
+    await nextTick()
 
     expect(wrapper.findComponent(PvChatHistory).exists()).toBe(false)
   })

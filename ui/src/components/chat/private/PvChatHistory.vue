@@ -1,13 +1,15 @@
 <template>
   <aside class="column no-wrap pv-chat-history">
-    <div class="q-pa-sm">
+    <div class="items-center no-wrap q-pa-sm row">
       <qas-btn
-        class="full-width"
+        class="col"
         data-test="chat-history-new"
         icon="sym_r_add"
         label="Nova conversa"
         @click="emit('new-chat')"
       />
+
+      <slot name="header-append" />
     </div>
 
     <div class="col overflow-auto q-pb-sm q-px-sm">
