@@ -122,6 +122,15 @@ export default async function (api) {
       'laravel-echo'
     ])
 
+    /**
+     * O alias "asteroid" não deve ser pré-empacotado pelo Vite em dev, pois o pacote pré-empacotado tem cópias
+     * próprias dos composables. Os componentes (importados pelo src) usariam outra instância, quebrando estados
+     * compartilhados, como o "filterQuery" do useDefaultFilters usado pelo QasSelectFilter e pelo
+     * setDefaultFiltersBeforeEnter.
+     */
+    viteConf.optimizeDeps.exclude = viteConf.optimizeDeps.exclude || []
+    viteConf.optimizeDeps.exclude.push('asteroid')
+
     viteConf.plugins = viteConf.plugins || []
     viteConf.plugins.push(ComponentsVite(unpluginVueComponentsConfig))
   })
