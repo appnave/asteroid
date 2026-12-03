@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { Quasar, QIcon, QBtn, QSpinner, QSkeleton } from 'quasar'
-import { nextTick } from 'vue'
+import { nextTick, reactive } from 'vue'
 
 import PvChatMessages from './PvChatMessages.vue'
 import PvChatMessage from './PvChatMessage.vue'
@@ -70,6 +70,8 @@ describe('PvChatMessages', () => {
     const wrapper = createWrapper({ messages: [user('1')] })
     const el = wrapper.element
 
+    await nextTick() // deixa passar a rolagem da montagem
+
     setGeometry(el, { scrollTop: 560 })
     await wrapper.setProps({ messages: [user('1'), assistant('2')] })
     await nextTick()
@@ -78,21 +80,50 @@ describe('PvChatMessages', () => {
   })
 
   test('rola quando o texto cresce em streaming', async () => {
-    const messages = [user('1'), assistant('2', 'a')]
+    const messages = reactive([user('1'), assistant('2', 'a')])
     const wrapper = createWrapper({ messages })
     const el = wrapper.element
 
+    await nextTick() // deixa passar a rolagem da montagem
+
     setGeometry(el, { scrollTop: 560 })
     messages[1].parts[0].text = 'abc'
-    await wrapper.setProps({ messages: [...messages] })
+    await nextTick()
     await nextTick()
 
     expect(el.scrollTop).toBe(1000)
   })
 
+  test('rola para o fim ao montar com mensagens', async () => {
+    const spy = vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(1000)
+    const wrapper = createWrapper({ messages: [user('1'), assistant('2')] })
+
+    await nextTick()
+
+    expect(wrapper.element.scrollTop).toBe(1000)
+
+    spy.mockRestore()
+  })
+
+  test('rola para o fim quando o loading termina', async () => {
+    const spy = vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(1000)
+    const wrapper = createWrapper({ messages: [user('1'), assistant('2')], loading: true })
+
+    await nextTick()
+    wrapper.element.scrollTop = 0
+    await wrapper.setProps({ loading: false })
+    await nextTick()
+
+    expect(wrapper.element.scrollTop).toBe(1000)
+
+    spy.mockRestore()
+  })
+
   test('não rola quando a pessoa subiu', async () => {
     const wrapper = createWrapper({ messages: [user('1')] })
     const el = wrapper.element
+
+    await nextTick() // deixa passar a rolagem da montagem
 
     setGeometry(el, { scrollTop: 100 })
     await wrapper.setProps({ messages: [user('1'), assistant('2')] })

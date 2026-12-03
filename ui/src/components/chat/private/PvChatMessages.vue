@@ -33,7 +33,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 import PvChatMessage from './PvChatMessage.vue'
 import PvChatThinkingState from './PvChatThinkingState.vue'
@@ -99,6 +99,19 @@ watch(
   },
   { deep: true, flush: 'pre' }
 )
+
+// Ao abrir uma conversa existente (montagem ou fim do loading), vai para o fim.
+async function scrollToBottomAfterRender () {
+  await nextTick()
+
+  scrollToBottom()
+}
+
+watch(() => props.loading, loading => {
+  if (!loading) scrollToBottomAfterRender()
+})
+
+onMounted(scrollToBottomAfterRender)
 
 defineExpose({ scrollToBottom })
 </script>
