@@ -6,6 +6,8 @@
         data-cy="chat-history-new"
         icon="sym_r_add"
         label="Nova conversa"
+        use-magic-ai-color
+        variant="secondary"
         @click="emit('new-chat')"
       />
 
@@ -13,8 +15,8 @@
     </div>
 
     <div class="col overflow-auto q-pb-sm q-px-sm">
-      <div v-if="props.loading" data-cy="chat-history-loading">
-        <q-skeleton v-for="index in 4" :key="index" class="q-mb-sm" height="44px" type="rect" />
+      <div v-if="props.loading" class="q-gutter-sm" data-cy="chat-history-loading">
+        <qas-skeleton v-for="index in 4" :key="index" height="44px" type="rect" />
       </div>
 
       <div v-else-if="!sortedChats.length" class="q-pa-md text-center" data-cy="chat-history-empty">
@@ -42,6 +44,7 @@ import { computed } from 'vue'
 import PvChatHistoryItem from './PvChatHistoryItem.vue'
 import QasBtn from '../../btn/QasBtn.vue'
 import QasEmptyResultText from '../../empty-result-text/QasEmptyResultText.vue'
+import QasSkeleton from '../../skeleton/QasSkeleton.vue'
 import { sortChats } from '../helpers/chat-state'
 
 defineOptions({ name: 'PvChatHistory' })
@@ -70,8 +73,7 @@ const sortedChats = computed(() => sortChats(props.chats))
 
 <style lang="scss">
 .pv-chat-history {
-  background-color: $grey-1;
-  border-right: 1px solid $separator-color;
+  border-right: 1px solid $border-grey;
   flex-shrink: 0;
   height: 100%;
   width: 280px;

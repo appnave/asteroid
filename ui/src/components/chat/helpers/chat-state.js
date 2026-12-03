@@ -1,4 +1,6 @@
-import { format, isValid } from 'date-fns'
+import { isValid } from 'date-fns'
+
+import { dateTime } from '../../../helpers/filters'
 
 const TOOL_ERROR_STATES = ['output-error', 'output-denied']
 
@@ -79,5 +81,5 @@ export function sortChats (chats) {
 export function formatChatDate (value) {
   const time = toTime(value)
 
-  return time === null ? '' : format(time, 'dd/MM/yyyy HH:mm')
+  return time === null ? '' : dateTime(new Date(time), 'dd/MM/yyyy HH:mm')
 }

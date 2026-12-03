@@ -1,6 +1,22 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, test, vi } from 'vitest'
-import { Quasar, QBtn, QDialog, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner, Screen } from 'quasar'
+import {
+  Quasar,
+  QBtn,
+  QDialog,
+  QIcon,
+  QInput,
+  QItem,
+  QItemLabel,
+  QItemSection,
+  QList,
+  QMenu,
+  QSeparator,
+  QSkeleton,
+  QSpinner,
+  QTooltip,
+  Screen
+} from 'quasar'
 import { nextTick } from 'vue'
 
 import QasChat from './QasChat.vue'
@@ -27,7 +43,8 @@ function createWrapper (props = {}) {
     props: { chats, shortcuts, ...props },
     attachTo: document.body,
     global: {
-      plugins: [[Quasar, { components: { QBtn, QDialog, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner } }]],
+      plugins: [[Quasar, { components: { QBtn, QDialog, QIcon, QInput, QItem, QItemLabel, QItemSection, QList, QMenu, QSeparator, QSkeleton, QSpinner, QTooltip } }]],
+      provide: { qas: {} },
       stubs: { QasDialog: true }
     }
   })

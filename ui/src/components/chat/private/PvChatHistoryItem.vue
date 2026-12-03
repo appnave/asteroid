@@ -1,39 +1,20 @@
 <template>
   <q-item
     :active="props.active"
+    active-class="q-router-link--active"
     :aria-current="props.active ? 'true' : undefined"
-    class="pv-chat-history-item"
     clickable
     data-cy="chat-history-item"
     @click="emit('select', props.chat.id)"
   >
     <q-item-section class="pv-chat-history-item__content">
-      <div class="ellipsis pv-chat-history-item__title text-body2">{{ title }}</div>
+      <div class="ellipsis text-subtitle2">{{ title }}</div>
 
-      <div v-if="date" class="text-caption text-grey-7" data-cy="chat-history-item-date">{{ date }}</div>
+      <div v-if="date" class="text-caption text-grey-6" data-cy="chat-history-item-date">{{ date }}</div>
     </q-item-section>
 
-    <q-item-section side>
-      <qas-btn
-        aria-label="Ações da conversa"
-        color="grey-10"
-        data-cy="chat-history-item-menu"
-        icon="sym_r_more_vert"
-        variant="tertiary"
-        @click.stop
-      >
-        <q-menu v-model="isMenuOpen" anchor="bottom right" self="top right">
-          <q-list dense>
-            <q-item clickable @click="openRename">
-              <q-item-section>Renomear</q-item-section>
-            </q-item>
-
-            <q-item clickable @click="openDelete">
-              <q-item-section>Excluir</q-item-section>
-            </q-item>
-          </q-list>
-        </q-menu>
-      </qas-btn>
+    <q-item-section side @click.stop>
+      <qas-actions-menu data-cy="chat-history-item-menu" :list="actions" use-dropdown-always :use-label="false" />
     </q-item-section>
 
     <qas-dialog
@@ -45,14 +26,7 @@
       @ok="saveRename"
     >
       <template #description>
-        <q-input
-          v-model="renameValue"
-          autofocus
-          data-cy="chat-history-rename-input"
-          dense
-          label="Título"
-          outlined
-        />
+        <qas-input v-model="renameValue" autofocus data-cy="chat-history-rename-input" label="Título" />
       </template>
     </qas-dialog>
 
@@ -70,8 +44,9 @@
 <script setup>
 import { computed, ref } from 'vue'
 
-import QasBtn from '../../btn/QasBtn.vue'
+import QasActionsMenu from '../../actions-menu/QasActionsMenu.vue'
 import QasDialog from '../../dialog/QasDialog.vue'
+import QasInput from '../../input/QasInput.vue'
 import { formatChatDate } from '../helpers/chat-state'
 
 defineOptions({ name: 'PvChatHistoryItem' })
@@ -90,23 +65,25 @@ const props = defineProps({
 
 const emit = defineEmits(['select', 'rename', 'delete'])
 
-const isMenuOpen = ref(false)
 const isRenameOpen = ref(false)
 const isDeleteOpen = ref(false)
 const renameValue = ref('')
+
+const actions = {
+  rename: { icon: 'sym_r_edit', label: 'Renomear', handler: openRename },
+  delete: { icon: 'sym_r_delete', label: 'Excluir', handler: openDelete }
+}
 
 const trimmedTitle = computed(() => props.chat.title?.trim() || '')
 const title = computed(() => trimmedTitle.value || 'Conversa sem título')
 const date = computed(() => formatChatDate(props.chat.updatedAt))
 
 function openRename () {
-  isMenuOpen.value = false
   renameValue.value = trimmedTitle.value
   isRenameOpen.value = true
 }
 
 function openDelete () {
-  isMenuOpen.value = false
   isDeleteOpen.value = true
 }
 
@@ -128,11 +105,7 @@ function confirmDelete () {
 </script>
 
 <style lang="scss">
-.pv-chat-history-item {
-  border-radius: $generic-border-radius;
-
-  &__content {
-    min-width: 0;
-  }
+.pv-chat-history-item__content {
+  min-width: 0;
 }
 </style>

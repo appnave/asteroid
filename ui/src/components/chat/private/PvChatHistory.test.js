@@ -1,30 +1,12 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, test } from 'vitest'
-import { Quasar, QBtn, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner } from 'quasar'
-import { h } from 'vue'
+import {
+  Quasar, QBtn, QDialog, QField, QForm, QIcon, QInput, QItem, QItemLabel, QItemSection,
+  QList, QMenu, QSeparator, QSkeleton, QSpinner, QTooltip
+} from 'quasar'
 
 import PvChatHistory from './PvChatHistory.vue'
-
-// Stub por nome: só substitui o QasDialog se o componente o importar de fato.
-const QasDialogStub = {
-  props: {
-    modelValue: { type: Boolean, default: false },
-    title: { type: String, default: '' },
-    description: { type: String, default: '' }
-  },
-
-  emits: ['ok', 'update:modelValue'],
-
-  setup (props, { emit, slots }) {
-    return () => props.modelValue
-      ? h('div', { 'data-cy': 'dialog', 'data-title': props.title }, [
-        h('p', { 'data-cy': 'dialog-description' }, props.description),
-        slots.description?.(),
-        h('button', { 'data-cy': 'dialog-ok', onClick: () => emit('ok') })
-      ])
-      : null
-  }
-}
+import QasBtn from '../../btn/QasBtn.vue'
 
 const chats = [
   { id: 'a', title: 'Antiga', updatedAt: '2026-01-01T10:00:00' },
@@ -43,8 +25,26 @@ function createWrapper (props = {}) {
     props: { chats, ...props },
     attachTo: document.body,
     global: {
-      plugins: [[Quasar, { components: { QBtn, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner } }]],
-      stubs: { QasDialog: QasDialogStub }
+      plugins: [[Quasar, {
+        components: {
+          QBtn,
+          QDialog,
+          QField,
+          QForm,
+          QIcon,
+          QInput,
+          QItem,
+          QItemLabel,
+          QItemSection,
+          QList,
+          QMenu,
+          QSeparator,
+          QSkeleton,
+          QSpinner,
+          QTooltip
+        }
+      }]],
+      provide: { qas: {} }
     }
   })
 
@@ -56,14 +56,33 @@ function createWrapper (props = {}) {
 const items = wrapper => wrapper.findAll('[data-cy="chat-history-item"]')
 const body = () => document.body
 
-async function openMenuAction (wrapper, index, label) {
-  await wrapper.findAll('[data-cy="chat-history-item-menu"]')[index].trigger('click')
-  await new Promise(resolve => setTimeout(resolve, 0))
+const wait = () => new Promise(resolve => setTimeout(resolve, 20))
 
-  const action = [...body().querySelectorAll('.q-menu .q-item')].find(el => el.textContent.trim() === label)
+async function openMenuAction (wrapper, index, label) {
+  await wrapper.findAll('[data-cy="chat-history-item-menu"] button')[index].trigger('click')
+  await wait()
+
+  const action = [...body().querySelectorAll('[data-cy="actions-menu-list-item"]')].find(el => el.querySelector('.q-item__label').textContent.trim() === label)
 
   action.click()
-  await wrapper.vm.$nextTick()
+  await wait()
+}
+
+const dialogEl = () => [...body().querySelectorAll('[data-cy="dialog"]')].at(-1)
+const okButton = () => body().querySelector('[data-cy="dialog-ok-btn"]')
+const renameInput = () => body().querySelector('[data-cy="chat-history-rename-input"]')
+
+async function setRenameValue (value) {
+  const input = renameInput()
+
+  input.value = value
+  input.dispatchEvent(new Event('input'))
+  await wait()
+}
+
+async function submitDialog () {
+  okButton().click()
+  await wait()
 }
 
 describe('PvChatHistory', () => {
@@ -92,7 +111,7 @@ describe('PvChatHistory', () => {
 
     await openMenuAction(wrapper, 0, 'Renomear')
 
-    expect(wrapper.get('[data-cy="chat-history-rename-input"]').element.value).toBe('')
+    expect(renameInput().value).toBe('')
   })
 
   test('marca a conversa ativa', () => {
@@ -103,12 +122,29 @@ describe('PvChatHistory', () => {
     expect(list[0].attributes('aria-current')).toBeUndefined()
   })
 
+  test('item ativo usa q-router-link--active', () => {
+    const wrapper = createWrapper({ activeChatId: 'c' })
+    const list = items(wrapper)
+
+    expect(list[1].classes()).toContain('q-router-link--active')
+    expect(list[1].attributes('aria-current')).toBe('true')
+    expect(list[0].classes()).not.toContain('q-router-link--active')
+  })
+
   test('clicar seleciona', async () => {
     const wrapper = createWrapper()
 
     await items(wrapper)[0].trigger('click')
 
     expect(wrapper.emitted('select-chat')[0]).toEqual(['b'])
+  })
+
+  test('Nova conversa é QasBtn secondary com magic-ai', () => {
+    const wrapper = createWrapper()
+    const btn = wrapper.findComponent(QasBtn)
+
+    expect(btn.props('variant')).toBe('secondary')
+    expect(btn.props('useMagicAiColor')).toBe(true)
   })
 
   test('Nova conversa emite new-chat', async () => {
@@ -125,20 +161,49 @@ describe('PvChatHistory', () => {
     expect(wrapper.get('[data-cy="chat-history-empty"]').text()).toBe('Nenhuma conversa ainda')
   })
 
-  test('loading mostra skeleton', () => {
+  test('carregando usa QasSkeleton', () => {
     const wrapper = createWrapper({ loading: true })
 
+    expect(wrapper.findAllComponents({ name: 'QasSkeleton' }).length).toBeGreaterThan(0)
     expect(wrapper.find('[data-cy="chat-history-loading"] .q-skeleton').exists()).toBe(true)
     expect(items(wrapper)).toHaveLength(0)
     expect(wrapper.find('[data-cy="chat-history-empty"]').exists()).toBe(false)
   })
 
-  test('clicar no menu não seleciona a conversa', async () => {
+  test('ações pelo QasActionsMenu sem selecionar a conversa', async () => {
     const wrapper = createWrapper()
 
-    await wrapper.findAll('[data-cy="chat-history-item-menu"]')[0].trigger('click')
+    expect(wrapper.findAllComponents({ name: 'QasActionsMenu' })).toHaveLength(3)
 
+    await wrapper.findAll('[data-cy="chat-history-item-menu"] button')[0].trigger('click')
+    await wait()
+
+    const labels = [...body().querySelectorAll('[data-cy="actions-menu-list-item"]')].map(el => el.querySelector('.q-item__label').textContent.trim())
+
+    expect(labels).toEqual(['Renomear', 'Excluir'])
     expect(wrapper.emitted('select-chat')).toBeUndefined()
+
+    body().querySelector('[data-cy="actions-menu-list-item"]').click()
+    await wait()
+    expect(dialogEl().textContent).toContain('Renomear conversa')
+    expect(wrapper.emitted('select-chat')).toBeUndefined()
+
+    body().querySelector('[data-cy="dialog-cancel-btn"]').click()
+    await wait()
+
+    await openMenuAction(wrapper, 0, 'Excluir')
+    expect(dialogEl().textContent).toContain('Excluir conversa?')
+    expect(wrapper.emitted('select-chat')).toBeUndefined()
+  })
+
+  test('renomear usa QasInput dentro do QasDialog', async () => {
+    const wrapper = createWrapper()
+
+    await openMenuAction(wrapper, 0, 'Renomear')
+
+    expect(wrapper.findComponent({ name: 'QasInput' }).exists()).toBe(true)
+    expect(dialogEl().contains(renameInput())).toBe(true)
+    expect(dialogEl().textContent).toContain('Título')
   })
 
   test('renomear: abre com o título atual, salva com trim, ignora vazio ou igual', async () => {
@@ -146,26 +211,23 @@ describe('PvChatHistory', () => {
 
     await openMenuAction(wrapper, 0, 'Renomear')
 
-    expect(wrapper.get('[data-cy="dialog"]').attributes('data-title')).toBe('Renomear conversa')
-
-    const input = wrapper.get('[data-cy="chat-history-rename-input"]')
-
-    expect(input.element.value).toBe('Recente')
+    expect(dialogEl().textContent).toContain('Renomear conversa')
+    expect(renameInput().value).toBe('Recente')
 
     // igual ao atual: ignora (e fecha o diálogo)
-    await wrapper.get('[data-cy="dialog-ok"]').trigger('click')
+    await submitDialog()
     expect(wrapper.emitted('rename-chat')).toBeUndefined()
 
     // vazio: ignora
     await openMenuAction(wrapper, 0, 'Renomear')
-    await wrapper.get('[data-cy="chat-history-rename-input"]').setValue('   ')
-    await wrapper.get('[data-cy="dialog-ok"]').trigger('click')
+    await setRenameValue('   ')
+    await submitDialog()
     expect(wrapper.emitted('rename-chat')).toBeUndefined()
 
     // novo título: salva com trim
     await openMenuAction(wrapper, 0, 'Renomear')
-    await wrapper.get('[data-cy="chat-history-rename-input"]').setValue('  Novo nome  ')
-    await wrapper.get('[data-cy="dialog-ok"]').trigger('click')
+    await setRenameValue('  Novo nome  ')
+    await submitDialog()
     expect(wrapper.emitted('rename-chat')[0]).toEqual([{ id: 'b', title: 'Novo nome' }])
   })
 
@@ -174,10 +236,10 @@ describe('PvChatHistory', () => {
 
     await openMenuAction(wrapper, 1, 'Excluir')
 
-    expect(wrapper.get('[data-cy="dialog"]').attributes('data-title')).toBe('Excluir conversa?')
-    expect(wrapper.get('[data-cy="dialog-description"]').text()).toBe('Esta conversa será excluída e não poderá ser recuperada.')
+    expect(dialogEl().textContent).toContain('Excluir conversa?')
+    expect(body().querySelector('[data-cy="dialog-description"]').textContent.trim()).toBe('Esta conversa será excluída e não poderá ser recuperada.')
 
-    await wrapper.get('[data-cy="dialog-ok"]').trigger('click')
+    await submitDialog()
 
     expect(wrapper.emitted('delete-chat')[0]).toEqual(['c'])
   })
