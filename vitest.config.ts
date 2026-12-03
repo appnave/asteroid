@@ -19,6 +19,12 @@ export default defineConfig({
       'ui/src/components/**/*.{js,ts}'
     ],
 
+    server: {
+      deps: {
+        inline: ['@bildvitta/composables']
+      }
+    },
+
     deps: {
       optimizer: {
         client: {
