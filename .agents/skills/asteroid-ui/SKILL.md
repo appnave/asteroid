@@ -82,7 +82,7 @@ components/
 | **Mídia** | `QasAvatar`, `QasGallery`, `QasGalleryCard`, `QasCardImage`, `QasUploader`, `QasSignaturePad`, `QasSignatureUploader`, `QasPdfViewer`, `QasMap`, `QasChartView` |
 | **Ações** | `QasBtn`, `QasBtnDropdown`, `QasActions`, `QasActionsMenu`, `QasCopy`, `QasDelete`, `QasWhatsappLink` |
 | **Dados** | `QasBoardGenerator`, `QasTreeGenerator`, `QasTransfer`, `QasSortable`, `QasSelectList`, `QasSelectListDialog`, `QasSearchBox`, `QasSearchInput`, `QasReportsFilters`, `QasFilters` |
-| **Display** | `QasCard`, `QasBox`, `QasLabel`, `QasBreakline`, `QasHeader`, `QasPageHeader`, `QasProfile`, `QasTimeline`, `QasTextTruncate`, `QasExpansionItem`, `QasWelcome`, `QasResizer`, `QasGrabbable`, `QasToggleVisibility` |
+| **Display** | `QasCard`, `QasBox`, `QasLabel`, `QasBreakline`, `QasHeader`, `QasPageHeader`, `QasProfile`, `QasTimeline`, `QasInteractions`, `QasTextTruncate`, `QasExpansionItem`, `QasWelcome`, `QasResizer`, `QasGrabbable`, `QasToggleVisibility` |
 | **Páginas** | `NotFound` (404), `Forbidden` (403), `ServerError` (500), `Unauthorized` (401) |
 
 ### Componentes-Chave (Core)
@@ -216,7 +216,9 @@ $dark: #212121;
 ```
 
 ### Spacing Scale (base 16px)
-none(0), 2xs(4), xs(8), sm(12), md(16), lg(24), xl(32), 2xl(40), 3xl(48), 4xl(56), 5xl(64)
+none(0), xs(4), sm(8), md(16), lg(24), xl(32), 2xl(40), 3xl(48), 4xl(56), 5xl(64) — CSS var `--qas-spacing-<tamanho>` e classes `q-pa-*`, `q-mt-*`, `q-gutter-*` etc.
+
+> Regras de uso dos tokens e classes utilitárias (Design System primeiro): ver a seção "Estilo: Design System primeiro" na skill `asteroid-coding-conventions`.
 
 ### Typography
 Mapa Sass para h1-h6, subtitles, body — cada entrada com: `size`, `line-height`, `letter-spacing`, `weight`.

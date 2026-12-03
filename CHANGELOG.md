@@ -14,6 +14,15 @@ Podemos ter pequenas breaking changes sem alterar o `major` version, apesar de s
 Devemos adicionar o comentário `<!-- N/A -->` (Não adicionar), para que não precise adicionar um item do changelog ao lançar uma nova versão stable.
 Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicionados. Caso adicionado na linha, será considerado apenas ela.
 
+## Não publicado
+### Adicionado
+- `QasInteractions`: novo componente de interações entre usuários (timeline com infinite scroll invertido, layouts de mensagem recebida, enviada e nota interna, anexos com visualizar/baixar e formulário com campos via prop, abas customizáveis e nota interna obrigatória).
+- `QasInfiniteScroll`: nova prop `reverse` (modo chat), o scroll começa no fim e carrega mais itens ao chegar no topo.
+
+### Corrigido
+- `QasInfiniteScroll`: quando a prop `max-height` é definida, o scroll passa a ser o próprio container do componente (inclusive dentro de overlay) em vez de um seletor global, evitando conflito entre múltiplas instâncias e o scroll do drawer.
+- `QasInfiniteScroll`: o método `refresh` agora volta a buscar os itens mesmo após uma busca anterior com erro.
+
 ## [4.0.0-beta.4] - 02-12-2026
 ### Adicionado
 - `boot/notifications`: adicionado suporte ao Laravel Reverb como servidor de websocket. Quando a env `REVERB_APP_KEY` estiver definida, a conexão é feita no Reverb (`REVERB_HOST`, `REVERB_PORT` e `REVERB_SCHEME`); sem ela, continua conectando no Ably (`ABLY_KEY`), sem mudanças para as aplicações que ainda não migraram.

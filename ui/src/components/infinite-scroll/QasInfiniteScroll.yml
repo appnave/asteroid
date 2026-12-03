@@ -40,8 +40,13 @@ props:
     examples: ["{ offset: 500 }"]
 
   max-height:
-    desc: Seta a altura do container do infinite scroll, caso queira que o infinite scroll fique em um box por exemplo.
+    desc: Seta a altura do container do infinite scroll, caso queira que o infinite scroll fique em um box por exemplo. Quando definida, o scroll é feito no próprio container, inclusive dentro de overlay.
     type: String
+
+  reverse:
+    desc: Habilita o modo invertido (estilo chat), o scroll começa no fim e carrega mais itens ao chegar no topo. A API deve retornar os itens do mais recente para o mais antigo, cada página é invertida e inserida no início da lista. Recomendado usar junto com a prop "max-height".
+    default: false
+    type: Boolean
 
 events:
   '@update:list -> function (newList)':

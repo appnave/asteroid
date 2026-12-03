@@ -218,6 +218,10 @@ export default [
         path: '/components/input'
       },
       {
+        name: 'Interactions',
+        path: '/components/interactions'
+      },
+      {
         name: 'Label',
         path: '/components/label'
       },

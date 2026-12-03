@@ -24,3 +24,5 @@ A API também deve aceitar os parâmetros "offset" e "limit".
 ## Uso
 
 <doc-example file="QasInfiniteScroll/Basic" title="Básico" />
+
+<doc-example file="QasInfiniteScroll/Reverse" title="Invertido (estilo chat)" />
