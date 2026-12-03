@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { mount } from '@vue/test-utils'
 import { describe, expect, test } from 'vitest'
 import { Quasar, QIcon, QBtn, QSpinner } from 'quasar'
@@ -144,5 +145,22 @@ describe('PvChatMessage', () => {
     const wrapper = createWrapper({ message: textMessage('a'.repeat(300)) })
 
     expect(wrapper.get('[data-test="chat-text-part"]').classes()).toContain('pv-chat-text-part')
+  })
+
+  test('títulos do markdown usam tamanhos de resposta, não de página, e há estilo de citação e linha', () => {
+    const source = readFileSync('ui/src/components/chat/private/PvChatTextPart.vue', 'utf8')
+
+    expect(source).toMatch(/h1\s*\{[^}]*font-size:\s*1\.25rem/)
+    expect(source).toMatch(/h2\s*\{[^}]*font-size:\s*1\.125rem/)
+    expect(source).toMatch(/h3,\s*h4,\s*h5,\s*h6\s*\{[^}]*font-size:\s*1rem/)
+    expect(source).toMatch(/blockquote\s*\{[^}]*border-left:[^;]*\$separator-color/)
+    expect(source).toMatch(/hr\s*\{/)
+  })
+
+  test('Pensando… continua visível em modo de alto contraste (forced-colors)', () => {
+    const source = readFileSync('ui/src/components/chat/private/PvChatThinkingState.vue', 'utf8')
+
+    expect(source).toMatch(/@media \(forced-colors: active\)\s*\{[^}]*color:\s*CanvasText/)
+    expect(source).toMatch(/@media \(forced-colors: active\)\s*\{[^}]*-webkit-text-fill-color:\s*currentColor/)
   })
 })

@@ -85,6 +85,16 @@ describe('PvChatHistory', () => {
     expect(wrapper.find('[data-test="chat-history-item-date"]').exists()).toBe(false)
   })
 
+  test('título só com espaços vira Conversa sem título e renomear abre vazio', async () => {
+    const wrapper = createWrapper({ chats: [{ id: 'x', title: '   ', updatedAt: '2026-01-01T10:00:00' }] })
+
+    expect(items(wrapper)[0].text()).toContain('Conversa sem título')
+
+    await openMenuAction(wrapper, 0, 'Renomear')
+
+    expect(wrapper.get('[data-test="chat-history-rename-input"]').element.value).toBe('')
+  })
+
   test('marca a conversa ativa', () => {
     const wrapper = createWrapper({ activeChatId: 'c' })
     const list = items(wrapper)

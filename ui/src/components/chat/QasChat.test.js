@@ -321,4 +321,23 @@ describe('QasChat', () => {
 
     expect(container.scrollTop).toBe(1000)
   })
+
+  test.each([
+    ['select-chat', 'b'],
+    ['new-chat', undefined]
+  ])('envio pendente na tela inicial é descartado ao usar %s', async (event, payload) => {
+    const wrapper = createWrapper()
+
+    wrapper.findComponent(PvChatPrompt).vm.$emit('send', 'pergunta')
+    await flushPromises()
+
+    wrapper.findComponent(PvChatHistory).vm.$emit(event, payload)
+    await flushPromises()
+
+    document.body.focus()
+    await wrapper.setProps({ activeChatId: 'b', messages: [user('9', 'outra conversa')] })
+    await flushPromises()
+
+    expect(document.activeElement).not.toBe(wrapper.find('[data-test="chat-prompt-input"]').element)
+  })
 })

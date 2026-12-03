@@ -23,6 +23,13 @@ defineOptions({ name: 'PvChatThinkingState' })
     @media (prefers-reduced-motion: reduce) {
       animation: none;
     }
+
+    // Sem isso o texto some: o gradiente é removido e a cor transparente fica.
+    @media (forced-colors: active) {
+      -webkit-text-fill-color: currentColor;
+      background: none;
+      color: CanvasText;
+    }
   }
 }
 

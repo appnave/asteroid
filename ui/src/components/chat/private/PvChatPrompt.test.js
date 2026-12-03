@@ -43,6 +43,20 @@ describe('PvChatPrompt', () => {
     expect(wrapper.emitted('send')).toBeUndefined()
   })
 
+  test('Enter durante composição no Safari (keyCode 229) não envia', async () => {
+    const wrapper = createWrapper({ modelValue: 'oi' })
+
+    await getTextarea(wrapper).trigger('keydown', { key: 'Enter', keyCode: 229 })
+
+    expect(wrapper.emitted('send')).toBeUndefined()
+  })
+
+  test('o campo tem nome acessível igual ao placeholder', () => {
+    expect(getTextarea(createWrapper()).attributes('aria-label')).toBe('Pergunte alguma coisa…')
+    expect(getTextarea(createWrapper({ placeholder: 'Sua dúvida' })).attributes('aria-label')).toBe('Sua dúvida')
+    expect(getTextarea(createWrapper({ placeholder: '' })).attributes('aria-label')).toBe('Pergunta')
+  })
+
   test('campo vazio ou só espaços não envia', async () => {
     const wrapper = createWrapper({ modelValue: '   ' })
 

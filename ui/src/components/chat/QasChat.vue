@@ -242,12 +242,15 @@ async function onPick (prompt) {
   promptRef.value?.focus()
 }
 
+// Trocar de conversa descarta o foco/rolagem pendente de um envio anterior.
 function onNewChat () {
+  isPendingSend = false
   isHistoryOpen.value = false
   emit('new-chat')
 }
 
 function onSelectChat (id) {
+  isPendingSend = false
   isHistoryOpen.value = false
   emit('select-chat', id)
 }

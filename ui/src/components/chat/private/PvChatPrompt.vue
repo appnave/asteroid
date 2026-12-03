@@ -5,6 +5,7 @@
     <div class="items-end no-wrap pv-chat-prompt__field row">
       <q-input
         ref="input"
+        :aria-label="inputLabel"
         autogrow
         borderless
         class="col pv-chat-prompt__input"
@@ -81,6 +82,8 @@ const isInputDisabled = computed(() => isBlocked.value)
 // Parar nunca é desativado; Enviar exige texto e ausência de bloqueio.
 const isSubmitDisabled = computed(() => !isBusy.value && (isBlocked.value || !trimmedText.value))
 
+const inputLabel = computed(() => props.placeholder || 'Pergunta')
+
 const buttonLabel = computed(() => isBusy.value ? 'Parar' : 'Enviar')
 const buttonIcon = computed(() => isBusy.value ? 'sym_r_stop' : 'sym_r_arrow_upward')
 
@@ -97,8 +100,9 @@ function onSubmit () {
   send()
 }
 
+// keyCode 229: o Safari dispara o Enter que confirma a composição (IME) sem isComposing.
 function onKeydown (event) {
-  if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return
+  if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) return
 
   event.preventDefault()
   send()

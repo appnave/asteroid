@@ -95,12 +95,13 @@ const isRenameOpen = ref(false)
 const isDeleteOpen = ref(false)
 const renameValue = ref('')
 
-const title = computed(() => props.chat.title || 'Conversa sem título')
+const trimmedTitle = computed(() => props.chat.title?.trim() || '')
+const title = computed(() => trimmedTitle.value || 'Conversa sem título')
 const date = computed(() => formatChatDate(props.chat.updatedAt))
 
 function openRename () {
   isMenuOpen.value = false
-  renameValue.value = props.chat.title || ''
+  renameValue.value = trimmedTitle.value
   isRenameOpen.value = true
 }
 
@@ -115,7 +116,7 @@ function saveRename () {
   // com use-form o QasDialog não fecha sozinho no ok
   isRenameOpen.value = false
 
-  if (!trimmed || trimmed === (props.chat.title || '')) return
+  if (!trimmed || trimmed === trimmedTitle.value) return
 
   emit('rename', { id: props.chat.id, title: trimmed })
 }
