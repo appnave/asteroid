@@ -1,43 +1,58 @@
 <template>
   <div class="pv-chat-prompt">
-    <pv-chat-notice v-if="props.notice" class="q-mb-sm" :notice="props.notice" />
+    <qas-alert
+      v-if="props.notice"
+      class="full-width q-mb-sm"
+      data-cy="chat-notice"
+      :data-type="props.notice.type"
+      :role="noticeRole"
+      :status="noticeStatus"
+    >
+      <div v-if="props.notice.title" class="text-subtitle2">
+        {{ props.notice.title }}
+      </div>
 
-    <div class="items-end no-wrap pv-chat-prompt__field row">
-      <q-input
-        ref="input"
-        :aria-label="inputLabel"
-        autogrow
-        borderless
-        class="col pv-chat-prompt__input"
-        data-cy="chat-prompt-input"
-        :disable="isInputDisabled"
-        :model-value="props.modelValue"
-        :placeholder="props.placeholder"
-        type="textarea"
-        @keydown="onKeydown"
-        @update:model-value="emit('update:modelValue', $event)"
-      />
+      <div>{{ props.notice.message }}</div>
+    </qas-alert>
 
-      <qas-btn
-        :aria-label="buttonLabel"
-        class="q-ml-sm"
-        data-cy="chat-prompt-submit"
-        :disable="isSubmitDisabled"
-        :icon="buttonIcon"
-        round
-        @click="onSubmit"
-      />
-    </div>
+    <qas-input
+      ref="input"
+      :aria-label="inputLabel"
+      autogrow
+      class="pv-chat-prompt__input"
+      data-cy="chat-prompt-input"
+      :disable="isInputDisabled"
+      hide-bottom-space
+      :model-value="props.modelValue"
+      outlined
+      :placeholder="props.placeholder"
+      type="textarea"
+      @keydown="onKeydown"
+      @update:model-value="emit('update:modelValue', $event)"
+    >
+      <template #append>
+        <qas-btn
+          :aria-label="buttonLabel"
+          data-cy="chat-prompt-submit"
+          :disable="isSubmitDisabled"
+          :icon="buttonIcon"
+          use-magic-ai-color
+          variant="primary"
+          @click="onSubmit"
+        />
+      </template>
+    </qas-input>
 
-    <div class="q-mt-sm text-caption text-center text-grey-7" data-cy="chat-prompt-footer">
+    <div class="q-mt-sm text-caption text-center text-grey-6" data-cy="chat-prompt-footer">
       {{ props.disclaimer }}
     </div>
   </div>
 </template>
 
 <script setup>
-import PvChatNotice from './PvChatNotice.vue'
+import QasAlert from '../../alert/QasAlert.vue'
 import QasBtn from '../../btn/QasBtn.vue'
+import QasInput from '../../input/QasInput.vue'
 
 import { computed, useTemplateRef } from 'vue'
 
@@ -82,6 +97,9 @@ const isInputDisabled = computed(() => isBlocked.value)
 // Parar nunca é desativado; Enviar exige texto e ausência de bloqueio.
 const isSubmitDisabled = computed(() => !isBusy.value && (isBlocked.value || !trimmedText.value))
 
+const noticeStatus = computed(() => isBlocked.value ? 'error' : 'warning')
+const noticeRole = computed(() => isBlocked.value ? 'alert' : 'status')
+
 const inputLabel = computed(() => props.placeholder || 'Pergunta')
 
 const buttonLabel = computed(() => isBusy.value ? 'Parar' : 'Enviar')
@@ -109,7 +127,8 @@ function onKeydown (event) {
 }
 
 function focus () {
-  inputRef.value?.focus()
+  // Foca o textarea direto: o focus() do QasInput depende do seu mounted, que pode vir depois do pai.
+  inputRef.value?.$el?.querySelector('textarea')?.focus()
 }
 
 defineExpose({ focus })
@@ -117,12 +136,6 @@ defineExpose({ focus })
 
 <style lang="scss">
 .pv-chat-prompt {
-  &__field {
-    border: 1px solid $separator-color;
-    border-radius: $generic-border-radius;
-    padding: 4px 8px 4px 12px;
-  }
-
   &__input textarea {
     max-height: 200px;
     overflow-y: auto;

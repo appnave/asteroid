@@ -3,6 +3,9 @@ import { describe, expect, test } from 'vitest'
 import { Quasar, QInput, QIcon, QBtn, QSpinner } from 'quasar'
 
 import PvChatPrompt from './PvChatPrompt.vue'
+import QasInput from '../../input/QasInput.vue'
+import QasAlert from '../../alert/QasAlert.vue'
+import QasBtn from '../../btn/QasBtn.vue'
 
 function createWrapper (props = {}, options = {}) {
   return mount(PvChatPrompt, {
@@ -137,7 +140,7 @@ describe('PvChatPrompt', () => {
     expect(notice.attributes('data-type')).toBe('warning')
     expect(notice.attributes('role')).toBe('status')
     expect(notice.text()).toContain('Restam 3 perguntas hoje.')
-    expect(notice.find('.text-bold').exists()).toBe(false)
+    expect(notice.find('.text-subtitle2').exists()).toBe(false)
     expect(getTextarea(wrapper).attributes('disabled')).toBeUndefined()
 
     await getTextarea(wrapper).trigger('keydown', { key: 'Enter' })
@@ -156,6 +159,54 @@ describe('PvChatPrompt', () => {
 
     expect(wrapper.get('[data-cy="chat-prompt-footer"]').text())
       .toBe('O assistente pode errar. Confira as informações importantes.')
+  })
+
+  test('o campo é um QasInput textarea', () => {
+    const input = createWrapper().findComponent(QasInput)
+
+    expect(input.exists()).toBe(true)
+    expect(input.vm.$attrs.type).toBe('textarea')
+    expect(getTextarea(createWrapper()).element.tagName).toBe('TEXTAREA')
+  })
+
+  test('enviar fica no append com estilo magic-ai', () => {
+    const wrapper = createWrapper({ modelValue: 'oi' })
+    const button = wrapper.findComponent(QasInput).findComponent(QasBtn)
+
+    expect(button.exists()).toBe(true)
+    expect(button.props('useMagicAiColor')).toBe(true)
+    expect(button.props('variant')).toBe('primary')
+    expect(wrapper.findComponent(QasInput).find('[data-cy="chat-prompt-submit"]').exists()).toBe(true)
+  })
+
+  test('bloqueio usa QasAlert de erro, sem fechar', () => {
+    const wrapper = createWrapper({
+      notice: { type: 'blocked', title: 'Limite diário atingido', message: 'Você usou todas as perguntas de hoje.' }
+    })
+
+    const alert = wrapper.findComponent(QasAlert)
+
+    expect(alert.props('status')).toBe('error')
+    expect(alert.attributes('role')).toBe('alert')
+    expect(alert.attributes('data-cy')).toBe('chat-notice')
+    expect(alert.text()).toContain('Limite diário atingido')
+    expect(alert.text()).toContain('Você usou todas as perguntas de hoje.')
+    expect(alert.findComponent(QasBtn).exists()).toBe(false)
+  })
+
+  test('alerta usa QasAlert de aviso', () => {
+    const wrapper = createWrapper({ notice: { type: 'warning', message: 'Restam 3 perguntas hoje.' } })
+
+    const alert = wrapper.findComponent(QasAlert)
+
+    expect(alert.props('status')).toBe('warning')
+    expect(alert.attributes('role')).toBe('status')
+  })
+
+  test('rodapé com text-caption text-grey-6', () => {
+    const footer = createWrapper().get('[data-cy="chat-prompt-footer"]')
+
+    expect(footer.classes()).toEqual(expect.arrayContaining(['text-caption', 'text-grey-6']))
   })
 
   test('focus() foca o campo', () => {
