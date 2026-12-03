@@ -87,7 +87,7 @@ import PvChatWelcome from './private/PvChatWelcome.vue'
 import QasBtn from '../btn/QasBtn.vue'
 
 import { useQuasar } from 'quasar'
-import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 
 defineOptions({ name: 'QasChat' })
 
@@ -170,14 +170,39 @@ const isWelcome = computed(() => !props.activeChatId && !props.messages.length)
 // Aviso inválido nunca bloqueia: só 'blocked' esconde "Tentar novamente".
 const canRetry = computed(() => props.notice?.type !== 'blocked')
 
-async function onSend (value) {
-  emit('send', value)
+// Após enviar, o pai pode demorar (rede) para criar a conversa e anexar a mensagem.
+// Por isso a rolagem e o foco esperam a conversa aparecer, em vez de um tick fixo.
+let isPendingSend = false
 
-  await nextTick()
+function finishSend () {
+  if (isPendingSend && isWelcome.value) return
 
   messagesRef.value?.scrollToBottom()
   promptRef.value?.focus()
 }
+
+async function onSend (value) {
+  isPendingSend = true
+
+  emit('send', value)
+
+  await nextTick()
+
+  // Dentro de uma conversa existente o campo é o mesmo: foca já.
+  if (!isWelcome.value) finishSend()
+}
+
+watch([isWelcome, () => props.messages.length], () => {
+  if (!isPendingSend || isWelcome.value) return
+
+  finishSend()
+  isPendingSend = false
+}, { flush: 'post' })
+
+// Não deixa o aviso preso se a resposta terminou sem nova mensagem.
+watch(() => props.status, status => {
+  if (['ready', 'error'].includes(status)) isPendingSend = false
+})
 
 async function onPick (prompt) {
   text.value = prompt

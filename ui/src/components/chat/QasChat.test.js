@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { Quasar, QBtn, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner, Screen } from 'quasar'
 import { defineComponent, h, nextTick } from 'vue'
@@ -200,5 +200,37 @@ describe('QasChat', () => {
     await wrapper.find('[data-test="chat-mobile-backdrop"]').trigger('click')
 
     expect(wrapper.findComponent(PvChatHistory).exists()).toBe(false)
+  })
+
+  test('envio na tela inicial com resposta assíncrona do pai ainda foca o campo da conversa', async () => {
+    const wrapper = createWrapper()
+
+    wrapper.findComponent(PvChatPrompt).vm.$emit('send', 'pergunta')
+    await flushPromises()
+    await new Promise(resolve => setTimeout(resolve, 20))
+
+    await wrapper.setProps({ activeChatId: 'a', messages: [user('1', 'pergunta')] })
+    await flushPromises()
+
+    expect(document.activeElement).toBe(wrapper.find('[data-test="chat-prompt-input"]').element)
+  })
+
+  test('envio rola até o fim mesmo com a mensagem chegando depois e a pessoa rolada para cima', async () => {
+    const wrapper = createWrapper({ activeChatId: 'a', messages: [user('1')] })
+    const container = wrapper.findComponent(PvChatMessages).element
+
+    Object.defineProperty(container, 'scrollHeight', { configurable: true, value: 1000 })
+    Object.defineProperty(container, 'clientHeight', { configurable: true, value: 400 })
+    container.scrollTop = 0
+
+    wrapper.findComponent(PvChatPrompt).vm.$emit('send', 'outra')
+    await flushPromises()
+    await new Promise(resolve => setTimeout(resolve, 20))
+    container.scrollTop = 0
+
+    await wrapper.setProps({ messages: [user('1'), user('2', 'outra')] })
+    await flushPromises()
+
+    expect(container.scrollTop).toBe(1000)
   })
 })
