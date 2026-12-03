@@ -14,6 +14,10 @@ Podemos ter pequenas breaking changes sem alterar o `major` version, apesar de s
 Devemos adicionar o comentário `<!-- N/A -->` (Não adicionar), para que não precise adicionar um item do changelog ao lançar uma nova versão stable.
 Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicionados. Caso adicionado na linha, será considerado apenas ela.
 
+## Não publicado
+### Corrigido
+- `app-extension`: o alias `asteroid` não é mais pré-empacotado pelo Vite (`optimizeDeps.exclude`) em desenvolvimento. O pré-empacotamento criava uma segunda instância dos composables, fazendo com que o `QasSelectFilter` e o `setDefaultFiltersBeforeEnter` não compartilhassem o mesmo `filterQuery`; com isso, a empresa trocada no select voltava para a anterior ao navegar entre rotas.
+
 ## [4.0.0-beta.4] - 02-12-2026
 ### Adicionado
 - `boot/notifications`: adicionado suporte ao Laravel Reverb como servidor de websocket. Quando a env `REVERB_APP_KEY` estiver definida, a conexão é feita no Reverb (`REVERB_HOST`, `REVERB_PORT` e `REVERB_SCHEME`); sem ela, continua conectando no Ably (`ABLY_KEY`), sem mudanças para as aplicações que ainda não migraram.
