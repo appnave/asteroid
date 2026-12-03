@@ -1,0 +1,129 @@
+import { mount } from '@vue/test-utils'
+import { describe, expect, test } from 'vitest'
+import { Quasar, QIcon, QBtn, QSpinner } from 'quasar'
+
+import PvChatMessage from './PvChatMessage.vue'
+import QasBtn from '../../btn/QasBtn.vue'
+
+function createWrapper (props = {}) {
+  return mount(PvChatMessage, {
+    props,
+    global: {
+      plugins: [[Quasar, { components: { QIcon, QBtn, QSpinner } }]],
+      components: { 'qas-btn': QasBtn }
+    }
+  })
+}
+
+const textMessage = (text, extra = {}) => ({
+  id: 'm1',
+  role: 'assistant',
+  parts: [{ type: 'text', text }],
+  ...extra
+})
+
+const toolMessage = part => ({ id: 'm2', role: 'assistant', parts: [part] })
+
+describe('PvChatMessage', () => {
+  test('pergunta mostra o texto à direita, sem markdown', () => {
+    const wrapper = createWrapper({ message: { id: 'u1', role: 'user', parts: [{ type: 'text', text: '**oi**' }] } })
+
+    const user = wrapper.get('[data-test="chat-message-user"]')
+
+    expect(user.text()).toContain('**oi**')
+    expect(user.find('strong').exists()).toBe(false)
+  })
+
+  test('resposta renderiza markdown', () => {
+    const wrapper = createWrapper({ message: textMessage('**oi**') })
+
+    expect(wrapper.get('[data-test="chat-message-assistant"]').findAll('strong')).toHaveLength(1)
+  })
+
+  test('ferramenta mostra o estado', () => {
+    const cases = [
+      [{ type: 'dynamic-tool', state: 'output-available' }, 'done', 'Consulta concluída'],
+      [{ type: 'tool-x', state: 'input-available' }, 'running', 'Consultando…'],
+      [{ type: 'tool-x', state: 'output-denied' }, 'error', 'Não foi possível concluir a consulta']
+    ]
+
+    for (const [part, state, text] of cases) {
+      const tool = createWrapper({ message: toolMessage(part) }).get('[data-test="chat-tool-part"]')
+
+      expect(tool.attributes('data-state')).toBe(state)
+      expect(tool.text()).toContain(text)
+    }
+  })
+
+  test('sem parts, parts vazio ou tipo desconhecido não quebra', () => {
+    const messages = [
+      { id: 'a', role: 'assistant' },
+      { id: 'b', role: 'assistant', parts: [] },
+      { id: 'c', role: 'assistant', parts: [{ type: 'reasoning' }] }
+    ]
+
+    for (const message of messages) {
+      const wrapper = createWrapper({ message })
+
+      expect(wrapper.find('[data-test="chat-text-part"]').exists()).toBe(false)
+      expect(wrapper.find('[data-test="chat-tool-part"]').exists()).toBe(false)
+    }
+  })
+
+  test('avisos com os textos do spec', () => {
+    const cases = [
+      [{ metadata: { aborted: true } }, 'Esta resposta foi interrompida.', true],
+      [{ metadata: { finishReason: 'error' } }, 'Não foi possível responder.', true],
+      [{ metadata: { finishReason: 'length' } }, 'A resposta atingiu o limite de tamanho.', false]
+    ]
+
+    for (const [extra, text, hasRetry] of cases) {
+      const wrapper = createWrapper({ message: textMessage('oi', extra) })
+
+      expect(wrapper.get('[data-test="chat-message-notice"]').text()).toContain(text)
+      expect(wrapper.find('[data-test="chat-message-retry"]').exists()).toBe(hasRetry)
+    }
+  })
+
+  test('Tentar novamente emite o id da mensagem', async () => {
+    const wrapper = createWrapper({ message: textMessage('oi', { metadata: { aborted: true } }) })
+
+    const retry = wrapper.get('[data-test="chat-message-retry"]')
+
+    expect(retry.text()).toContain('Tentar novamente')
+
+    await retry.trigger('click')
+
+    expect(wrapper.emitted('retry')[0]).toEqual(['m1'])
+  })
+
+  test('canRetry falso: o aviso aparece, o botão não', () => {
+    const wrapper = createWrapper({
+      message: textMessage('oi', { metadata: { finishReason: 'error' } }),
+      canRetry: false
+    })
+
+    expect(wrapper.get('[data-test="chat-message-notice"]').text()).toContain('Não foi possível responder.')
+    expect(wrapper.find('[data-test="chat-message-retry"]').exists()).toBe(false)
+  })
+
+  test('erro antes da resposta aparece abaixo da pergunta', async () => {
+    const wrapper = createWrapper({
+      message: { id: 'u9', role: 'user', parts: [{ type: 'text', text: 'oi' }] },
+      isLast: true,
+      status: 'error'
+    })
+
+    expect(wrapper.get('[data-test="chat-message-notice"]').text()).toContain('Não foi possível responder.')
+
+    await wrapper.get('[data-test="chat-message-retry"]').trigger('click')
+
+    expect(wrapper.emitted('retry')[0]).toEqual(['u9'])
+  })
+
+  test('texto longo quebra dentro do balão', () => {
+    const wrapper = createWrapper({ message: textMessage('a'.repeat(300)) })
+
+    expect(wrapper.get('[data-test="chat-text-part"]').classes()).toContain('pv-chat-text-part')
+  })
+})
