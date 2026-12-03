@@ -52,13 +52,14 @@ const emit = defineEmits(['pick'])
     transition: border-color var(--qas-generic-transition);
     word-wrap: break-word;
 
-    &:hover,
-    &:focus-visible {
+    &:hover {
       border-color: var(--q-primary-contrast);
     }
 
     &:focus-visible {
-      outline: none;
+      border-color: var(--q-primary-contrast);
+      outline: 2px solid var(--q-primary);
+      outline-offset: 2px;
     }
   }
 }

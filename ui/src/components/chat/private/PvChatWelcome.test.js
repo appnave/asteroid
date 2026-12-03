@@ -109,4 +109,14 @@ describe('PvChatWelcome', () => {
     expect(source).toMatch(/color:\s*CanvasText/)
     expect(source).toMatch(/background:\s*none/)
   })
+
+  test('foco visível do atalho mantém um outline distinto do hover', () => {
+    const source = readFileSync('ui/src/components/chat/private/PvChatShortcuts.vue', 'utf8')
+    const focusBlock = source.match(/&:focus-visible\s*\{([^}]*)\}/)[1]
+
+    expect(source.match(/&:focus-visible/g)).toHaveLength(1)
+    expect(focusBlock).toMatch(/outline:\s*2px solid var\(--q-primary\)/)
+    expect(focusBlock).toMatch(/outline-offset:\s*2px/)
+    expect(focusBlock).not.toMatch(/outline:\s*none/)
+  })
 })
