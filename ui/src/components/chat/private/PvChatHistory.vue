@@ -38,6 +38,8 @@
 import { computed } from 'vue'
 
 import PvChatHistoryItem from './PvChatHistoryItem.vue'
+import QasBtn from '../../btn/QasBtn.vue'
+import QasEmptyResultText from '../../empty-result-text/QasEmptyResultText.vue'
 import { sortChats } from '../helpers/chat-state'
 
 defineOptions({ name: 'PvChatHistory' })

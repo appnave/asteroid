@@ -5,14 +5,12 @@ import { nextTick, reactive } from 'vue'
 
 import PvChatMessages from './PvChatMessages.vue'
 import PvChatMessage from './PvChatMessage.vue'
-import QasBtn from '../../btn/QasBtn.vue'
 
 function createWrapper (props = {}) {
   return mount(PvChatMessages, {
     props,
     global: {
-      plugins: [[Quasar, { components: { QIcon, QBtn, QSpinner, QSkeleton } }]],
-      components: { 'qas-btn': QasBtn }
+      plugins: [[Quasar, { components: { QIcon, QBtn, QSpinner, QSkeleton } }]]
     }
   })
 }

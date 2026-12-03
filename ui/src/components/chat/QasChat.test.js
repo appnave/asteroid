@@ -1,26 +1,13 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { Quasar, QBtn, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner, Screen } from 'quasar'
-import { defineComponent, h, nextTick } from 'vue'
+import { nextTick } from 'vue'
 
 import QasChat from './QasChat.vue'
 import PvChatHistory from './private/PvChatHistory.vue'
 import PvChatMessages from './private/PvChatMessages.vue'
 import PvChatPrompt from './private/PvChatPrompt.vue'
 import PvChatWelcome from './private/PvChatWelcome.vue'
-import QasBtn from '../btn/QasBtn.vue'
-
-const QasDialogStub = defineComponent({
-  name: 'QasDialog',
-  props: { modelValue: Boolean },
-  setup: () => () => null
-})
-
-const QasEmptyResultTextStub = defineComponent({
-  name: 'QasEmptyResultText',
-  props: { text: String },
-  setup: props => () => h('div', props.text)
-})
 
 const wrappers = []
 
@@ -41,7 +28,7 @@ function createWrapper (props = {}) {
     attachTo: document.body,
     global: {
       plugins: [[Quasar, { components: { QBtn, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner } }]],
-      components: { 'qas-btn': QasBtn, 'qas-dialog': QasDialogStub, 'qas-empty-result-text': QasEmptyResultTextStub }
+      stubs: { QasDialog: true }
     }
   })
 
@@ -51,6 +38,21 @@ function createWrapper (props = {}) {
 }
 
 describe('QasChat', () => {
+  // O app-extension não registra componentes vindos de node_modules: todo <qas-*> precisa de import explícito.
+  test('todos os componentes do Asteroid usados estão importados', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const messages = [user('1'), assistant('2', 'parcial', { finishReason: 'error' })]
+
+    createWrapper({ activeChatId: 'a', messages, status: 'error' })
+    createWrapper({ chats: [] })
+
+    const unresolved = warn.mock.calls.filter(([message]) => String(message).includes('Failed to resolve component'))
+
+    expect(unresolved).toEqual([])
+
+    warn.mockRestore()
+  })
+
   test('sem conversa ativa e sem mensagens mostra a tela inicial com o campo', () => {
     const wrapper = createWrapper()
 

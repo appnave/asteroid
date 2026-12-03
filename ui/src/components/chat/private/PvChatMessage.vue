@@ -20,6 +20,7 @@
 import { computed } from 'vue'
 
 import PvChatMessagePart from './PvChatMessagePart.vue'
+import QasBtn from '../../btn/QasBtn.vue'
 import { getNotice, getVisibleParts } from '../helpers/chat-state'
 
 defineOptions({ name: 'PvChatMessage' })

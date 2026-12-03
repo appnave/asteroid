@@ -1,15 +1,20 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, test } from 'vitest'
 import { Quasar, QBtn, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner } from 'quasar'
-import { defineComponent, h } from 'vue'
+import { h } from 'vue'
 
 import PvChatHistory from './PvChatHistory.vue'
-import QasBtn from '../../btn/QasBtn.vue'
 
-const QasDialogStub = defineComponent({
-  name: 'QasDialog',
-  props: { modelValue: Boolean, title: String, description: String },
+// Stub por nome: só substitui o QasDialog se o componente o importar de fato.
+const QasDialogStub = {
+  props: {
+    modelValue: { type: Boolean, default: false },
+    title: { type: String, default: '' },
+    description: { type: String, default: '' }
+  },
+
   emits: ['ok', 'update:modelValue'],
+
   setup (props, { emit, slots }) {
     return () => props.modelValue
       ? h('div', { 'data-test': 'dialog', 'data-title': props.title }, [
@@ -19,13 +24,7 @@ const QasDialogStub = defineComponent({
       ])
       : null
   }
-})
-
-const QasEmptyResultTextStub = defineComponent({
-  name: 'QasEmptyResultText',
-  props: { text: String },
-  setup: props => () => h('div', props.text)
-})
+}
 
 const chats = [
   { id: 'a', title: 'Antiga', updatedAt: '2026-01-01T10:00:00' },
@@ -45,7 +44,7 @@ function createWrapper (props = {}) {
     attachTo: document.body,
     global: {
       plugins: [[Quasar, { components: { QBtn, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSkeleton, QSpinner } }]],
-      components: { 'qas-btn': QasBtn, QasDialog: QasDialogStub, QasEmptyResultText: QasEmptyResultTextStub }
+      stubs: { QasDialog: QasDialogStub }
     }
   })
 

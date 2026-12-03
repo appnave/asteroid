@@ -70,6 +70,8 @@
 <script setup>
 import { computed, ref } from 'vue'
 
+import QasBtn from '../../btn/QasBtn.vue'
+import QasDialog from '../../dialog/QasDialog.vue'
 import { formatChatDate } from '../helpers/chat-state'
 
 defineOptions({ name: 'PvChatHistoryItem' })

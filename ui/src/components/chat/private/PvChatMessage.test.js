@@ -3,14 +3,12 @@ import { describe, expect, test } from 'vitest'
 import { Quasar, QIcon, QBtn, QSpinner } from 'quasar'
 
 import PvChatMessage from './PvChatMessage.vue'
-import QasBtn from '../../btn/QasBtn.vue'
 
 function createWrapper (props = {}) {
   return mount(PvChatMessage, {
     props,
     global: {
-      plugins: [[Quasar, { components: { QIcon, QBtn, QSpinner } }]],
-      components: { 'qas-btn': QasBtn }
+      plugins: [[Quasar, { components: { QIcon, QBtn, QSpinner } }]]
     }
   })
 }
