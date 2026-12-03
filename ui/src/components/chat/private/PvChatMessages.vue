@@ -3,16 +3,16 @@
     <div class="pv-chat-messages__column">
       <div v-if="loading" class="pv-chat-messages__loading" data-cy="chat-messages-loading">
         <div class="pv-chat-messages__skeleton-question">
-          <q-skeleton height="36px" type="rect" width="40%" />
+          <qas-skeleton height="36px" type="rect" width="40%" />
         </div>
 
-        <q-skeleton height="72px" type="rect" />
+        <qas-skeleton height="72px" type="rect" />
 
         <div class="pv-chat-messages__skeleton-question">
-          <q-skeleton height="36px" type="rect" width="30%" />
+          <qas-skeleton height="36px" type="rect" width="30%" />
         </div>
 
-        <q-skeleton height="96px" type="rect" />
+        <qas-skeleton height="96px" type="rect" />
       </div>
 
       <template v-else>
@@ -35,6 +35,7 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
+import QasSkeleton from '../../skeleton/QasSkeleton.vue'
 import PvChatMessage from './PvChatMessage.vue'
 import PvChatThinkingState from './PvChatThinkingState.vue'
 import { isThinking } from '../helpers/chat-state'
@@ -125,16 +126,16 @@ defineExpose({ scrollToBottom })
   &__column {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: var(--qas-spacing-lg);
     margin: 0 auto;
     max-width: 760px;
-    padding: 16px;
+    padding: var(--qas-spacing-md);
   }
 
   &__loading {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: var(--qas-spacing-lg);
   }
 
   &__skeleton-question {

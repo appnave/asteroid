@@ -21,7 +21,6 @@ const html = computed(() => renderMarkdown(props.text))
 
 <style lang="scss">
 .pv-chat-text-part {
-  line-height: 1.6;
   overflow-wrap: anywhere;
 
   > :first-child {
@@ -37,47 +36,40 @@ const html = computed(() => renderMarkdown(props.text))
   ol,
   pre,
   table {
-    margin: 0 0 12px;
+    margin: 0 0 var(--qas-spacing-sm);
   }
 
   ul,
   ol {
-    padding-left: 24px;
+    padding-left: var(--qas-spacing-lg);
   }
 
-  // Títulos dentro da resposta: escala de resposta, não a de página do Quasar.
   h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-weight: 600;
-    letter-spacing: normal;
-    line-height: 1.4;
-    margin: 20px 0 8px;
-  }
-
-  h1 {
-    font-size: 1.25rem;
-  }
-
   h2 {
-    font-size: 1.125rem;
+    @include set-typography($h4);
+
+    margin: var(--qas-spacing-md) 0 var(--qas-spacing-xs);
   }
 
-  h3,
+  h3 {
+    @include set-typography($h5);
+
+    margin: var(--qas-spacing-md) 0 var(--qas-spacing-xs);
+  }
+
   h4,
   h5,
   h6 {
-    font-size: 1rem;
+    @include set-typography($h6);
+
+    margin: var(--qas-spacing-md) 0 var(--qas-spacing-xs);
   }
 
   blockquote {
-    border-left: 3px solid $separator-color;
-    color: $grey-7;
-    margin: 0 0 12px;
-    padding: 0 0 0 12px;
+    border-left: var(--qas-spacing-xs) solid $border-grey;
+    color: $grey-8;
+    margin: 0 0 var(--qas-spacing-sm);
+    padding: 0 0 0 var(--qas-spacing-sm);
 
     > :last-child {
       margin-bottom: 0;
@@ -86,22 +78,21 @@ const html = computed(() => renderMarkdown(props.text))
 
   hr {
     border: 0;
-    border-top: 1px solid $separator-color;
-    margin: 16px 0;
+    border-top: 1px solid $border-grey;
+    margin: var(--qas-spacing-md) 0;
   }
 
   code {
     background-color: $grey-2;
-    border-radius: 4px;
-    font-size: 0.9em;
-    padding: 1px 4px;
+    border-radius: $generic-border-radius;
+    padding: 0 var(--qas-spacing-xs);
   }
 
   pre {
     background-color: $grey-2;
     border-radius: $generic-border-radius;
     overflow-x: auto;
-    padding: 12px;
+    padding: var(--qas-spacing-sm);
 
     code {
       background-color: transparent;
@@ -115,8 +106,8 @@ const html = computed(() => renderMarkdown(props.text))
 
   th,
   td {
-    border: 1px solid $separator-color;
-    padding: 4px 8px;
+    border: 1px solid $border-grey;
+    padding: var(--qas-spacing-xs) var(--qas-spacing-sm);
   }
 }
 </style>

@@ -1,6 +1,6 @@
 <template>
   <div class="pv-chat-thinking-state" data-cy="chat-thinking" role="status">
-    <span class="pv-chat-thinking-state__text">Pensando…</span>
+    <span class="pv-chat-thinking-state__text text-body2 text-magic-ai">Pensando…</span>
   </div>
 </template>
 
@@ -10,15 +10,10 @@ defineOptions({ name: 'PvChatThinkingState' })
 
 <style lang="scss">
 .pv-chat-thinking-state {
-  &__text {
+  &__text.text-magic-ai {
     animation: pv-chat-thinking-shimmer 1.6s linear infinite;
-    background: linear-gradient(90deg, $grey-6 0%, $grey-9 50%, $grey-6 100%);
-    background-clip: text;
     background-size: 200% 100%;
-    color: transparent;
     display: inline-block;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
 
     @media (prefers-reduced-motion: reduce) {
       animation: none;

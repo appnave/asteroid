@@ -1,7 +1,7 @@
 <template>
-  <div class="pv-chat-tool-part" data-cy="chat-tool-part" :data-state="state">
-    <q-spinner v-if="state === 'running'" class="pv-chat-tool-part__icon" size="16px" />
-    <q-icon v-else class="pv-chat-tool-part__icon" :name="icon" size="16px" />
+  <div class="pv-chat-tool-part text-body2 text-grey-8" data-cy="chat-tool-part" :data-state="state">
+    <q-spinner v-if="state === 'running'" class="pv-chat-tool-part__icon" size="xs" />
+    <q-icon v-else class="pv-chat-tool-part__icon" :color="iconColor" :name="icon" size="xs" />
 
     <span>{{ label }}</span>
   </div>
@@ -30,15 +30,14 @@ const LABELS = {
 const state = computed(() => getToolState(props.part))
 const label = computed(() => LABELS[state.value])
 const icon = computed(() => state.value === 'done' ? 'sym_r_check_circle' : 'sym_r_error')
+const iconColor = computed(() => state.value === 'done' ? 'positive' : 'negative')
 </script>
 
 <style lang="scss">
 .pv-chat-tool-part {
   align-items: center;
-  color: $grey-7;
   display: flex;
-  font-size: 13px;
-  gap: 6px;
+  gap: var(--qas-spacing-xs);
 
   &__icon {
     flex-shrink: 0;

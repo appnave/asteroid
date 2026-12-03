@@ -1,14 +1,14 @@
 <template>
   <div class="pv-chat-message" :class="`pv-chat-message--${message.role === 'user' ? 'user' : 'assistant'}`">
-    <div v-if="isUser" class="pv-chat-message__bubble" data-cy="chat-message-user">
+    <div v-if="isUser" class="bg-grey-2 pv-chat-message__bubble q-px-md q-py-sm rounded-borders text-body1 text-grey-8" data-cy="chat-message-user">
       {{ userText }}
     </div>
 
-    <div v-else class="pv-chat-message__content" data-cy="chat-message-assistant">
+    <div v-else class="pv-chat-message__content text-body1 text-grey-8" data-cy="chat-message-assistant">
       <pv-chat-message-part v-for="(part, index) in parts" :key="index" :part="part" />
     </div>
 
-    <div v-if="notice" class="pv-chat-message__notice" data-cy="chat-message-notice">
+    <div v-if="notice" class="pv-chat-message__notice text-body2 text-grey-8" data-cy="chat-message-notice">
       <span>{{ NOTICES[notice] }}</span>
 
       <qas-btn v-if="showRetry" data-cy="chat-message-retry" label="Tentar novamente" variant="tertiary" @click="emit('retry', message.id)" />
@@ -71,35 +71,30 @@ const showRetry = computed(() => {
 .pv-chat-message {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--qas-spacing-sm);
 
   &--user {
     align-items: flex-end;
   }
 
   &__bubble {
-    background-color: $grey-3;
-    border-radius: $generic-border-radius;
     max-width: 85%;
     overflow-wrap: anywhere;
-    padding: 8px 12px;
     white-space: pre-wrap;
   }
 
   &__content {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--qas-spacing-sm);
     width: 100%;
   }
 
   &__notice {
     align-items: center;
-    color: $grey-7;
     display: flex;
     flex-wrap: wrap;
-    font-size: 13px;
-    gap: 8px;
+    gap: var(--qas-spacing-sm);
   }
 }
 </style>

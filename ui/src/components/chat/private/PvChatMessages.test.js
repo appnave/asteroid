@@ -4,6 +4,7 @@ import { Quasar, QIcon, QBtn, QSpinner, QSkeleton } from 'quasar'
 import { nextTick, reactive } from 'vue'
 
 import PvChatMessages from './PvChatMessages.vue'
+import QasSkeleton from '../../skeleton/QasSkeleton.vue'
 import PvChatMessage from './PvChatMessage.vue'
 
 function createWrapper (props = {}) {
@@ -46,6 +47,13 @@ describe('PvChatMessages', () => {
 
     expect(wrapper.find('[data-cy="chat-messages-loading"]').exists()).toBe(true)
     expect(wrapper.findAllComponents(PvChatMessage)).toHaveLength(0)
+  })
+
+  test('carregando usa QasSkeleton', () => {
+    const wrapper = createWrapper({ messages: [], loading: true })
+
+    expect(wrapper.findAllComponents(QasSkeleton).length).toBeGreaterThan(0)
+    expect(wrapper.findAllComponents(QSkeleton).every(item => item.classes().includes('qas-skeleton'))).toBe(true)
   })
 
   test('repassa retry e canRetry', async () => {
