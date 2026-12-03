@@ -1,8 +1,8 @@
 <template>
-  <div ref="root" class="pv-interactions-list">
-    <qas-infinite-scroll ref="infiniteScroll" v-model:list="list" :limit-per-page="props.limitPerPage" :max-height="props.maxHeight" :params="props.params" reverse :url="props.url" @fetch-error="emit('fetch-error', $event)" @fetch-success="onFetchSuccess">
+  <div class="pv-interactions-list">
+    <qas-infinite-scroll ref="infiniteScroll" v-model:list="list" v-bind="infiniteScrollProps">
       <div class="q-pr-sm">
-        <pv-interactions-item v-for="(item, index) in list" :key="item.uuid || index" :action-labels="props.actionLabels" :item="item" />
+        <pv-interactions-item v-for="item in list" :key="item.uuid" :action-labels="props.actionLabels" :item="item" />
       </div>
     </qas-infinite-scroll>
   </div>
@@ -12,7 +12,7 @@
 import PvInteractionsItem from './PvInteractionsItem.vue'
 import QasInfiniteScroll from '../../infinite-scroll/QasInfiniteScroll.vue'
 
-import { nextTick, ref } from 'vue'
+import { computed, nextTick, ref, useTemplateRef } from 'vue'
 
 defineOptions({ name: 'PvInteractionsList' })
 
@@ -43,23 +43,40 @@ const props = defineProps({
   }
 })
 
-defineExpose({ refresh })
-
 // emits
 const emit = defineEmits(['fetch-success', 'fetch-error'])
 
+// expose
+defineExpose({ refresh })
+
+// template refs
+const infiniteScrollRef = useTemplateRef('infiniteScroll')
+
 // refs
-const root = ref(null)
-const infiniteScroll = ref(null)
 const list = ref([])
 
 let shouldScrollToBottom = false
+
+// computeds
+const infiniteScrollProps = computed(() => {
+  return {
+    limitPerPage: props.limitPerPage,
+    maxHeight: props.maxHeight,
+    params: props.params,
+    reverse: true,
+    url: props.url,
+
+    // events
+    onFetchError,
+    onFetchSuccess
+  }
+})
 
 // functions
 function refresh () {
   shouldScrollToBottom = true
 
-  infiniteScroll.value.refresh()
+  infiniteScrollRef.value.refresh()
 }
 
 function onFetchSuccess (payload) {
@@ -72,8 +89,18 @@ function onFetchSuccess (payload) {
   nextTick(scrollToBottom)
 }
 
+/**
+ * Se o refresh falhar, o scroll para o fim não pode ficar pendente, senão a próxima
+ * carga de mensagens antigas levaria o usuário para o fim da lista.
+ */
+function onFetchError (error) {
+  shouldScrollToBottom = false
+
+  emit('fetch-error', error)
+}
+
 function scrollToBottom () {
-  const scrollElement = root.value?.querySelector('.qas-infinite-scroll')
+  const scrollElement = infiniteScrollRef.value?.$el
 
   if (!scrollElement) return
 

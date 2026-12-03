@@ -1,6 +1,6 @@
 <template>
   <div class="container q-py-lg">
-    <qas-interactions entity="interactions" :fields :form-generator-props="formGeneratorProps" url="interactions" />
+    <qas-interactions v-bind="interactionsProps" />
   </div>
 </template>
 
@@ -12,4 +12,11 @@ import { provide } from 'vue'
 defineOptions({ name: 'Empty' })
 
 provide('axios', createInteractionsAxios({ count: 0 }))
+
+const interactionsProps = {
+  entity: 'interactions',
+  fields,
+  formGeneratorProps,
+  url: 'interactions'
+}
 </script>

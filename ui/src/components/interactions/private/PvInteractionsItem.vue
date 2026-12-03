@@ -57,9 +57,9 @@ import PvInteractionsAttachment from './PvInteractionsAttachment.vue'
 import QasBadge from '../../badge/QasBadge.vue'
 import QasBox from '../../box/QasBox.vue'
 
-import getInteractionConfig from '../helpers/get-interaction-config'
-import { InteractionType } from '../enums/InteractionType'
-import { dateTime } from '../../../helpers/filters'
+import getInteractionConfig from '../helpers/get-interaction-config.js'
+import { InteractionType } from '../enums/InteractionType.js'
+import { dateTime } from '../../../helpers/filters.js'
 
 import { computed } from 'vue'
 
@@ -91,7 +91,9 @@ const isInternalNote = computed(() => config.value.layout === InteractionType.In
 // mensagem recebida não tem borda.
 const hasOutline = computed(() => config.value.layout !== InteractionType.Received)
 
-const classes = computed(() => `pv-interactions-item--${config.value.layout}`)
+const classes = computed(() => {
+  return `pv-interactions-item--${config.value.layout}`
+})
 
 const hasStatus = computed(() => !!props.item.status?.label)
 

@@ -2,10 +2,10 @@
   <qas-box class="qas-interactions">
     <qas-header v-bind="defaultHeaderProps" />
 
-    <pv-interactions-list ref="list" :action-labels="props.actionLabels" :limit-per-page="props.limitPerPage" :max-height="props.maxHeight" :params="props.params" :url="props.url" @fetch-error="emit('fetch-error', $event)" @fetch-success="emit('fetch-success', $event)" />
+    <pv-interactions-list ref="list" v-bind="listProps" />
 
     <qas-box class="q-mt-md" outlined unelevated>
-      <pv-interactions-form ref="form" v-model="values" v-model:attachments="attachments" v-model:tab="tab" :disable="props.disable" :entity="props.entity" :errors="errors" :fields="props.fields" :fields-props="props.fieldsProps" :form-generator-props="props.formGeneratorProps" :submit-button-label="props.submitButtonLabel" :submitting="isSubmitting" :tabs="normalizedTabs" :uploader-props="props.uploaderProps" @submit="submitHandler" />
+      <pv-interactions-form ref="form" v-model="values" v-model:attachments="attachments" v-model:tab="tab" v-bind="formProps" />
     </qas-box>
   </qas-box>
 </template>
@@ -16,23 +16,18 @@ import PvInteractionsList from './private/PvInteractionsList.vue'
 import QasBox from '../box/QasBox.vue'
 import QasHeader from '../header/QasHeader.vue'
 
-import getNormalizedTabs from './helpers/get-normalized-tabs'
-import getValidTab from './helpers/get-valid-tab'
-import getSubmitPayload from './helpers/get-submit-payload'
-import { InteractionType } from './enums/InteractionType'
+import getNormalizedTabs from './helpers/get-normalized-tabs.js'
+import getValidTab from './helpers/get-valid-tab.js'
+import getSubmitPayload from './helpers/get-submit-payload.js'
+import promiseHandler from '../../helpers/promise-handler.js'
+import { InteractionType } from './enums/InteractionType.js'
 
 import NotifyError from '../../plugins/notify-error/NotifyError.js'
 import NotifySuccess from '../../plugins/notify-success/NotifySuccess.js'
 
-import { computed, inject, ref, watch } from 'vue'
+import { computed, inject, ref, useTemplateRef, watch } from 'vue'
 
 defineOptions({ name: 'QasInteractions' })
-
-const NotifyMessages = {
-  Success: 'Informações salvas com sucesso.',
-  ValidationError: 'Não conseguimos salvar as informações. Por favor, revise os campos e tente novamente.',
-  Error: 'Não conseguimos salvar as informações. Por favor, tente novamente em alguns minutos.'
-}
 
 const props = defineProps({
   actionLabels: {
@@ -110,39 +105,84 @@ const props = defineProps({
   }
 })
 
-defineExpose({ refresh })
+// models
+const tab = defineModel('tab', { type: String, default: InteractionType.Sent })
 
 // emits
 const emit = defineEmits(['submit-success', 'submit-error', 'fetch-success', 'fetch-error'])
 
-// models
-const tab = defineModel('tab', { type: String, default: InteractionType.Sent })
+// expose
+defineExpose({ refresh })
 
 // globals
 const axios = inject('axios')
 
-// refs
-const list = ref(null)
-const form = ref(null)
+// template refs
+const listRef = useTemplateRef('list')
+const formRef = useTemplateRef('form')
 
+// refs
 const values = ref({})
 const attachments = ref([])
 const errors = ref({})
 const isSubmitting = ref(false)
 
+// consts
+const NotifyMessages = {
+  Success: 'Informações salvas com sucesso.',
+  ValidationError: 'Não conseguimos salvar as informações. Por favor, revise os campos e tente novamente.',
+  Error: 'Não conseguimos salvar as informações. Por favor, tente novamente em alguns minutos.'
+}
+
 // computeds
-const normalizedTabs = computed(() => getNormalizedTabs(props.tabs))
+const normalizedTabs = computed(() => {
+  return getNormalizedTabs(props.tabs)
+})
 
-const defaultHeaderProps = computed(() => ({
-  ...props.headerProps,
+const defaultHeaderProps = computed(() => {
+  return {
+    ...props.headerProps,
 
-  labelProps: {
-    label: 'Interações',
-    ...props.headerProps.labelProps
+    labelProps: {
+      label: 'Interações',
+      ...props.headerProps.labelProps
+    }
   }
-}))
+})
 
-// watchers
+const listProps = computed(() => {
+  return {
+    actionLabels: props.actionLabels,
+    limitPerPage: props.limitPerPage,
+    maxHeight: props.maxHeight,
+    params: props.params,
+    url: props.url,
+
+    // events
+    onFetchError,
+    onFetchSuccess
+  }
+})
+
+const formProps = computed(() => {
+  return {
+    disable: props.disable,
+    entity: props.entity,
+    errors: errors.value,
+    fields: props.fields,
+    fieldsProps: props.fieldsProps,
+    formGeneratorProps: props.formGeneratorProps,
+    submitButtonLabel: props.submitButtonLabel,
+    submitting: isSubmitting.value,
+    tabs: normalizedTabs.value,
+    uploaderProps: props.uploaderProps,
+
+    // events
+    onSubmit: submitHandler
+  }
+})
+
+// watch
 /**
  * Garante que a aba ativa exista (ex: abas customizadas sem "sent" e sem v-model:tab).
  */
@@ -153,12 +193,16 @@ watch(normalizedTabs, tabs => {
 }, { immediate: true })
 
 // functions
+function getPayload () {
+  return getSubmitPayload({ type: tab.value, values: values.value, attachments: attachments.value })
+}
+
 /**
  * Se existe a propriedade "beforeSubmit", o controle de quando e como chamar o "submit" é feito
  * fora do componente (mesmo padrão do QasFormView).
  */
 function submitHandler () {
-  const payload = getSubmitPayload({ type: tab.value, values: values.value, attachments: attachments.value })
+  const payload = getPayload()
 
   if (typeof props.beforeSubmit === 'function') {
     return props.beforeSubmit({
@@ -173,40 +217,61 @@ function submitHandler () {
 async function submit ({ payload, url } = {}) {
   if (props.disable) return
 
-  isSubmitting.value = true
+  const { data: response, error } = await promiseHandler(
+    axios.post(url || props.url, payload || getPayload()),
+    {
+      useLoading: false,
+      onLoading: setSubmitting
+    }
+  )
 
-  try {
-    const normalizedPayload = payload || getSubmitPayload({ type: tab.value, values: values.value, attachments: attachments.value })
-
-    const response = await axios.post(url || props.url, normalizedPayload)
-
-    values.value = {}
-    attachments.value = []
-    errors.value = {}
-
-    form.value?.reset()
-
-    NotifySuccess(response?.data?.status?.text || NotifyMessages.Success)
-
-    emit('submit-success', response)
-
-    refresh()
-  } catch (error) {
-    const responseErrors = error?.response?.data?.errors || {}
-    const message = error?.response?.data?.status?.text
-    const hasFieldError = !!Object.keys(responseErrors).length
-
-    errors.value = responseErrors
-
-    NotifyError(message || (hasFieldError ? NotifyMessages.ValidationError : NotifyMessages.Error))
-
-    emit('submit-error', error)
-  } finally {
-    isSubmitting.value = false
+  if (error) {
+    onSubmitError(error)
+    return
   }
+
+  onSubmitSuccess(response)
+}
+
+function onSubmitSuccess (response) {
+  values.value = {}
+  attachments.value = []
+  errors.value = {}
+
+  formRef.value?.reset()
+
+  NotifySuccess(response?.data?.status?.text || NotifyMessages.Success)
+
+  emit('submit-success', response)
+
+  refresh()
+}
+
+function onSubmitError (error) {
+  const responseErrors = error?.response?.data?.errors || {}
+  const message = error?.response?.data?.status?.text
+  const hasFieldError = !!Object.keys(responseErrors).length
+
+  errors.value = responseErrors
+
+  NotifyError(message || (hasFieldError ? NotifyMessages.ValidationError : NotifyMessages.Error))
+
+  emit('submit-error', error)
+}
+
+function setSubmitting (value) {
+  isSubmitting.value = value
+}
+
+function onFetchError (error) {
+  emit('fetch-error', error)
+}
+
+function onFetchSuccess (payload) {
+  emit('fetch-success', payload)
 }
 
 function refresh () {
-  list.value?.refresh()
+  listRef.value?.refresh()
 }
 </script>

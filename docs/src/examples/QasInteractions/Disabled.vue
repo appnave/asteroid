@@ -1,6 +1,6 @@
 <template>
   <div class="container q-py-lg">
-    <qas-interactions disable entity="interactions" :fields :form-generator-props="formGeneratorProps" url="interactions" />
+    <qas-interactions v-bind="interactionsProps" />
   </div>
 </template>
 
@@ -12,4 +12,12 @@ import { provide } from 'vue'
 defineOptions({ name: 'Disabled' })
 
 provide('axios', createInteractionsAxios({ count: 5 }))
+
+const interactionsProps = {
+  disable: true,
+  entity: 'interactions',
+  fields,
+  formGeneratorProps,
+  url: 'interactions'
+}
 </script>

@@ -1,6 +1,6 @@
 <template>
   <div class="container q-py-lg">
-    <qas-interactions v-model:tab="tab" entity="interactions" :fields :form-generator-props="formGeneratorProps" :header-props="{ labelProps: { label: 'Interações da equipe' } }" url="interactions" />
+    <qas-interactions v-model:tab="tab" v-bind="interactionsProps" />
 
     <qas-debugger class="q-mt-md" :inspect="[{ tab }]" />
   </div>
@@ -15,6 +15,18 @@ defineOptions({ name: 'Basic' })
 
 // axios falso apenas para a documentação, em um projeto real o componente usa o axios da aplicação.
 provide('axios', createInteractionsAxios())
+
+const headerProps = {
+  labelProps: { label: 'Interações da equipe' }
+}
+
+const interactionsProps = {
+  entity: 'interactions',
+  fields,
+  formGeneratorProps,
+  headerProps,
+  url: 'interactions'
+}
 
 const tab = ref('sent')
 </script>

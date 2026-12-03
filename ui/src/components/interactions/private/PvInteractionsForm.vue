@@ -2,17 +2,17 @@
   <div class="pv-interactions-form">
     <pv-interactions-tabs v-model="tab" :disable="props.disable" :tabs="props.tabs" />
 
-    <qas-form-generator v-model="values" class="q-mt-md" v-bind="props.formGeneratorProps" :disable="props.disable" :errors="props.errors" :fields="props.fields" :fields-props="normalizedFieldsProps" />
+    <qas-form-generator v-model="values" class="q-mt-md" v-bind="formGeneratorAttributes" />
 
-    <qas-uploader ref="uploader" v-model="attachments" class="q-mt-md" v-bind="uploaderAttributes">
+    <qas-uploader ref="uploader" v-model="attachments" class="q-mt-md" v-bind="defaultUploaderProps">
       <template #bottom-list="{ context }">
         <div class="items-center justify-between q-col-gutter-md row">
           <div>
-            <qas-btn color="grey-10" :disable="props.disable" icon="sym_r_attach_file" label="Anexar arquivo" variant="tertiary" @click="context.dispatchUpload" />
+            <qas-btn v-bind="attachButtonProps" @click="context.dispatchUpload" />
           </div>
 
           <div>
-            <qas-btn :disable="isSubmitDisabled" :label="props.submitButtonLabel" :loading="props.submitting" variant="primary" @click="emit('submit')" />
+            <qas-btn v-bind="submitButtonProps" />
           </div>
         </div>
       </template>
@@ -26,7 +26,7 @@ import QasBtn from '../../btn/QasBtn.vue'
 import QasFormGenerator from '../../form-generator/QasFormGenerator.vue'
 import QasUploader from '../../uploader/QasUploader.vue'
 
-import { computed, ref } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 
 defineOptions({ name: 'PvInteractionsForm' })
 
@@ -80,22 +80,27 @@ const props = defineProps({
   }
 })
 
-defineExpose({ reset })
-
-// emits
-const emit = defineEmits(['submit'])
-
 // models
 const values = defineModel({ type: Object, default: () => ({}) })
 const tab = defineModel('tab', { type: String, default: '' })
 const attachments = defineModel('attachments', { type: Array, default: () => [] })
 
+// emits
+const emit = defineEmits(['submit'])
+
+// expose
+defineExpose({ reset })
+
+// template refs
+const uploaderRef = useTemplateRef('uploader')
+
 // refs
-const uploader = ref(null)
 const isUploading = ref(false)
 
 // computeds
-const activeTab = computed(() => props.tabs.find(({ value }) => value === tab.value))
+const activeTab = computed(() => {
+  return props.tabs.find(({ value }) => value === tab.value)
+})
 
 /**
  * Props dos campos mescladas com as props da aba ativa (ex: placeholder diferente para nota interna).
@@ -113,28 +118,75 @@ const normalizedFieldsProps = computed(() => {
 
 const isSubmitDisabled = computed(() => props.disable || props.submitting || isUploading.value)
 
-const uploaderAttributes = computed(() => ({
-  columns: { col: 12, sm: 6, md: 4 },
-  entity: props.entity,
-  multiple: true,
-  readonly: props.disable,
-  useDownload: false,
-  useEmptyResultText: false,
-  useGalleryCard: false,
-  useHeader: false,
-  useObjectModel: true,
-  ...props.uploaderProps,
+const formGeneratorAttributes = computed(() => {
+  return {
+    ...props.formGeneratorProps,
+    disable: props.disable,
+    errors: props.errors,
+    fields: props.fields,
+    fieldsProps: normalizedFieldsProps.value
+  }
+})
 
-  /**
-   * Usa os eventos "start" e "finish" do QUploader (repassados pelo QasUploader), que consideram a busca das
-   * credenciais, todos os arquivos e falhas, diferente do "update:uploading" que é atualizado por arquivo.
-   */
-  onStart: () => { isUploading.value = true },
-  onFinish: () => { isUploading.value = false }
-}))
+const attachButtonProps = computed(() => {
+  return {
+    color: 'grey-10',
+    disable: props.disable,
+    icon: 'sym_r_attach_file',
+    label: 'Anexar arquivo',
+    variant: 'tertiary'
+  }
+})
+
+const submitButtonProps = computed(() => {
+  return {
+    disable: isSubmitDisabled.value,
+    label: props.submitButtonLabel,
+    loading: props.submitting,
+    variant: 'primary',
+
+    // events
+    onClick: onSubmitClick
+  }
+})
+
+const defaultUploaderProps = computed(() => {
+  return {
+    columns: { col: 12, sm: 6, md: 4 },
+    entity: props.entity,
+    multiple: true,
+    readonly: props.disable,
+    useDownload: false,
+    useEmptyResultText: false,
+    useGalleryCard: false,
+    useHeader: false,
+    useObjectModel: true,
+    ...props.uploaderProps,
+
+    // events
+    /**
+     * Usa os eventos "start" e "finish" do QUploader (repassados pelo QasUploader), que consideram a busca das
+     * credenciais, todos os arquivos e falhas, diferente do "update:uploading" que é atualizado por arquivo.
+     */
+    onStart: setUploading,
+    onFinish: unsetUploading
+  }
+})
 
 // functions
 function reset () {
-  uploader.value?.reset()
+  uploaderRef.value?.reset()
+}
+
+function setUploading () {
+  isUploading.value = true
+}
+
+function unsetUploading () {
+  isUploading.value = false
+}
+
+function onSubmitClick () {
+  emit('submit')
 }
 </script>

@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest'
 
-import getNormalizedTabs, { defaultTabs } from './get-normalized-tabs'
-import getInteractionConfig from './get-interaction-config'
-import getSubmitPayload from './get-submit-payload'
-import isPreviewableFile from './is-previewable-file'
-import getValidTab from './get-valid-tab'
-import isSafeUrl from './is-safe-url'
+import getNormalizedTabs, { defaultTabs } from './get-normalized-tabs.js'
+import getInteractionConfig from './get-interaction-config.js'
+import getSubmitPayload from './get-submit-payload.js'
+import isPreviewableFile from './is-previewable-file.js'
+import getValidTab from './get-valid-tab.js'
+import isSafeUrl from './is-safe-url.js'
 
 describe('getNormalizedTabs', () => {
   it('returns defaults when empty', () => {

@@ -1,6 +1,6 @@
 <template>
   <div class="container q-py-lg">
-    <qas-interactions v-model:tab="tab" :action-labels="{ broker: 'respondeu ao corretor' }" entity="interactions" :fields :form-generator-props="formGeneratorProps" :tabs url="interactions" />
+    <qas-interactions v-model:tab="tab" v-bind="interactionsProps" />
   </div>
 </template>
 
@@ -26,6 +26,19 @@ const tabs = [
     }
   }
 ]
+
+const actionLabels = {
+  broker: 'respondeu ao corretor'
+}
+
+const interactionsProps = {
+  actionLabels,
+  entity: 'interactions',
+  fields,
+  formGeneratorProps,
+  tabs,
+  url: 'interactions'
+}
 
 const tab = ref('broker')
 </script>

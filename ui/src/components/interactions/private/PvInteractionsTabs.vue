@@ -36,7 +36,9 @@ const props = defineProps({
 const model = defineModel({ type: String, default: '' })
 
 // computeds
-const activeTab = computed(() => props.tabs.find(({ value }) => value === model.value))
+const activeTab = computed(() => {
+  return props.tabs.find(({ value }) => value === model.value)
+})
 
 // functions
 function getTabProps (tab) {

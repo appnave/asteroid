@@ -1,4 +1,4 @@
-import isSafeUrl from './is-safe-url'
+import isSafeUrl from './is-safe-url.js'
 
 const previewableExtensions = ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'svg']
 

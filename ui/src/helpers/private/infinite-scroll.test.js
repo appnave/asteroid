@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 
-import mergeInfiniteList from './merge-infinite-list'
-import getInfiniteScrollTarget from './get-infinite-scroll-target'
+import mergeInfiniteList from './merge-infinite-list.js'
+import getInfiniteScrollTarget from './get-infinite-scroll-target.js'
 
 describe('mergeInfiniteList', () => {
   it('appends results when not reverse', () => {

@@ -28,8 +28,8 @@ import { ref, computed, inject, nextTick } from 'vue'
 import { uid } from 'quasar'
 
 import NotifyError from '../../plugins/notify-error/NotifyError.js'
-import getInfiniteScrollTarget from '../../helpers/private/get-infinite-scroll-target'
-import mergeInfiniteList from '../../helpers/private/merge-infinite-list'
+import getInfiniteScrollTarget from '../../helpers/private/get-infinite-scroll-target.js'
+import mergeInfiniteList from '../../helpers/private/merge-infinite-list.js'
 import { useOverlayNavigation } from '../../composables'
 
 defineOptions({ name: 'QasInfiniteScroll' })
@@ -90,9 +90,6 @@ const axios = inject('axios')
 // composables
 const { isOverlay } = useOverlayNavigation()
 
-// id único para o container, usado como scroll target quando existir maxHeight.
-const containerId = `qas-infinite-scroll-${uid()}`
-
 // refs
 const infiniteScroll = ref(null)
 
@@ -101,6 +98,10 @@ const isFetching = ref(false)
 const hasMadeFirstFetch = ref(false)
 const count = ref(0)
 const offset = ref(0)
+
+// consts
+// id único para o container, usado como scroll target quando existir maxHeight.
+const containerId = `qas-infinite-scroll-${uid()}`
 
 // computeds
 const listLength = computed(() => modelList.value.length)

@@ -1,6 +1,6 @@
 <template>
   <div class="container q-py-lg">
-    <qas-interactions entity="interactions" :fields :form-generator-props="formGeneratorProps" url="interactions" />
+    <qas-interactions v-bind="interactionsProps" />
   </div>
 </template>
 
@@ -13,4 +13,11 @@ defineOptions({ name: 'WithError' })
 
 // o POST sempre retorna erro de validação.
 provide('axios', createInteractionsAxios({ count: 5, failSubmit: true }))
+
+const interactionsProps = {
+  entity: 'interactions',
+  fields,
+  formGeneratorProps,
+  url: 'interactions'
+}
 </script>

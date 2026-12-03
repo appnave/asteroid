@@ -1,3 +1,8 @@
+---
+name: asteroid-coding-conventions
+description: Convenções de código do Asteroid (nomenclatura, estrutura de componentes Vue com <script setup>, ordem das seções, v-bind de props, template refs, computeds, handlers, imports, YML de API e exemplos da doc). Use SEMPRE antes de criar, alterar ou revisar componentes, helpers, composables, testes ou exemplos da documentação em ui/ ou docs/.
+---
+
 # Convenções de Código do Asteroid
 
 ## Nomenclatura
@@ -119,13 +124,20 @@ export default {
 ```vue
 <template>
   <div class="qas-meu-componente">
+    <qas-list ref="list" v-bind="listProps" />
+
     <q-btn v-bind="buttonProps" />
   </div>
 </template>
 
 <script setup>
-import { computed, inject } from 'vue'
+import QasList from '../list/QasList.vue'
+
+import getPayload from './helpers/get-payload.js'
+import promiseHandler from '../../helpers/promise-handler.js'
 import { useScreen } from '../../composables'
+
+import { computed, inject, ref, useTemplateRef, watch } from 'vue'
 
 defineOptions({
   name: 'QasMeuComponente',
@@ -137,7 +149,7 @@ const props = defineProps({
     type: String,
     default: ''
   },
-  
+
   variant: {
     type: String,
     default: 'primary',
@@ -145,24 +157,177 @@ const props = defineProps({
   }
 })
 
+// models
+const model = defineModel({ type: String, default: '' })
+
 // emits
-const emit = defineEmits(['click'])
+const emit = defineEmits(['click', 'fetch-success'])
+
+// expose
+defineExpose({ refresh })
 
 // globals
-const qas = inject('qas')
+const axios = inject('axios')
 
 // composables
 const { isSmallScreen } = useScreen()
 
+// template refs
+const listRef = useTemplateRef('list')
+
+// refs
+const isLoading = ref(false)
+
+// consts
+const Messages = {
+  Success: 'Salvo com sucesso.'
+}
+
 // computeds
-const buttonProps = computed(() => ({
-  label: props.label,
-  // ...
-}))
+const buttonProps = computed(() => {
+  return {
+    label: props.label,
+    loading: isLoading.value,
+    variant: props.variant,
+
+    // events
+    onClick
+  }
+})
+
+const listProps = computed(() => {
+  return {
+    dense: isSmallScreen.value,
+
+    // events
+    onFetchSuccess
+  }
+})
+
+const isPrimary = computed(() => props.variant === 'primary')
+
+// watch
+watch(model, refresh)
+
+// functions
+async function onClick () {
+  const { data, error } = await promiseHandler(axios.post('/url', getPayload()), {
+    useLoading: false,
+    onLoading: setLoading
+  })
+
+  if (error) return
+
+  emit('click', data)
+}
+
+function onFetchSuccess (payload) {
+  emit('fetch-success', payload)
+}
+
+function setLoading (value) {
+  isLoading.value = value
+}
+
+function refresh () {
+  listRef.value?.refresh()
+}
 </script>
 ```
 
+### Padrões de `<script setup>` (cobrados no code-review)
+
+**Ordem das seções**, sempre com o comentário de cada uma (omita as que não existirem):
+
+1. `defineOptions` e `const props = defineProps(...)`
+2. `// models` (`defineModel`)
+3. `// emits` (`defineEmits`)
+4. `// expose` (`defineExpose`; funções declaradas com `function` são hoisted)
+5. `// globals` (`inject`)
+6. `// composables`
+7. `// template refs`
+8. `// refs`
+9. `// consts` (constantes do componente, ex: mapas de mensagens, ids gerados)
+10. `// computeds`
+11. `// watch` (não `// watchers`)
+12. `// functions`
+
+**Template refs**: sempre `const xRef = useTemplateRef('x')` na seção `// template refs`, nunca `ref(null)`. Para acessar o elemento raiz de um componente filho, use `xRef.value?.$el` em vez de `querySelector`.
+
+**Computeds**: se retornam objeto, chamada de função ou template string, use bloco com `return`. Só expressões simples (comparação, booleano, acesso a propriedade) ficam inline.
+
+```js
+// ❌
+const tabs = computed(() => getNormalizedTabs(props.tabs))
+const classes = computed(() => `qas-item--${props.type}`)
+const attrs = computed(() => ({ label: props.label }))
+
+// ✅
+const tabs = computed(() => {
+  return getNormalizedTabs(props.tabs)
+})
+
+const hasItems = computed(() => !!props.list.length)
+```
+
+**Handlers**: nada de arrow function inline em objetos de props, listas de ações (`handler`) ou eventos. Crie funções nomeadas em `// functions` e referencie no objeto (`handler: openPreview`, `onStart: setUploading`).
+
+**Requests**: use `promiseHandler` (`helpers/promise-handler.js`) em vez de `try/catch/finally` manual. Para estado de loading local, `useLoading: false` + `onLoading: setX`.
+
+**Lógica duplicada**: se duas funções montam o mesmo dado (ex: payload), extraia uma função (`getPayload()`) e use nas duas.
+
+**Estado ligado a requests**: flags setadas antes de uma request (ex: `shouldScrollToBottom`) também precisam ser resetadas no caminho de erro, não só no sucesso.
+
+**Nomes**:
+- Computada usada em `v-bind` de um componente: sufixo `Props` (`listProps`, `submitButtonProps`). Quando mescla defaults com uma prop do usuário: `defaultXProps` (ex: `defaultHeaderProps`, `defaultUploaderProps`).
+- Objetos/coleções que listam itens: sufixo `List` (ex: `statusList`, `actionsList`), não plural solto (`statuses`).
+
+**Imports**: imports relativos de arquivos JS com a extensão `.js` (`'./helpers/get-valid-tab.js'`, `'../enums/InteractionType.js'`).
+
+**Largura**: máximo de 120 colunas no JS.
+
 ## Padrões de Template
+
+### Props via `v-bind`
+- Componente com muitas props (a partir de ~4) ou com qualquer objeto literal no template → computada `xProps` + `v-bind="xProps"`.
+- Eventos vão no **fim** do objeto, depois do comentário `// events`, como `onNomeDoEvento: funcaoNomeada`.
+- `v-model`, `ref` e `class` continuam no template.
+- Exceção: handler que depende do escopo de um slot (ex: `context.dispatchUpload`) fica no template.
+
+```vue
+<!-- ❌ -->
+<qas-actions-menu :button-props="{ color: 'grey-10' }" :list="actionsList" use-dropdown-always :use-label="false" />
+<pv-list :limit-per-page="limitPerPage" :max-height="maxHeight" :params="params" :url="url" @fetch-error="emit('fetch-error', $event)" />
+
+<!-- ✅ -->
+<qas-actions-menu v-if="hasActions" v-bind="actionsMenuProps" />
+<pv-list ref="list" v-bind="listProps" />
+```
+
+### Listas
+- `:key` estável vindo da API (`item.uuid`); não use o índice como fallback em listas paginadas/invertidas, pois os índices mudam a cada página.
+- Não renderize menus/botões sem opções (ex: `v-if="hasActions"` quando a lista de ações pode ficar vazia).
+
+### Exemplos da documentação
+Os clientes copiam os exemplos, então seguem as mesmas regras: nada de objeto inline no template, props em `const` e `v-bind`.
+
+```vue
+<template>
+  <qas-interactions v-model:tab="tab" v-bind="interactionsProps" />
+</template>
+
+<script setup>
+const headerProps = {
+  labelProps: { label: 'Interações da equipe' }
+}
+
+const interactionsProps = {
+  entity: 'interactions',
+  headerProps,
+  url: 'interactions'
+}
+</script>
+```
 
 ### Atributos de Teste
 Todos componentes interagíveis incluem `data-cy` para E2E:

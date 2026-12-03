@@ -1,4 +1,4 @@
-import { InteractionType } from '../enums/InteractionType'
+import { InteractionType } from '../enums/InteractionType.js'
 
 const configs = {
   [InteractionType.Received]: {

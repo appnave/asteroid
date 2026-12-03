@@ -5,7 +5,7 @@
 
 const DELAY = 500
 
-const statuses = {
+const statusList = {
   open: { label: 'Em aberto' },
   processing: { label: 'Em processo' },
   finished: { label: 'Finalizado', color: 'green-2' }
@@ -16,7 +16,7 @@ export const fields = {
     name: 'status',
     label: 'Status da ocorrência',
     type: 'select',
-    options: Object.entries(statuses).map(([value, { label }]) => ({ label, value }))
+    options: Object.entries(statusList).map(([value, { label }]) => ({ label, value }))
   },
 
   message: {
@@ -63,7 +63,7 @@ function createInteraction (index) {
     uuid: `interaction-${index}`,
     type,
     author: { name: type === 'received' ? authors[0] : authors[1 + (index % 2)] },
-    ...(type !== 'received' && { status: statuses.open }),
+    ...(type !== 'received' && { status: statusList.open }),
     message: messages[type],
     attachments: index % 6 === 1 ? attachments : [],
     created_at: date.toISOString()
@@ -120,7 +120,7 @@ export function createInteractionsAxios ({ count = 30, failSubmit = false } = {}
           uuid: `interaction-${Date.now()}`,
           type: payload.type,
           author: { name: 'Você' },
-          ...(payload.status && { status: statuses[payload.status] }),
+          ...(payload.status && { status: statusList[payload.status] }),
           message: payload.message,
           attachments: payload.attachments || [],
           created_at: new Date().toISOString()
