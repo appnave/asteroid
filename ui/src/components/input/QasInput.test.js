@@ -3,6 +3,10 @@ import { flushPromises } from '@vue/test-utils'
 
 import QasInput from './QasInput.vue'
 
+// já carregados, os imports assíncronos do QasCopy e do QasTip dentro do QasInput resolvem na hora, sem depender da máquina
+import '../copy/QasCopy.vue'
+import '../tip/QasTip.vue'
+
 import { mountQas } from '../../../../test/utils/mount-qas.js'
 
 async function mountInput ({ props = {}, ...options } = {}) {

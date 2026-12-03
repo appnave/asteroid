@@ -1,5 +1,6 @@
 import { mount, flushPromises } from '@vue/test-utils'
 import * as QuasarExports from 'quasar'
+import { createApp } from 'vue'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { getAction, getGetter } from '@bildvitta/store-adapter'
 import { afterEach, vi } from 'vitest'
@@ -7,6 +8,12 @@ import { afterEach, vi } from 'vitest'
 import Screen from '../../ui/src/plugins/screen/Screen.js'
 
 const { Quasar } = QuasarExports
+
+/**
+ * O Screen do Quasar calcula os tamanhos pela largura da janela na primeira instalação do plugin. Instalando aqui,
+ * antes dos testes, um "Screen.xs = true" feito antes do primeiro "mountQas" do arquivo não é desfeito na montagem.
+ */
+createApp({}).use(Quasar)
 
 /**
  * Componentes montados pelo "mountQas", desmontados depois de cada teste para não acumular instâncias
