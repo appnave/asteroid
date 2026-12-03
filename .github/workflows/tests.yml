@@ -26,6 +26,7 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             ui/package-lock.json
+            app-extension/package-lock.json
 
       - name: Instalar dependências
         run: npm ci
@@ -33,6 +34,10 @@ jobs:
       # o vitest.config.ts usa o "@bildvitta/store-adapter" de ui/node_modules
       - name: Instalar dependências do ui
         run: npm ci --prefix ui
+
+      # os testes do app-extension importam o "laravel-echo" e o "pusher-js" de app-extension/node_modules
+      - name: Instalar dependências do app-extension
+        run: npm ci --prefix app-extension
 
       - name: Lint
         run: npm run lint
