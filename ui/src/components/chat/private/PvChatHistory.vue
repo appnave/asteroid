@@ -10,8 +10,6 @@
         variant="secondary"
         @click="emit('new-chat')"
       />
-
-      <slot name="header-append" />
     </div>
 
     <div class="col overflow-auto q-pb-sm q-px-sm">

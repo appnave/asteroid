@@ -20,6 +20,7 @@ import {
 import { nextTick } from 'vue'
 
 import QasChat from './QasChat.vue'
+import QasDrawer from '../drawer/QasDrawer.vue'
 import PvChatHistory from './private/PvChatHistory.vue'
 import PvChatMessages from './private/PvChatMessages.vue'
 import PvChatPrompt from './private/PvChatPrompt.vue'
@@ -44,8 +45,7 @@ function createWrapper (props = {}) {
     attachTo: document.body,
     global: {
       plugins: [[Quasar, { components: { QBtn, QDialog, QIcon, QInput, QItem, QItemLabel, QItemSection, QList, QMenu, QSeparator, QSkeleton, QSpinner, QTooltip } }]],
-      provide: { qas: {} },
-      stubs: { QasDialog: true }
+      provide: { qas: {} }
     }
   })
 
@@ -274,17 +274,25 @@ describe('QasChat', () => {
     }
   })
 
-  test('celular: botão Fechar fecha o histórico', async () => {
+  test('celular: histórico é QasDrawer à esquerda com título Conversas', async () => {
     const wrapper = await createMobileWrapper({ activeChatId: 'a', messages: [user('1')] })
 
     await openMobileHistory(wrapper)
 
-    const close = document.body.querySelector('[data-cy="chat-mobile-close"]')
+    const drawer = wrapper.findComponent(QasDrawer)
 
-    expect(close.getAttribute('aria-label')).toBe('Fechar')
+    expect(drawer.props('position')).toBe('left')
+    expect(drawer.props('title')).toBe('Conversas')
+    expect(document.body.querySelector('[data-cy="drawer-title"]').textContent).toContain('Conversas')
+    expect(wrapper.get('[data-cy="chat-mobile-toggle"]').attributes('aria-haspopup')).toBe('dialog')
+  })
 
-    close.click()
-    await nextTick()
+  test('celular: botão de fechar do drawer fecha o histórico', async () => {
+    const wrapper = await createMobileWrapper({ activeChatId: 'a', messages: [user('1')] })
+
+    await openMobileHistory(wrapper)
+    document.body.querySelector('[data-cy="drawer-close-btn"]').click()
+    await flushPromises()
 
     expect(wrapper.findComponent(PvChatHistory).exists()).toBe(false)
   })

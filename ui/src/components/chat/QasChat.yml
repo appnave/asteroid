@@ -26,7 +26,7 @@ props:
     examples: [ready, submitted, streaming, error]
 
   shortcuts:
-    desc: Atalhos exibidos na tela inicial, no formato `{ title, description?, prompt }`. Clicar preenche o campo, sem enviar.
+    desc: Atalhos exibidos na tela inicial, no formato `{ title, description?, icon?, prompt }`, onde `icon` é o nome de ícone opcional do atalho. Clicar preenche o campo, sem enviar.
     default: []
     type: Array
 

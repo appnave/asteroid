@@ -11,12 +11,11 @@
       @select-chat="onSelectChat"
     />
 
-    <q-dialog
+    <qas-drawer
       v-if="isMobile"
       v-model="isHistoryOpen"
-      full-height
       position="left"
-      square
+      title="Conversas"
     >
       <div class="qas-chat__drawer" data-cy="chat-mobile-history">
         <pv-chat-history
@@ -27,21 +26,9 @@
           @new-chat="onNewChat"
           @rename-chat="emit('rename-chat', $event)"
           @select-chat="onSelectChat"
-        >
-          <template #header-append>
-            <qas-btn
-              aria-label="Fechar"
-              class="q-ml-sm"
-              color="grey-10"
-              data-cy="chat-mobile-close"
-              icon="sym_r_close"
-              variant="tertiary"
-              @click="isHistoryOpen = false"
-            />
-          </template>
-        </pv-chat-history>
+        />
       </div>
-    </q-dialog>
+    </qas-drawer>
 
     <div class="col column no-wrap qas-chat__main">
       <div v-if="isMobile" class="q-pa-sm">
@@ -110,8 +97,10 @@ import PvChatMessages from './private/PvChatMessages.vue'
 import PvChatPrompt from './private/PvChatPrompt.vue'
 import PvChatWelcome from './private/PvChatWelcome.vue'
 import QasBtn from '../btn/QasBtn.vue'
+import QasDrawer from '../drawer/QasDrawer.vue'
 
-import { useQuasar } from 'quasar'
+import useScreen from '../../composables/use-screen.js'
+
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 
 defineOptions({ name: 'QasChat' })
@@ -182,7 +171,7 @@ const props = defineProps({
 
 const emit = defineEmits(['send', 'stop', 'retry', 'new-chat', 'select-chat', 'rename-chat', 'delete-chat'])
 
-const $q = useQuasar()
+const screen = useScreen()
 
 const messagesRef = useTemplateRef('messagesRef')
 const promptRef = useTemplateRef('promptRef')
@@ -190,7 +179,7 @@ const promptRef = useTemplateRef('promptRef')
 const text = ref('')
 const isHistoryOpen = ref(false)
 
-const isMobile = computed(() => $q.screen.lt.md)
+const isMobile = computed(() => screen.untilLarge)
 const isWelcome = computed(() => !props.activeChatId && !props.messages.length)
 // Aviso inválido nunca bloqueia: só 'blocked' esconde "Tentar novamente".
 const canRetry = computed(() => props.notice?.type !== 'blocked')
@@ -280,13 +269,9 @@ function onSelectChat (id) {
   }
 
   &__drawer {
-    background-color: $grey-1;
-    height: 100%;
-    max-width: 85vw;
-
     .pv-chat-history {
       border-right: 0;
-      max-width: 100%;
+      width: 100%;
     }
   }
 }
