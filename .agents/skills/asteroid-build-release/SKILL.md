@@ -1,3 +1,8 @@
+---
+name: asteroid-build-release
+description: "Build e release do Asteroid (build/): fluxo do build.js, publicação NPM, variáveis de release, build de API, convenções do CHANGELOG.md e o ESLint plugin (no-invalid-props). Use ao mexer em release, changelog ou nas regras de lint próprias."
+---
+
 # Build e Release (`build/`)
 
 Scripts para build, publicação NPM e criação de releases do Asteroid.

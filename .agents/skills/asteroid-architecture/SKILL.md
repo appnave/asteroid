@@ -1,3 +1,8 @@
+---
+name: asteroid-architecture
+description: "Arquitetura do Asteroid: camadas app-extension/ui, fluxos de CRUD (QasListView, QasFormView, QasDelete), notificações real-time, navegação em overlay, transformação de dados API ↔ frontend, configuração hierárquica e store-adapter. Use ao entender ou alterar como componentes, plugins e a aplicação host se conectam."
+---
+
 # Arquitetura do Asteroid
 
 ## Visão Geral da Arquitetura

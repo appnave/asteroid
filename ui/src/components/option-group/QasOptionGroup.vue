@@ -36,6 +36,7 @@ export default {
     attributes () {
       return {
         inline: !this.$qas.screen.isSmall,
+        type: this.type,
         ...this.$attrs
       }
     },
