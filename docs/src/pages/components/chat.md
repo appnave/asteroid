@@ -4,7 +4,7 @@ title: QasChat
 
 Página de chat com IA somente visual. Recebe conversas, mensagens, status e avisos por props, emite eventos para as ações do usuário e não faz requisições.
 
-O chat segue o Design System do Asteroid e é construído sobre `QasInput`, `QasActionsMenu`, `QasDialog`, `QasDrawer`, `QasAlert` e `QasSkeleton`. O ícone `magic-ai` aparece no botão de nova conversa, no botão de enviar, no título da tela inicial e no "Pensando…".
+O chat segue o Design System do Asteroid e é construído sobre `QasBtn`, `QasInput`, `QasActionsMenu`, `QasDialog`, `QasDrawer`, `QasAlert`, `QasSkeleton` e `QasEmptyResultText`. O ícone `magic-ai` aparece no botão de nova conversa, no botão de enviar, no título da tela inicial e no "Pensando…".
 
 <doc-api file="chat/QasChat" name="QasChat" />
 

@@ -16,7 +16,7 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 
 ## Não publicado
 ### Adicionado
-- `QasChat`: novo componente de página de chat com IA somente visual, com histórico de conversas, tela inicial com atalhos, conversa com markdown seguro, linha de consulta e avisos de bloqueio/alerta. Os dados chegam por props e as ações saem por eventos, sem requisições. Segue o Design System, usando `QasInput`, `QasActionsMenu`, `QasDialog`, `QasDrawer`, `QasAlert` e `QasSkeleton`, com o ícone `magic-ai` nos destaques de IA.
+- `QasChat`: novo componente de página de chat com IA somente visual, com histórico de conversas, tela inicial com atalhos, conversa com markdown seguro, linha de consulta e avisos de bloqueio/alerta. Os dados chegam por props e as ações saem por eventos, sem requisições. Segue o Design System, usando `QasBtn`, `QasInput`, `QasActionsMenu`, `QasDialog`, `QasDrawer`, `QasAlert`, `QasSkeleton` e `QasEmptyResultText`, com o ícone `magic-ai` nos destaques de IA.
 
 ## [4.0.0-beta.4] - 02-12-2026
 ### Adicionado
