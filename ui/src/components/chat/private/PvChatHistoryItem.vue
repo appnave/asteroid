@@ -4,20 +4,20 @@
     :aria-current="props.active ? 'true' : undefined"
     class="pv-chat-history-item"
     clickable
-    data-test="chat-history-item"
+    data-cy="chat-history-item"
     @click="emit('select', props.chat.id)"
   >
     <q-item-section class="pv-chat-history-item__content">
       <div class="ellipsis pv-chat-history-item__title text-body2">{{ title }}</div>
 
-      <div v-if="date" class="text-caption text-grey-7" data-test="chat-history-item-date">{{ date }}</div>
+      <div v-if="date" class="text-caption text-grey-7" data-cy="chat-history-item-date">{{ date }}</div>
     </q-item-section>
 
     <q-item-section side>
       <qas-btn
         aria-label="Ações da conversa"
         color="grey-10"
-        data-test="chat-history-item-menu"
+        data-cy="chat-history-item-menu"
         icon="sym_r_more_vert"
         variant="tertiary"
         @click.stop
@@ -48,7 +48,7 @@
         <q-input
           v-model="renameValue"
           autofocus
-          data-test="chat-history-rename-input"
+          data-cy="chat-history-rename-input"
           dense
           label="Título"
           outlined

@@ -1,17 +1,17 @@
 <template>
   <div class="pv-chat-message" :class="`pv-chat-message--${message.role === 'user' ? 'user' : 'assistant'}`">
-    <div v-if="isUser" class="pv-chat-message__bubble" data-test="chat-message-user">
+    <div v-if="isUser" class="pv-chat-message__bubble" data-cy="chat-message-user">
       {{ userText }}
     </div>
 
-    <div v-else class="pv-chat-message__content" data-test="chat-message-assistant">
+    <div v-else class="pv-chat-message__content" data-cy="chat-message-assistant">
       <pv-chat-message-part v-for="(part, index) in parts" :key="index" :part="part" />
     </div>
 
-    <div v-if="notice" class="pv-chat-message__notice" data-test="chat-message-notice">
+    <div v-if="notice" class="pv-chat-message__notice" data-cy="chat-message-notice">
       <span>{{ NOTICES[notice] }}</span>
 
-      <qas-btn v-if="showRetry" data-test="chat-message-retry" label="Tentar novamente" variant="tertiary" @click="emit('retry', message.id)" />
+      <qas-btn v-if="showRetry" data-cy="chat-message-retry" label="Tentar novamente" variant="tertiary" @click="emit('retry', message.id)" />
     </div>
   </div>
 </template>

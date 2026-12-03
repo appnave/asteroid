@@ -3,7 +3,7 @@
     <div class="items-center no-wrap q-pa-sm row">
       <qas-btn
         class="col"
-        data-test="chat-history-new"
+        data-cy="chat-history-new"
         icon="sym_r_add"
         label="Nova conversa"
         @click="emit('new-chat')"
@@ -13,11 +13,11 @@
     </div>
 
     <div class="col overflow-auto q-pb-sm q-px-sm">
-      <div v-if="props.loading" data-test="chat-history-loading">
+      <div v-if="props.loading" data-cy="chat-history-loading">
         <q-skeleton v-for="index in 4" :key="index" class="q-mb-sm" height="44px" type="rect" />
       </div>
 
-      <div v-else-if="!sortedChats.length" class="q-pa-md text-center" data-test="chat-history-empty">
+      <div v-else-if="!sortedChats.length" class="q-pa-md text-center" data-cy="chat-history-empty">
         <qas-empty-result-text text="Nenhuma conversa ainda" />
       </div>
 

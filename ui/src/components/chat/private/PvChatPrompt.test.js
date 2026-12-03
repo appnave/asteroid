@@ -14,8 +14,8 @@ function createWrapper (props = {}, options = {}) {
   })
 }
 
-const getTextarea = wrapper => wrapper.get('[data-test="chat-prompt-input"]')
-const getSubmit = wrapper => wrapper.get('[data-test="chat-prompt-submit"]')
+const getTextarea = wrapper => wrapper.get('[data-cy="chat-prompt-input"]')
+const getSubmit = wrapper => wrapper.get('[data-cy="chat-prompt-submit"]')
 
 describe('PvChatPrompt', () => {
   test('Enter envia o texto sem espaços nas pontas e limpa o campo', async () => {
@@ -99,7 +99,7 @@ describe('PvChatPrompt', () => {
       notice: { type: 'blocked', title: 'Limite diário atingido', message: 'Você usou todas as perguntas de hoje.' }
     })
 
-    const notice = wrapper.get('[data-test="chat-notice"]')
+    const notice = wrapper.get('[data-cy="chat-notice"]')
 
     expect(notice.attributes('data-type')).toBe('blocked')
     expect(notice.attributes('role')).toBe('alert')
@@ -132,7 +132,7 @@ describe('PvChatPrompt', () => {
       notice: { type: 'warning', message: 'Restam 3 perguntas hoje.' }
     })
 
-    const notice = wrapper.get('[data-test="chat-notice"]')
+    const notice = wrapper.get('[data-cy="chat-notice"]')
 
     expect(notice.attributes('data-type')).toBe('warning')
     expect(notice.attributes('role')).toBe('status')
@@ -148,13 +148,13 @@ describe('PvChatPrompt', () => {
   test('sem notice não mostra aviso', () => {
     const wrapper = createWrapper()
 
-    expect(wrapper.find('[data-test="chat-notice"]').exists()).toBe(false)
+    expect(wrapper.find('[data-cy="chat-notice"]').exists()).toBe(false)
   })
 
   test('o rodapé sempre mostra o disclaimer', () => {
     const wrapper = createWrapper()
 
-    expect(wrapper.get('[data-test="chat-prompt-footer"]').text())
+    expect(wrapper.get('[data-cy="chat-prompt-footer"]').text())
       .toBe('O assistente pode errar. Confira as informações importantes.')
   })
 

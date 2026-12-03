@@ -9,7 +9,7 @@
         autogrow
         borderless
         class="col pv-chat-prompt__input"
-        data-test="chat-prompt-input"
+        data-cy="chat-prompt-input"
         :disable="isInputDisabled"
         :model-value="props.modelValue"
         :placeholder="props.placeholder"
@@ -21,7 +21,7 @@
       <qas-btn
         :aria-label="buttonLabel"
         class="q-ml-sm"
-        data-test="chat-prompt-submit"
+        data-cy="chat-prompt-submit"
         :disable="isSubmitDisabled"
         :icon="buttonIcon"
         round
@@ -29,7 +29,7 @@
       />
     </div>
 
-    <div class="q-mt-sm text-caption text-center text-grey-7" data-test="chat-prompt-footer">
+    <div class="q-mt-sm text-caption text-center text-grey-7" data-cy="chat-prompt-footer">
       {{ props.disclaimer }}
     </div>
   </div>

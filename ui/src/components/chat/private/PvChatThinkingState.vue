@@ -1,5 +1,5 @@
 <template>
-  <div class="pv-chat-thinking-state" data-test="chat-thinking" role="status">
+  <div class="pv-chat-thinking-state" data-cy="chat-thinking" role="status">
     <span class="pv-chat-thinking-state__text">Pensando…</span>
   </div>
 </template>

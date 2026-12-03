@@ -30,17 +30,17 @@ function createWrapper (props = {}, slots = {}) {
 
 describe('PvChatWelcome', () => {
   test('mostra título, subtítulo e o slot', () => {
-    const wrapper = createWrapper({}, { default: '<div data-test="slot-content">prompt</div>' })
+    const wrapper = createWrapper({}, { default: '<div data-cy="slot-content">prompt</div>' })
 
-    expect(wrapper.find('[data-test="chat-welcome"]').exists()).toBe(true)
-    expect(wrapper.find('[data-test="chat-welcome-title"]').text()).toBe('Olá')
+    expect(wrapper.find('[data-cy="chat-welcome"]').exists()).toBe(true)
+    expect(wrapper.find('[data-cy="chat-welcome-title"]').text()).toBe('Olá')
     expect(wrapper.text()).toContain('Como posso ajudar?')
-    expect(wrapper.find('[data-test="slot-content"]').exists()).toBe(true)
+    expect(wrapper.find('[data-cy="slot-content"]').exists()).toBe(true)
   })
 
   test('um botão por atalho, com título e descrição', () => {
     const wrapper = createWrapper()
-    const buttons = wrapper.findAll('[data-test="chat-shortcut"]')
+    const buttons = wrapper.findAll('[data-cy="chat-shortcut"]')
 
     expect(buttons).toHaveLength(2)
     expect(buttons[0].element.tagName).toBe('BUTTON')
@@ -53,7 +53,7 @@ describe('PvChatWelcome', () => {
   test('clicar no atalho emite pick com o prompt', async () => {
     const wrapper = createWrapper()
 
-    await wrapper.findAll('[data-test="chat-shortcut"]')[1].trigger('click')
+    await wrapper.findAll('[data-cy="chat-shortcut"]')[1].trigger('click')
 
     expect(wrapper.emitted('pick')).toEqual([['Liste os clientes']])
   })
@@ -61,7 +61,7 @@ describe('PvChatWelcome', () => {
   test('sem atalhos não mostra a área de atalhos', () => {
     const wrapper = createWrapper({ shortcuts: [] })
 
-    expect(wrapper.find('[data-test="chat-shortcut"]').exists()).toBe(false)
+    expect(wrapper.find('[data-cy="chat-shortcut"]').exists()).toBe(false)
     expect(wrapper.find('.pv-chat-shortcuts').exists()).toBe(false)
   })
 
@@ -69,7 +69,7 @@ describe('PvChatWelcome', () => {
     const wrapper = createWrapper()
     const source = readFileSync('ui/src/components/chat/private/PvChatWelcome.vue', 'utf8')
 
-    expect(wrapper.find('[data-test="chat-welcome"]').classes()).toContain('pv-chat-welcome')
+    expect(wrapper.find('[data-cy="chat-welcome"]').classes()).toContain('pv-chat-welcome')
     expect(source).toMatch(/\.pv-chat-welcome\s*\{[^}]*overflow-y:\s*auto/)
   })
 })

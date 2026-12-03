@@ -1,7 +1,7 @@
 <template>
-  <div class="pv-chat-welcome" data-test="chat-welcome">
+  <div class="pv-chat-welcome" data-cy="chat-welcome">
     <div class="pv-chat-welcome__content q-pa-md">
-      <h1 class="q-ma-none text-h4" data-test="chat-welcome-title">{{ props.title }}</h1>
+      <h1 class="q-ma-none text-h4" data-cy="chat-welcome-title">{{ props.title }}</h1>
       <p class="q-mb-none q-mt-sm text-grey-7">{{ props.subtitle }}</p>
 
       <div class="q-mt-lg">

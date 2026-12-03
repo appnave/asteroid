@@ -1,5 +1,5 @@
 <template>
-  <div class="no-wrap qas-chat row" data-test="chat">
+  <div class="no-wrap qas-chat row" data-cy="chat">
     <pv-chat-history
       v-if="!isMobile"
       :active-chat-id="props.activeChatId"
@@ -18,7 +18,7 @@
       position="left"
       square
     >
-      <div class="qas-chat__drawer" data-test="chat-mobile-history">
+      <div class="qas-chat__drawer" data-cy="chat-mobile-history">
         <pv-chat-history
           :active-chat-id="props.activeChatId"
           :chats="props.chats"
@@ -33,7 +33,7 @@
               aria-label="Fechar"
               class="q-ml-sm"
               color="grey-10"
-              data-test="chat-mobile-close"
+              data-cy="chat-mobile-close"
               icon="sym_r_close"
               variant="tertiary"
               @click="isHistoryOpen = false"
@@ -48,7 +48,7 @@
         <qas-btn
           :aria-expanded="isHistoryOpen ? 'true' : 'false'"
           aria-haspopup="dialog"
-          data-test="chat-mobile-toggle"
+          data-cy="chat-mobile-toggle"
           icon="sym_r_menu"
           label="Conversas"
           variant="tertiary"
@@ -76,7 +76,7 @@
         />
       </pv-chat-welcome>
 
-      <div v-else class="col column no-wrap qas-chat__conversation" data-test="chat-conversation">
+      <div v-else class="col column no-wrap qas-chat__conversation" data-cy="chat-conversation">
         <pv-chat-messages
           ref="messagesRef"
           :can-retry="canRetry"

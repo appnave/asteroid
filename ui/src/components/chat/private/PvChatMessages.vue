@@ -1,7 +1,7 @@
 <template>
-  <div ref="container" class="pv-chat-messages" data-test="chat-messages">
+  <div ref="container" class="pv-chat-messages" data-cy="chat-messages">
     <div class="pv-chat-messages__column">
-      <div v-if="loading" class="pv-chat-messages__loading" data-test="chat-messages-loading">
+      <div v-if="loading" class="pv-chat-messages__loading" data-cy="chat-messages-loading">
         <div class="pv-chat-messages__skeleton-question">
           <q-skeleton height="36px" type="rect" width="40%" />
         </div>

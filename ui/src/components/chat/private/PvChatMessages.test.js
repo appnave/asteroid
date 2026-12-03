@@ -37,14 +37,14 @@ describe('PvChatMessages', () => {
   test('pensando segue isThinking', () => {
     const messages = [user('1')]
 
-    expect(createWrapper({ messages, status: 'submitted' }).find('[data-test="chat-thinking"]').exists()).toBe(true)
-    expect(createWrapper({ messages, status: 'ready' }).find('[data-test="chat-thinking"]').exists()).toBe(false)
+    expect(createWrapper({ messages, status: 'submitted' }).find('[data-cy="chat-thinking"]').exists()).toBe(true)
+    expect(createWrapper({ messages, status: 'ready' }).find('[data-cy="chat-thinking"]').exists()).toBe(false)
   })
 
   test('loading mostra skeleton e esconde as mensagens', () => {
     const wrapper = createWrapper({ messages: [user('1')], loading: true })
 
-    expect(wrapper.find('[data-test="chat-messages-loading"]').exists()).toBe(true)
+    expect(wrapper.find('[data-cy="chat-messages-loading"]').exists()).toBe(true)
     expect(wrapper.findAllComponents(PvChatMessage)).toHaveLength(0)
   })
 

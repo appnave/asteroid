@@ -48,7 +48,7 @@ async function createMobileWrapper (props) {
 }
 
 async function openMobileHistory (wrapper) {
-  await wrapper.get('[data-test="chat-mobile-toggle"]').trigger('click')
+  await wrapper.get('[data-cy="chat-mobile-toggle"]').trigger('click')
   await flushPromises()
 }
 
@@ -72,7 +72,7 @@ describe('QasChat', () => {
     const wrapper = createWrapper()
 
     expect(wrapper.findComponent(PvChatWelcome).exists()).toBe(true)
-    expect(wrapper.find('[data-test="chat-conversation"]').exists()).toBe(false)
+    expect(wrapper.find('[data-cy="chat-conversation"]').exists()).toBe(false)
     expect(wrapper.findComponent(PvChatWelcome).findComponent(PvChatPrompt).exists()).toBe(true)
   })
 
@@ -80,7 +80,7 @@ describe('QasChat', () => {
     const wrapper = createWrapper({ activeChatId: 'a' })
 
     expect(wrapper.findComponent(PvChatWelcome).exists()).toBe(false)
-    expect(wrapper.find('[data-test="chat-conversation"]').exists()).toBe(true)
+    expect(wrapper.find('[data-cy="chat-conversation"]').exists()).toBe(true)
     expect(wrapper.findComponent(PvChatPrompt).exists()).toBe(true)
   })
 
@@ -98,8 +98,8 @@ describe('QasChat', () => {
     Object.defineProperty(container, 'scrollHeight', { configurable: true, value: 1000 })
     container.scrollTop = 0
 
-    await wrapper.find('[data-test="chat-prompt-input"]').setValue('  olá  ')
-    await wrapper.find('[data-test="chat-prompt-submit"]').trigger('click')
+    await wrapper.find('[data-cy="chat-prompt-input"]').setValue('  olá  ')
+    await wrapper.find('[data-cy="chat-prompt-submit"]').trigger('click')
     await nextTick()
     await nextTick()
 
@@ -114,7 +114,7 @@ describe('QasChat', () => {
 
     expect(wrapper.findComponent(PvChatPrompt).props('modelValue')).toBe('Resuma as vendas')
     expect(wrapper.emitted('send')).toBeUndefined()
-    expect(document.activeElement).toBe(wrapper.find('[data-test="chat-prompt-input"]').element)
+    expect(document.activeElement).toBe(wrapper.find('[data-cy="chat-prompt-input"]').element)
   })
 
   test('primeiro envio na tela inicial foca o campo da conversa', async () => {
@@ -128,7 +128,7 @@ describe('QasChat', () => {
 
     expect(wrapper.emitted('send')).toEqual([['pergunta']])
     expect(wrapper.findComponent(PvChatWelcome).exists()).toBe(false)
-    expect(document.activeElement).toBe(wrapper.find('[data-test="chat-prompt-input"]').element)
+    expect(document.activeElement).toBe(wrapper.find('[data-cy="chat-prompt-input"]').element)
   })
 
   test('repassa stop, retry, new-chat, select-chat, rename-chat e delete-chat', async () => {
@@ -173,11 +173,11 @@ describe('QasChat', () => {
     const messages = [user('1'), assistant('2', 'parcial', { finishReason: 'error' })]
     const wrapper = createWrapper({ activeChatId: 'a', messages, notice: { type: 'blocked', message: 'Limite' } })
 
-    expect(wrapper.find('[data-test="chat-message-retry"]').exists()).toBe(false)
+    expect(wrapper.find('[data-cy="chat-message-retry"]').exists()).toBe(false)
 
     await wrapper.setProps({ notice: { type: 'warning', message: 'Restam 3' } })
 
-    expect(wrapper.find('[data-test="chat-message-retry"]').exists()).toBe(true)
+    expect(wrapper.find('[data-cy="chat-message-retry"]').exists()).toBe(true)
   })
 
   test('notice com type inválido não quebra', () => {
@@ -187,21 +187,21 @@ describe('QasChat', () => {
 
     expect(warn).toHaveBeenCalled()
     expect(wrapper.findComponent(PvChatMessages).props('canRetry')).toBe(true)
-    expect(wrapper.find('[data-test="chat-message-retry"]').exists()).toBe(true)
+    expect(wrapper.find('[data-cy="chat-message-retry"]').exists()).toBe(true)
 
     warn.mockRestore()
   })
 
   test('celular: histórico escondido, botão Conversas abre um diálogo modal e selecionar fecha', async () => {
     const wrapper = await createMobileWrapper({ activeChatId: 'a', messages: [user('1')] })
-    const toggle = wrapper.get('[data-test="chat-mobile-toggle"]')
+    const toggle = wrapper.get('[data-cy="chat-mobile-toggle"]')
 
     expect(wrapper.findComponent(PvChatHistory).exists()).toBe(false)
     expect(toggle.attributes('aria-expanded')).toBe('false')
 
     await openMobileHistory(wrapper)
 
-    const dialog = document.body.querySelector('[data-test="chat-mobile-history"]')
+    const dialog = document.body.querySelector('[data-cy="chat-mobile-history"]')
 
     expect(wrapper.findComponent(PvChatHistory).exists()).toBe(true)
     expect(dialog.closest('[role="dialog"]').getAttribute('aria-modal')).toBe('true')
@@ -229,7 +229,7 @@ describe('QasChat', () => {
 
   test('celular: o foco entra no histórico e Escape fecha devolvendo o foco ao botão Conversas', async () => {
     const wrapper = await createMobileWrapper({ activeChatId: 'a', messages: [user('1')] })
-    const toggle = wrapper.get('[data-test="chat-mobile-toggle"]').element
+    const toggle = wrapper.get('[data-cy="chat-mobile-toggle"]').element
 
     // O QDialog só move o foco quando termina a transição de entrada.
     vi.useFakeTimers()
@@ -240,7 +240,7 @@ describe('QasChat', () => {
       vi.runAllTimers()
       await flushPromises()
 
-      const dialog = document.body.querySelector('[data-test="chat-mobile-history"]').closest('[role="dialog"]')
+      const dialog = document.body.querySelector('[data-cy="chat-mobile-history"]').closest('[role="dialog"]')
 
       expect(dialog.contains(document.activeElement)).toBe(true)
 
@@ -262,7 +262,7 @@ describe('QasChat', () => {
 
     await openMobileHistory(wrapper)
 
-    const close = document.body.querySelector('[data-test="chat-mobile-close"]')
+    const close = document.body.querySelector('[data-cy="chat-mobile-close"]')
 
     expect(close.getAttribute('aria-label')).toBe('Fechar')
 
@@ -282,7 +282,7 @@ describe('QasChat', () => {
 
     // volta a ser desktop: só o histórico fixo, sem o diálogo
     expect(wrapper.findAllComponents(PvChatHistory)).toHaveLength(1)
-    expect(document.body.querySelector('[data-test="chat-mobile-history"]')).toBeNull()
+    expect(document.body.querySelector('[data-cy="chat-mobile-history"]')).toBeNull()
 
     Screen.lt.md = true
     await nextTick()
@@ -300,7 +300,7 @@ describe('QasChat', () => {
     await wrapper.setProps({ activeChatId: 'a', messages: [user('1', 'pergunta')] })
     await flushPromises()
 
-    expect(document.activeElement).toBe(wrapper.find('[data-test="chat-prompt-input"]').element)
+    expect(document.activeElement).toBe(wrapper.find('[data-cy="chat-prompt-input"]').element)
   })
 
   test('envio rola até o fim mesmo com a mensagem chegando depois e a pessoa rolada para cima', async () => {
@@ -338,6 +338,6 @@ describe('QasChat', () => {
     await wrapper.setProps({ activeChatId: 'b', messages: [user('9', 'outra conversa')] })
     await flushPromises()
 
-    expect(document.activeElement).not.toBe(wrapper.find('[data-test="chat-prompt-input"]').element)
+    expect(document.activeElement).not.toBe(wrapper.find('[data-cy="chat-prompt-input"]').element)
   })
 })

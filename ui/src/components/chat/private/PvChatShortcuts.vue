@@ -4,7 +4,7 @@
       v-for="(shortcut, index) in props.shortcuts"
       :key="index"
       class="pv-chat-shortcuts__item"
-      data-test="chat-shortcut"
+      data-cy="chat-shortcut"
       type="button"
       @click="emit('pick', shortcut.prompt)"
     >

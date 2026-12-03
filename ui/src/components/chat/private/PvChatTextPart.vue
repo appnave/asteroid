@@ -1,5 +1,5 @@
 <template>
-  <div class="pv-chat-text-part" data-test="chat-text-part" v-html="html" />
+  <div class="pv-chat-text-part" data-cy="chat-text-part" v-html="html" />
 </template>
 
 <script setup>

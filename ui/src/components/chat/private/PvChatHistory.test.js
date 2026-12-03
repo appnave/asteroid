@@ -17,10 +17,10 @@ const QasDialogStub = {
 
   setup (props, { emit, slots }) {
     return () => props.modelValue
-      ? h('div', { 'data-test': 'dialog', 'data-title': props.title }, [
-        h('p', { 'data-test': 'dialog-description' }, props.description),
+      ? h('div', { 'data-cy': 'dialog', 'data-title': props.title }, [
+        h('p', { 'data-cy': 'dialog-description' }, props.description),
         slots.description?.(),
-        h('button', { 'data-test': 'dialog-ok', onClick: () => emit('ok') })
+        h('button', { 'data-cy': 'dialog-ok', onClick: () => emit('ok') })
       ])
       : null
   }
@@ -53,11 +53,11 @@ function createWrapper (props = {}) {
   return wrapper
 }
 
-const items = wrapper => wrapper.findAll('[data-test="chat-history-item"]')
+const items = wrapper => wrapper.findAll('[data-cy="chat-history-item"]')
 const body = () => document.body
 
 async function openMenuAction (wrapper, index, label) {
-  await wrapper.findAll('[data-test="chat-history-item-menu"]')[index].trigger('click')
+  await wrapper.findAll('[data-cy="chat-history-item-menu"]')[index].trigger('click')
   await new Promise(resolve => setTimeout(resolve, 0))
 
   const action = [...body().querySelectorAll('.q-menu .q-item')].find(el => el.textContent.trim() === label)
@@ -75,14 +75,14 @@ describe('PvChatHistory', () => {
       expect.stringContaining('Meio'),
       expect.stringContaining('Antiga')
     ])
-    expect(wrapper.findAll('[data-test="chat-history-item-date"]')[0].text()).toBe('05/03/2026 14:30')
+    expect(wrapper.findAll('[data-cy="chat-history-item-date"]')[0].text()).toBe('05/03/2026 14:30')
   })
 
   test('título vazio vira Conversa sem título e data inválida some', () => {
     const wrapper = createWrapper({ chats: [{ id: 'x', title: '', updatedAt: 'invalida' }] })
 
     expect(items(wrapper)[0].text()).toContain('Conversa sem título')
-    expect(wrapper.find('[data-test="chat-history-item-date"]').exists()).toBe(false)
+    expect(wrapper.find('[data-cy="chat-history-item-date"]').exists()).toBe(false)
   })
 
   test('título só com espaços vira Conversa sem título e renomear abre vazio', async () => {
@@ -92,7 +92,7 @@ describe('PvChatHistory', () => {
 
     await openMenuAction(wrapper, 0, 'Renomear')
 
-    expect(wrapper.get('[data-test="chat-history-rename-input"]').element.value).toBe('')
+    expect(wrapper.get('[data-cy="chat-history-rename-input"]').element.value).toBe('')
   })
 
   test('marca a conversa ativa', () => {
@@ -114,7 +114,7 @@ describe('PvChatHistory', () => {
   test('Nova conversa emite new-chat', async () => {
     const wrapper = createWrapper()
 
-    await wrapper.get('[data-test="chat-history-new"]').trigger('click')
+    await wrapper.get('[data-cy="chat-history-new"]').trigger('click')
 
     expect(wrapper.emitted('new-chat')).toHaveLength(1)
   })
@@ -122,21 +122,21 @@ describe('PvChatHistory', () => {
   test('vazia mostra Nenhuma conversa ainda', () => {
     const wrapper = createWrapper({ chats: [] })
 
-    expect(wrapper.get('[data-test="chat-history-empty"]').text()).toBe('Nenhuma conversa ainda')
+    expect(wrapper.get('[data-cy="chat-history-empty"]').text()).toBe('Nenhuma conversa ainda')
   })
 
   test('loading mostra skeleton', () => {
     const wrapper = createWrapper({ loading: true })
 
-    expect(wrapper.find('[data-test="chat-history-loading"] .q-skeleton').exists()).toBe(true)
+    expect(wrapper.find('[data-cy="chat-history-loading"] .q-skeleton').exists()).toBe(true)
     expect(items(wrapper)).toHaveLength(0)
-    expect(wrapper.find('[data-test="chat-history-empty"]').exists()).toBe(false)
+    expect(wrapper.find('[data-cy="chat-history-empty"]').exists()).toBe(false)
   })
 
   test('clicar no menu não seleciona a conversa', async () => {
     const wrapper = createWrapper()
 
-    await wrapper.findAll('[data-test="chat-history-item-menu"]')[0].trigger('click')
+    await wrapper.findAll('[data-cy="chat-history-item-menu"]')[0].trigger('click')
 
     expect(wrapper.emitted('select-chat')).toBeUndefined()
   })
@@ -146,26 +146,26 @@ describe('PvChatHistory', () => {
 
     await openMenuAction(wrapper, 0, 'Renomear')
 
-    expect(wrapper.get('[data-test="dialog"]').attributes('data-title')).toBe('Renomear conversa')
+    expect(wrapper.get('[data-cy="dialog"]').attributes('data-title')).toBe('Renomear conversa')
 
-    const input = wrapper.get('[data-test="chat-history-rename-input"]')
+    const input = wrapper.get('[data-cy="chat-history-rename-input"]')
 
     expect(input.element.value).toBe('Recente')
 
     // igual ao atual: ignora (e fecha o diálogo)
-    await wrapper.get('[data-test="dialog-ok"]').trigger('click')
+    await wrapper.get('[data-cy="dialog-ok"]').trigger('click')
     expect(wrapper.emitted('rename-chat')).toBeUndefined()
 
     // vazio: ignora
     await openMenuAction(wrapper, 0, 'Renomear')
-    await wrapper.get('[data-test="chat-history-rename-input"]').setValue('   ')
-    await wrapper.get('[data-test="dialog-ok"]').trigger('click')
+    await wrapper.get('[data-cy="chat-history-rename-input"]').setValue('   ')
+    await wrapper.get('[data-cy="dialog-ok"]').trigger('click')
     expect(wrapper.emitted('rename-chat')).toBeUndefined()
 
     // novo título: salva com trim
     await openMenuAction(wrapper, 0, 'Renomear')
-    await wrapper.get('[data-test="chat-history-rename-input"]').setValue('  Novo nome  ')
-    await wrapper.get('[data-test="dialog-ok"]').trigger('click')
+    await wrapper.get('[data-cy="chat-history-rename-input"]').setValue('  Novo nome  ')
+    await wrapper.get('[data-cy="dialog-ok"]').trigger('click')
     expect(wrapper.emitted('rename-chat')[0]).toEqual([{ id: 'b', title: 'Novo nome' }])
   })
 
@@ -174,10 +174,10 @@ describe('PvChatHistory', () => {
 
     await openMenuAction(wrapper, 1, 'Excluir')
 
-    expect(wrapper.get('[data-test="dialog"]').attributes('data-title')).toBe('Excluir conversa?')
-    expect(wrapper.get('[data-test="dialog-description"]').text()).toBe('Esta conversa será excluída e não poderá ser recuperada.')
+    expect(wrapper.get('[data-cy="dialog"]').attributes('data-title')).toBe('Excluir conversa?')
+    expect(wrapper.get('[data-cy="dialog-description"]').text()).toBe('Esta conversa será excluída e não poderá ser recuperada.')
 
-    await wrapper.get('[data-test="dialog-ok"]').trigger('click')
+    await wrapper.get('[data-cy="dialog-ok"]').trigger('click')
 
     expect(wrapper.emitted('delete-chat')[0]).toEqual(['c'])
   })

@@ -1,5 +1,5 @@
 <template>
-  <div class="pv-chat-notice" :class="classes" data-test="chat-notice" :data-type="props.notice.type" :role="role">
+  <div class="pv-chat-notice" :class="classes" data-cy="chat-notice" :data-type="props.notice.type" :role="role">
     <q-icon class="pv-chat-notice__icon" :name="icon" size="20px" />
 
     <div class="pv-chat-notice__content">

@@ -1,5 +1,5 @@
 <template>
-  <div class="pv-chat-tool-part" :data-state="state" data-test="chat-tool-part">
+  <div class="pv-chat-tool-part" data-cy="chat-tool-part" :data-state="state">
     <q-spinner v-if="state === 'running'" class="pv-chat-tool-part__icon" size="16px" />
     <q-icon v-else class="pv-chat-tool-part__icon" :name="icon" size="16px" />
 
