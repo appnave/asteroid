@@ -1,0 +1,111 @@
+type: component
+
+meta:
+  desc: Página de chat com IA somente visual. Recebe tudo por props (conversas, mensagens, status e avisos), emite eventos e ocupa 100% da altura do elemento pai. Não conhece Worker, Hub, token nem requisições.
+
+props:
+  chats:
+    desc: Lista de conversas do histórico, no formato `{ id, title, updatedAt }`.
+    default: []
+    type: Array
+
+  activeChatId:
+    desc: Id da conversa ativa. Vazio com `messages` vazio mostra a tela inicial; preenchido com `messages` vazio mostra a conversa vazia.
+    default: ''
+    type: String
+
+  messages:
+    desc: Mensagens da conversa ativa, no formato `UIMessage` da AI SDK `{ id, role, parts, metadata? }`.
+    default: []
+    type: Array
+
+  status:
+    desc: Estado da resposta. Aceita `ready`, `submitted`, `streaming` e `error`.
+    default: ready
+    type: String
+    examples: [ready, submitted, streaming, error]
+
+  shortcuts:
+    desc: Atalhos exibidos na tela inicial, no formato `{ title, description?, prompt }`. Clicar preenche o campo, sem enviar.
+    default: []
+    type: Array
+
+  loadingChats:
+    desc: Mostra skeleton no lugar da lista de conversas.
+    default: false
+    type: Boolean
+
+  loadingMessages:
+    desc: Mostra skeleton no lugar das mensagens.
+    default: false
+    type: Boolean
+
+  notice:
+    desc: Aviso acima do campo, no formato `{ type, title?, message }`, ou `null`. `blocked` desativa o campo, impede o envio e esconde "Tentar novamente"; `warning` apenas avisa. Os textos vêm de quem usa o componente.
+    default: null
+    type: Object
+    examples:
+      - "{ type: 'blocked', title: 'Limite diário atingido', message: 'Você usou todas as perguntas de hoje. O limite renova à meia-noite.' }"
+      - "{ type: 'warning', message: 'Restam 3 perguntas hoje.' }"
+
+  welcomeTitle:
+    desc: Título da tela inicial.
+    default: Como posso ajudar?
+    type: String
+
+  welcomeSubtitle:
+    desc: Subtítulo da tela inicial.
+    default: Pergunte o que quiser sobre os dados da sua operação.
+    type: String
+
+  placeholder:
+    desc: Placeholder do campo de texto.
+    default: Pergunte alguma coisa…
+    type: String
+
+  disclaimer:
+    desc: Texto de rodapé abaixo do campo.
+    default: O assistente pode errar. Confira as informações importantes.
+    type: String
+
+events:
+  '@send -> function(text)':
+    desc: Disparado ao enviar uma pergunta.
+    params:
+      text:
+        desc: Texto enviado, sem espaços nas pontas.
+        type: String
+
+  '@stop -> function()':
+    desc: Disparado ao clicar em "Parar" durante uma resposta.
+
+  '@retry -> function(messageId)':
+    desc: Disparado ao clicar em "Tentar novamente".
+    params:
+      messageId:
+        desc: Id da resposta com aviso, ou da pergunta quando o erro veio antes de existir resposta.
+        type: String
+
+  '@new-chat -> function()':
+    desc: Disparado ao clicar em "Nova conversa".
+
+  '@select-chat -> function(id)':
+    desc: Disparado ao selecionar uma conversa no histórico.
+    params:
+      id:
+        desc: Id da conversa.
+        type: String
+
+  '@rename-chat -> function(payload)':
+    desc: Disparado ao confirmar a renomeação de uma conversa.
+    params:
+      payload:
+        desc: Objeto `{ id, title }`.
+        type: Object
+
+  '@delete-chat -> function(id)':
+    desc: Disparado ao confirmar a exclusão de uma conversa.
+    params:
+      id:
+        desc: Id da conversa.
+        type: String

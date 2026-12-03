@@ -1,0 +1,245 @@
+<template>
+  <div class="no-wrap qas-chat row" data-test="chat">
+    <pv-chat-history
+      v-if="!isMobile"
+      :active-chat-id="props.activeChatId"
+      :chats="props.chats"
+      :loading="props.loadingChats"
+      @delete-chat="emit('delete-chat', $event)"
+      @new-chat="onNewChat"
+      @rename-chat="emit('rename-chat', $event)"
+      @select-chat="onSelectChat"
+    />
+
+    <div v-if="isMobile && isHistoryOpen" class="qas-chat__overlay">
+      <div class="qas-chat__backdrop" data-test="chat-mobile-backdrop" @click="isHistoryOpen = false" />
+
+      <pv-chat-history
+        :active-chat-id="props.activeChatId"
+        :chats="props.chats"
+        class="qas-chat__drawer"
+        :loading="props.loadingChats"
+        @delete-chat="emit('delete-chat', $event)"
+        @new-chat="onNewChat"
+        @rename-chat="emit('rename-chat', $event)"
+        @select-chat="onSelectChat"
+      />
+    </div>
+
+    <div class="col column no-wrap qas-chat__main">
+      <div v-if="isMobile" class="q-pa-sm">
+        <qas-btn data-test="chat-mobile-toggle" icon="sym_r_menu" label="Conversas" variant="tertiary" @click="isHistoryOpen = true" />
+      </div>
+
+      <pv-chat-welcome
+        v-if="isWelcome"
+        class="col"
+        :shortcuts="props.shortcuts"
+        :subtitle="props.welcomeSubtitle"
+        :title="props.welcomeTitle"
+        @pick="onPick"
+      >
+        <pv-chat-prompt
+          ref="promptRef"
+          v-model="text"
+          :disclaimer="props.disclaimer"
+          :notice="props.notice"
+          :placeholder="props.placeholder"
+          :status="props.status"
+          @send="onSend"
+          @stop="emit('stop')"
+        />
+      </pv-chat-welcome>
+
+      <div v-else class="col column no-wrap qas-chat__conversation" data-test="chat-conversation">
+        <pv-chat-messages
+          ref="messagesRef"
+          :can-retry="canRetry"
+          class="col qas-chat__messages"
+          :loading="props.loadingMessages"
+          :messages="props.messages"
+          :status="props.status"
+          @retry="emit('retry', $event)"
+        />
+
+        <div class="q-pa-md qas-chat__prompt">
+          <pv-chat-prompt
+            ref="promptRef"
+            v-model="text"
+            :disclaimer="props.disclaimer"
+            :notice="props.notice"
+            :placeholder="props.placeholder"
+            :status="props.status"
+            @send="onSend"
+            @stop="emit('stop')"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import PvChatHistory from './private/PvChatHistory.vue'
+import PvChatMessages from './private/PvChatMessages.vue'
+import PvChatPrompt from './private/PvChatPrompt.vue'
+import PvChatWelcome from './private/PvChatWelcome.vue'
+import QasBtn from '../btn/QasBtn.vue'
+
+import { useQuasar } from 'quasar'
+import { computed, nextTick, ref, useTemplateRef } from 'vue'
+
+defineOptions({ name: 'QasChat' })
+
+const props = defineProps({
+  chats: {
+    type: Array,
+    default: () => []
+  },
+
+  activeChatId: {
+    type: String,
+    default: ''
+  },
+
+  messages: {
+    type: Array,
+    default: () => []
+  },
+
+  status: {
+    type: String,
+    default: 'ready',
+    validator: value => ['ready', 'submitted', 'streaming', 'error'].includes(value)
+  },
+
+  shortcuts: {
+    type: Array,
+    default: () => []
+  },
+
+  loadingChats: {
+    type: Boolean,
+    default: false
+  },
+
+  loadingMessages: {
+    type: Boolean,
+    default: false
+  },
+
+  notice: {
+    type: Object,
+    default: null,
+    validator: value => value === null || (['blocked', 'warning'].includes(value?.type) && typeof value?.message === 'string')
+  },
+
+  welcomeTitle: {
+    type: String,
+    default: 'Como posso ajudar?'
+  },
+
+  welcomeSubtitle: {
+    type: String,
+    default: 'Pergunte o que quiser sobre os dados da sua operação.'
+  },
+
+  placeholder: {
+    type: String,
+    default: 'Pergunte alguma coisa…'
+  },
+
+  disclaimer: {
+    type: String,
+    default: 'O assistente pode errar. Confira as informações importantes.'
+  }
+})
+
+const emit = defineEmits(['send', 'stop', 'retry', 'new-chat', 'select-chat', 'rename-chat', 'delete-chat'])
+
+const $q = useQuasar()
+
+const messagesRef = useTemplateRef('messagesRef')
+const promptRef = useTemplateRef('promptRef')
+
+const text = ref('')
+const isHistoryOpen = ref(false)
+
+const isMobile = computed(() => $q.screen.lt.md)
+const isWelcome = computed(() => !props.activeChatId && !props.messages.length)
+// Aviso inválido nunca bloqueia: só 'blocked' esconde "Tentar novamente".
+const canRetry = computed(() => props.notice?.type !== 'blocked')
+
+async function onSend (value) {
+  emit('send', value)
+
+  await nextTick()
+
+  messagesRef.value?.scrollToBottom()
+  promptRef.value?.focus()
+}
+
+async function onPick (prompt) {
+  text.value = prompt
+
+  await nextTick()
+
+  promptRef.value?.focus()
+}
+
+function onNewChat () {
+  isHistoryOpen.value = false
+  emit('new-chat')
+}
+
+function onSelectChat (id) {
+  isHistoryOpen.value = false
+  emit('select-chat', id)
+}
+</script>
+
+<style lang="scss">
+.qas-chat {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+
+  &__main {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  &__conversation,
+  &__messages {
+    min-height: 0;
+  }
+
+  &__prompt {
+    margin: 0 auto;
+    max-width: 760px;
+    width: 100%;
+  }
+
+  &__overlay {
+    inset: 0;
+    position: absolute;
+    z-index: 10;
+  }
+
+  &__backdrop {
+    background-color: $grey-9;
+    inset: 0;
+    opacity: 0.4;
+    position: absolute;
+  }
+
+  &__drawer {
+    background-color: $grey-1;
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    top: 0;
+  }
+}
+</style>

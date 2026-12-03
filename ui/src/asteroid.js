@@ -28,6 +28,7 @@ export const QasBtn = defineAsyncComponent(() => import('./components/btn/QasBtn
 export const QasBtnDropdown = defineAsyncComponent(() => import('./components/btn-dropdown/QasBtnDropdown.vue'))
 export const QasCard = defineAsyncComponent(() => import('./components/card/QasCard.vue'))
 export const QasCardImage = defineAsyncComponent(() => import('./components/card-image/QasCardImage.vue'))
+export const QasChat = defineAsyncComponent(() => import('./components/chat/QasChat.vue'))
 export const QasCheckbox = defineAsyncComponent(() => import('./components/checkbox/QasCheckbox.vue'))
 export const QasContainer = defineAsyncComponent(() => import('./components/container/QasContainer.vue'))
 export const QasCopy = defineAsyncComponent(() => import('./components/copy/QasCopy.vue'))
