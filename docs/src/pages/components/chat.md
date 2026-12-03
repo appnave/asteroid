@@ -4,10 +4,13 @@ title: QasChat
 
 Página de chat com IA somente visual. Recebe conversas, mensagens, status e avisos por props, emite eventos para as ações do usuário e não faz requisições.
 
+O chat segue o Design System do Asteroid e é construído sobre `QasInput`, `QasActionsMenu`, `QasDialog`, `QasDrawer`, `QasAlert` e `QasSkeleton`. O ícone `magic-ai` aparece no botão de nova conversa, no botão de enviar, no título da tela inicial e no "Pensando…".
+
 <doc-api file="chat/QasChat" name="QasChat" />
 
 :::info
 - O componente ocupa 100% da altura do elemento pai, portanto o pai precisa ter uma altura definida.
+- Cada item de `shortcuts` aceita `icon` (opcional), um nome de ícone exibido no atalho, por exemplo `{ icon: 'sym_r_insights', title, description, prompt }`.
 - As mensagens seguem o formato `UIMessage` da AI SDK: `{ id, role, parts, metadata? }`.
 - Parts renderizadas: `{ type: 'text', text }` (markdown seguro) e partes de ferramenta (`tool-<nome>` ou `dynamic-tool`). Parts de outros tipos são ignoradas.
 - Estados da ferramenta: `output-available` mostra "Consulta concluída"; `output-error` e `output-denied` mostram "Não foi possível concluir a consulta"; qualquer outro estado (`input-streaming`, `input-available`...) mostra "Consultando…".

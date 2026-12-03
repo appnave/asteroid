@@ -35,10 +35,10 @@ const answerText = `Encontrei os dados da sua consulta.
 Você pode ver o relatório completo em ${longUrl}.`
 
 const shortcuts = [
-  { title: 'Resumo do dia', description: 'Veja os principais números de hoje.', prompt: 'Faça um resumo do dia.' },
-  { title: 'Pedidos pendentes', description: 'Liste o que ainda precisa de atenção.', prompt: 'Quais pedidos estão pendentes?' },
-  { title: 'Maiores clientes', description: 'Ranking do mês atual.', prompt: 'Quem são os maiores clientes do mês?' },
-  { title: 'Comparar períodos', description: 'Este mês contra o anterior.', prompt: 'Compare este mês com o mês anterior.' }
+  { icon: 'sym_r_insights', title: 'Resumo do dia', description: 'Veja os principais números de hoje.', prompt: 'Faça um resumo do dia.' },
+  { icon: 'sym_r_pending_actions', title: 'Pedidos pendentes', description: 'Liste o que ainda precisa de atenção.', prompt: 'Quais pedidos estão pendentes?' },
+  { icon: 'sym_r_leaderboard', title: 'Maiores clientes', description: 'Ranking do mês atual.', prompt: 'Quem são os maiores clientes do mês?' },
+  { icon: 'sym_r_compare_arrows', title: 'Comparar períodos', description: 'Este mês contra o anterior.', prompt: 'Compare este mês com o mês anterior.' }
 ]
 
 const chats = ref([
@@ -52,8 +52,14 @@ const conversations = ref({
     { id: 'c1-u1', role: 'user', parts: [{ type: 'text', text: 'Como foram as vendas da semana?' }] },
     { id: 'c1-a1', role: 'assistant', parts: [{ type: 'text', text: 'As vendas da semana somaram **R$ 48.200**, 12% acima da semana anterior.' }] }
   ],
-  c2: [],
-  c3: []
+  c2: [
+    { id: 'c2-u1', role: 'user', parts: [{ type: 'text', text: 'Quais pedidos estão em atraso?' }] },
+    { id: 'c2-a1', role: 'assistant', parts: [{ type: 'text', text: 'Há **128 pedidos** em atraso. O maior atraso é de *3 dias*.' }] }
+  ],
+  c3: [
+    { id: 'c3-u1', role: 'user', parts: [{ type: 'text', text: 'Quem são os maiores clientes do mês?' }] },
+    { id: 'c3-a1', role: 'assistant', parts: [{ type: 'text', text: 'Os três maiores clientes do mês somam **R$ 21.400** em compras.' }] }
+  ]
 })
 
 const activeChatId = ref('')
