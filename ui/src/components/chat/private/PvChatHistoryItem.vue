@@ -1,7 +1,7 @@
 <template>
   <q-item v-bind="itemProps">
     <q-item-section class="pv-chat-history-item__content">
-      <div class="ellipsis text-subtitle2">{{ title }}</div>
+      <div class="ellipsis full-width text-subtitle2">{{ title }}</div>
 
       <div v-if="date" class="text-caption text-grey-6" data-cy="chat-history-item-date">{{ date }}</div>
     </q-item-section>

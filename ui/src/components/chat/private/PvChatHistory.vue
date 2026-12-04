@@ -1,6 +1,6 @@
 <template>
   <aside class="column full-height no-wrap">
-    <div class="items-center no-wrap q-pa-sm row">
+    <div class="items-center no-wrap q-pb-sm q-pt-md q-px-sm row">
       <qas-btn class="col" v-bind="newChatButtonProps" />
     </div>
 

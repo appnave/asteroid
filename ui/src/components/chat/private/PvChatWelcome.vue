@@ -1,7 +1,7 @@
 <template>
   <div class="column no-wrap pv-chat-welcome" data-cy="chat-welcome">
-    <div class="full-width pv-chat-welcome__content q-pa-md">
-      <h1 class="pv-chat-welcome__title q-ma-none text-h3 text-magic-ai" data-cy="chat-welcome-title">{{ props.title }}</h1>
+    <div class="pv-chat-welcome__content q-pa-md">
+      <h1 class="inline-block pv-chat-welcome__title q-ma-none text-h3 text-magic-ai" data-cy="chat-welcome-title">{{ props.title }}</h1>
       <p class="q-mb-none q-mt-sm text-body1 text-grey-8">{{ props.subtitle }}</p>
 
       <div class="q-mt-lg">
@@ -49,9 +49,11 @@ function onPick (prompt) {
   height: 100%;
   overflow-y: auto;
 
+  // Centraliza nos dois eixos. Sem `full-width`, que zera as margens laterais com !important.
   &__content {
     margin: auto;
     max-width: var(--qas-chat-max-width);
+    width: 100%;
   }
 
   // Sem isso o título some: o gradiente é removido e a cor transparente fica.

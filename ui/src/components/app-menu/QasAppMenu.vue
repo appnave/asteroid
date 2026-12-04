@@ -86,12 +86,12 @@
           <!-- chat ajuda e outros botões podendo vir via prop -->
           <q-list v-for="(item, itemIndex) in formattedBottomListItems" :key="itemIndex" class="q-mt-md">
             <q-item class="q-pb-none qas-app-menu__bottom-list-item" clickable @click="item.onClick">
-              <q-item-section avatar class="qas-app-menu__bottom-list-item-section text-primary">
+              <q-item-section avatar class="qas-app-menu__bottom-list-item-section" :class="item.colorClasses">
                 <q-img v-if="item.useImage" height="24px" :src="item.image" width="24px" />
                 <q-icon v-else :name="item.icon" />
               </q-item-section>
 
-              <q-item-section class="qas-app-menu__bottom-list-item-section text-primary">
+              <q-item-section class="qas-app-menu__bottom-list-item-section" :class="item.colorClasses">
                 <q-item-label>
                   <div class="ellipsis text-subtitle2">
                     {{ item.label }}
@@ -277,7 +277,7 @@ const classes = computed(() => {
  * Botões como Chat de ajuda, e outros à mais como por exemplo NaveZap.
  */
 const formattedBottomListItems = computed(() => {
-  return [
+  const items = [
     ...props.bottomListItems,
 
     ...(props.useChat ? [{
@@ -286,6 +286,9 @@ const formattedBottomListItems = computed(() => {
       label: 'Solicitar ajuda'
     }] : [])
   ]
+
+  // `color` aceita cores da paleta e `magic-ai` (gradiente da IA). Padrão: `primary`.
+  return items.map(item => ({ ...item, colorClasses: `text-${item.color || 'primary'}` }))
 })
 
 /**

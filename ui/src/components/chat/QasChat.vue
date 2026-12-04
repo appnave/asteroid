@@ -20,7 +20,7 @@
       <div v-else class="col column no-wrap qas-chat__conversation" data-cy="chat-conversation">
         <pv-chat-messages ref="messages" class="col qas-chat__messages" v-bind="messagesProps" />
 
-        <div class="full-width q-mx-auto q-pa-md qas-chat__prompt">
+        <div class="q-mx-auto q-pa-md qas-chat__prompt">
           <pv-chat-prompt ref="prompt" v-model="text" v-bind="promptProps" />
         </div>
       </div>
@@ -300,8 +300,10 @@ function onDeleteChat (id) {
     min-height: 0;
   }
 
+  // Sem `full-width`: ele zera as margens laterais com !important e impede o `q-mx-auto` de centralizar.
   &__prompt {
     max-width: var(--qas-chat-max-width);
+    width: 100%;
   }
 }
 </style>
