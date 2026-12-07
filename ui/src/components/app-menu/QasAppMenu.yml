@@ -16,7 +16,7 @@ props:
     required: true
 
   bottom-list-items:
-    desc: Lista de itens para renderizar na parte inferior do menu, como por exemplo o botão do chat de ajuda.
+    desc: Lista de itens para renderizar na parte inferior do menu, como por exemplo o botão do chat de ajuda. Cada item é `{ label, icon?, image?, useImage?, color?, onClick }`; `color` aceita cores da paleta e `magic-ai` (padrão `primary`).
     type: Array
     default: () => []
 

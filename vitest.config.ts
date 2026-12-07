@@ -9,7 +9,7 @@ export default defineConfig({
 
   resolve: {
     alias: {
-      vue: path.resolve(__dirname, 'docs/node_modules/vue')
+      vue: path.resolve(__dirname, 'node_modules/vue')
     }
   },
 
@@ -24,8 +24,8 @@ export default defineConfig({
     alias: {
       asteroid: path.resolve(__dirname, 'ui/src/asteroid.js'),
       'asteroid-config': path.resolve(__dirname, 'docs/asteroid.config.js'),
-      'vue-router': path.resolve(__dirname, 'docs/node_modules/vue-loader'),
-      quasar: path.resolve(__dirname, 'docs/node_modules/quasar/dist/quasar.client.js')
+      'vue-router': path.resolve(__dirname, 'node_modules/vue-router'),
+      quasar: path.resolve(__dirname, 'node_modules/quasar/dist/quasar.client.js')
     }
   }
 })
