@@ -252,9 +252,7 @@ function validateDateOnly (value = '') {
 }
 
 /**
- * Datas como "31/04" ou "29/02" em ano não bissexto passam pela validação de dia e mês,
- * mas o Quasar ajusta para a data seguinte. Formatando de volta, se mudou, a data não existe.
- * Só valida com a data completa, para não acusar erro enquanto o usuário digita.
+ * Data inexistente (ex: "31/04") muda ao ser formatada de volta. Só valida com a data completa.
  */
 function isNonExistentDate (value) {
   if (value.length !== props.dateMask.length) return false

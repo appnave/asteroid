@@ -23,17 +23,18 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 
 ### Corrigido
 - `filterObject` (helper): Corrigido erro ao chamar sem o segundo argumento, que quebrava com `Cannot read properties of undefined`. Adicionado valor padrão `[]` para `models`.
-- `QasBoardGenerator`: 
- - Corrigido o erro sem tratamento no console ao clicar em "Tentar novamente" ou "Ver mais" quando a coluna falha de novo.
- - Removido `console.log` de depuração ao buscar as colunas.
- - Removida da documentação a prop `use-confirm-dialog`, que não existe mais. Para confirmar o drop, use o `openConfirmDialog` do `before-update-position`.
+- `QasBoardGenerator`:
+  - Corrigido o erro sem tratamento no console ao clicar em "Tentar novamente" ou "Ver mais" quando a coluna falha de novo.
+  - Removido `console.log` de depuração ao buscar as colunas.
 - `QasDateTimeInput`: Corrigida a validação de datas que não existem (ex: `31/04` ou `29/02` em ano não bissexto), que eram salvas como a data seguinte sem aviso. Agora exibe "Data inválida.".
 - `QasDialog`: Corrigido o evento `validate` com `use-form`, que emitia uma Promise no lugar do boolean.
-- `QasDialogFilePreview`: Corrigido o aviso "Erro ao carregar imagem.", que continuava aparecendo ao abrir outra imagem depois de uma falha.
-- `QasDialogFilePreview`: Corrigido o download, que salvava o arquivo como "undefined" por usar um prop inexistente (`fileName`) com o argumento errado no helper. Agora usa o prop `fileName` quando fornecido, ou o nome derivado da URL pelo próprio navegador como fallback.
+- `QasDialogFilePreview`:
+  - Corrigido o aviso "Erro ao carregar imagem.", que continuava aparecendo ao abrir outra imagem depois de uma falha.
+  - Corrigido o download, que salvava o arquivo como "undefined" por usar um prop inexistente (`fileName`) com o argumento errado no helper. Agora usa o prop `fileName` quando fornecido, ou o nome derivado da URL pelo próprio navegador como fallback.
 - `QasFilters`: Corrigido erro ao abrir ou navegar em uma tela com filtros na URL quando a entidade não tem store (ex: `QasListView` com `use-store` false).
-- `QasFormView`: Corrigida a prop `ignore-keys-in-unsaved-changes`, que não ignorava as chaves ao verificar se havia alterações não salvas.
-- `QasFormView`: Corrigido o evento `delete-success`, que continuava sendo ouvido após o componente ser desmontado.
+- `QasFormView`:
+  - Corrigida a prop `ignore-keys-in-unsaved-changes`, que não ignorava as chaves ao verificar se havia alterações não salvas.
+  - Corrigido o evento `delete-success`, que continuava sendo ouvido após o componente ser desmontado.
 - `QasGallery`: Corrigido o `update:modelValue` ao excluir sem `use-object-model`, que emitia lista de objetos `{ url }` em vez da lista de URLs original.
 - `QasGridGenerator`: Corrigida a prop `use-empty-result`, que não tinha efeito. Com `false`, os campos vazios são escondidos. No padrão (`true`), campos com lista ou objeto vazio, que antes eram escondidos, agora aparecem com "-".
 - `QasHeader`: Corrigido o slot `actions`, que não era exibido quando o header não tinha label nem descrição.
