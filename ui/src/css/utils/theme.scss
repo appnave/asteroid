@@ -60,8 +60,9 @@
 
   // Fundos pastel (tons 2 e 3) continuam claros no modo escuro, usados em badges para diferenciar status. O texto
   // escuro sobre eles (padrão do QasBadge) não pode ser remapeado para o tom claro, senão perde o contraste.
-  $pastel-colors: red, pink, purple, deep-purple, indigo, blue, light-blue, cyan, teal, green, light-green, lime,
-    yellow, amber, orange, deep-orange, brown, blue-grey;
+  // nomes entre aspas para o Sass não tratar "red", "brown"... como valores de cor.
+  $pastel-colors: 'red', 'pink', 'purple', 'deep-purple', 'indigo', 'blue', 'light-blue', 'cyan', 'teal', 'green',
+    'light-green', 'lime', 'yellow', 'amber', 'orange', 'deep-orange', 'brown', 'blue-grey';
 
   @each $color in $pastel-colors {
     @each $shade in (2, 3) {
