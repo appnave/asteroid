@@ -136,11 +136,11 @@ function onToggleVisibility (event) {
   }
 
   &__container:hover .qas-toggle-visibility__separator {
-    background-color: var(--q-primary-contrast);
+    background-color: var(--qas-primary-text-hover);
   }
 
   &__container:hover .qas-toggle-visibility__button {
-    color: var(--q-primary-contrast) !important;
+    color: var(--qas-primary-text-hover) !important;
   }
 
   &__content {

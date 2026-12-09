@@ -567,6 +567,10 @@ export default [
         path: '/styles/container'
       },
       {
+        name: 'dark-mode',
+        path: '/styles/dark-mode'
+      },
+      {
         name: 'line-height',
         path: '/styles/line-height'
       },
@@ -640,6 +644,10 @@ export default [
       {
         name: 'useScreen',
         path: '/composables/use-screen'
+      },
+      {
+        name: 'useTheme',
+        path: '/composables/use-theme'
       }
     ]
   },

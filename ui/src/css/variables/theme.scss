@@ -1,0 +1,63 @@
+// Tokens de cor do tema (claro e escuro).
+//
+// Os componentes usam estas variáveis CSS em vez de cores fixas ($grey-*, white), assim o modo escuro
+// troca as cores só redefinindo as variáveis em "body.body--dark" (classe aplicada pelo plugin Dark do Quasar).
+:root {
+  // superfícies
+  --qas-surface: #fff;
+  --qas-surface-raised: #fff;
+
+  // textos
+  --qas-text-strong: #{$grey-10};
+  --qas-text: #{$grey-8};
+  --qas-text-muted: #{$grey-6};
+  --qas-text-disabled: #{$grey-4};
+
+  // estados
+  --qas-disabled-background: #{$grey-4};
+  --qas-hover-background: var(--qas-background-color);
+  --qas-highlight-background: #{$light-blue-1};
+
+  // primária: no claro o texto e o preenchimento usam a mesma cor da marca
+  --qas-primary-text: var(--q-primary);
+  --qas-primary-text-hover: var(--q-primary-contrast);
+  --qas-primary-hover: var(--q-primary-contrast);
+
+  // negativa: texto separado do preenchimento para manter o contraste no escuro
+  --qas-negative-text: var(--q-negative);
+
+  // gradiente aplicado em textos (botões secundários, terciários e ".text-magic-ai")
+  --qas-magic-ai-text-gradient: var(--qas-magic-ai-gradient);
+}
+
+// Modo escuro. A identidade é mantida: fundo com tinta azul da marca (não cinza neutro), primária em dois tons
+// (preenchimento e texto) e cores de status iguais às do tema claro.
+body.body--dark {
+  color-scheme: dark;
+
+  // Quasar
+  --q-primary: #2a66c6;
+  --q-primary-contrast: #a9cbfa;
+  --q-secondary-contrast: #1f3a5f;
+  --q-dark: #1c2534;
+  --q-dark-page: #0d121c;
+  --q-accent: rgba(0, 0, 0, 35%);
+
+  // Asteroid
+  --qas-background-color: #0d121c;
+  --qas-border-grey: #283245;
+  --qas-surface: #151c29;
+  --qas-surface-raised: #1c2534;
+  --qas-text-strong: #e8ecf3;
+  --qas-text: #a9b3c4;
+  --qas-text-muted: #8792a6;
+  --qas-text-disabled: #4a5468;
+  --qas-highlight-background: #1e2c42;
+  --qas-disabled-background: #283245;
+  --qas-hover-background: rgba(127, 176, 245, 6%);
+  --qas-primary-text: #7fb0f5;
+  --qas-primary-text-hover: #a9cbfa;
+  --qas-primary-hover: #2f6dd0;
+  --qas-negative-text: #{$red-4};
+  --qas-magic-ai-text-gradient: linear-gradient(90deg, #7fb0f5 0%, #f06292 100%);
+}

@@ -556,7 +556,7 @@ export default {
       pointer-events: none;
 
       .q-item {
-        color: $grey-6;
+        color: var(--qas-text-muted);
       }
     }
   }
@@ -565,7 +565,7 @@ export default {
     padding: var(--qas-spacing-sm) var(--qas-spacing-md);
 
     .q-item + .q-item {
-      border-top: 1px solid $grey-4 !important;
+      border-top: 1px solid var(--qas-border-grey) !important;
     }
 
     .q-item {
@@ -576,7 +576,7 @@ export default {
   }
 
   &__option:hover .q-item__label--caption {
-    color: var(--q-primary);
+    color: var(--qas-primary-text);
   }
 
   &--closed {
@@ -597,7 +597,7 @@ export default {
   .q-field__prepend,
   .q-field__append {
     .q-icon:not(button) {
-      color: $grey-8;
+      color: var(--qas-text);
     }
 
     button.q-icon {

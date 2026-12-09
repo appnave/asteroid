@@ -221,7 +221,7 @@ function getModelValue (index) {
 
   // aplica pra todos que não for title, uma vez que title tem tipografia própria
   &:not(&--title) {
-    color: $grey-8;
+    color: var(--qas-text);
 
     .q-checkbox__label {
       @include set-typography($body1);
@@ -245,17 +245,17 @@ function getModelValue (index) {
       .q-checkbox__label,
       .q-checkbox__bg,
       .q-checkbox__inner {
-        color: $grey-6;
+        color: var(--qas-text-muted);
       }
     }
   }
 
   &--title {
-    color: $grey-10;
+    color: var(--qas-text-strong);
 
     &:not(#{$root}--error) {
       .q-checkbox__inner--falsy .q-checkbox__bg {
-        border-color: $grey-10;
+        border-color: var(--qas-text-strong);
       }
     }
 
@@ -265,10 +265,10 @@ function getModelValue (index) {
   }
 
   &--error {
-    color: $negative;
+    color: var(--qas-negative-text);
 
     .q-checkbox__bg {
-      color: $negative;
+      color: var(--qas-negative-text);
     }
   }
 }

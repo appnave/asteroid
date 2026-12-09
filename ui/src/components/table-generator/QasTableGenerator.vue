@@ -791,6 +791,10 @@ export default {
 .qas-table-generator {
   $root: &;
 
+  // Fundo de destaque (linhas destacadas, total fixo e grupos de colunas), opaco porque o total fica fixo
+  // sobre as linhas ao rolar.
+  --qas-table-generator-highlight-background: var(--qas-highlight-background);
+
   .q-table {
     thead tr {
       height: 24px;
@@ -799,7 +803,7 @@ export default {
     th {
       @include set-typography($subtitle2);
 
-      color: $grey-10;
+      color: var(--qas-text-strong);
 
       // altera o tamanho do ícone força o botão não quebrar.
       .qas-btn {
@@ -823,7 +827,7 @@ export default {
     th,
     thead,
     tr {
-      border-color: $grey-4;
+      border-color: var(--qas-border-grey);
     }
 
     td {
@@ -860,7 +864,7 @@ export default {
     }
 
     tr:hover td::before {
-      background-color: var(--qas-background-color);
+      background-color: var(--qas-hover-background);
     }
 
     &__middle {
@@ -879,27 +883,27 @@ export default {
         estiver também em estado de hover, impedindo que estilos conflitantes sejam aplicados.
         Especificamente, dentro da célula:
         - Elementos que não possuem filhos com "data-table-ignore-tr-hover" ou "data-table-ignore-hover"
-          receberão a cor definida pela variável CSS "--q-primary-contrast".
+          receberão a cor definida pela variável CSS "--qas-primary-text-hover".
         - Elementos dentro de células marcadas como tendo ações ("qas-table-generator__td--has-action")
           e também com o atributo "data-table-hover" serão estilizados da mesma maneira.
       */
       &:hover:not(:has(td *[data-table-ignore-tr-hover]:hover)) {
         td:not(:has(*[data-table-ignore-tr-hover])):not(:has(*[data-table-ignore-hover])).qas-table-generator__td--has-action *,
         td.qas-table-generator__td--has-action *[data-table-hover] {
-          color: var(--q-primary-contrast) !important;
+          color: var(--qas-primary-text-hover) !important;
         }
       }
     }
 
     thead tr:hover {
-      background-color: white !important;
+      background-color: var(--qas-surface) !important;
     }
   }
 
   &__td {
     &--highlighted {
-      background-color: $light-blue-1 !important;
-      color: $grey-10;
+      background-color: var(--qas-table-generator-highlight-background) !important;
+      color: var(--qas-text-strong);
     }
   }
 
@@ -936,7 +940,7 @@ export default {
 
       &:first-child {
         th {
-          background-color: white;
+          background-color: var(--qas-surface);
           top: 0;
         }
       }
@@ -944,14 +948,14 @@ export default {
   }
 
   &__sticky-total {
-    background-color: $light-blue-1 !important;
+    background-color: var(--qas-table-generator-highlight-background) !important;
     bottom: 0;
     position: sticky;
     transition: box-shadow var(--qas-generic-transition);
 
     td {
-      background-color: $light-blue-1 !important;
-      color: $grey-10;
+      background-color: var(--qas-table-generator-highlight-background) !important;
+      color: var(--qas-text-strong);
     }
   }
 

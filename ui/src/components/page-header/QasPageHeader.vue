@@ -174,7 +174,7 @@ function getBreadcrumbSkeletonProps () {
     transition: color var(--qas-generic-transition);
 
     &.q-breadcrumbs__el:not(.q-router-link--exact-active):hover {
-      color: var(--qas-primary-contrast) !important;
+      color: var(--qas-primary-text-hover) !important;
     }
 
     .q-breadcrumbs__el-icon {
@@ -184,11 +184,11 @@ function getBreadcrumbSkeletonProps () {
 
   // aplica cor "grey-8" a todos os .q-breadcrumbs__el que não uma classe .q-breadcrumbs--last como pai
   .q-breadcrumbs__el:not(.q-breadcrumbs--last .q-breadcrumbs__el) {
-    color: $grey-8;
+    color: var(--qas-text);
   }
 
   .q-breadcrumbs--last {
-    color: var(--q-primary);
+    color: var(--qas-primary-text);
   }
 }
 </style>

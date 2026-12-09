@@ -135,5 +135,10 @@ const skeletonProps = computed(() => {
     bottom: 0 !important;
     position: absolute;
   }
+
+  // O "blue-grey-4" do contraste fica claro demais no escuro, a borda do tema mantém o destaque sem brilhar.
+  .body--dark &.bg-blue-grey-4 {
+    background-color: var(--qas-border-grey) !important;
+  }
 }
 </style>

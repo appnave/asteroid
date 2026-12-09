@@ -1,5 +1,4 @@
 import { uid } from 'quasar'
-import { convertToRgb } from './colors'
 
 /**
  * @typedef {'start'|'end'} Direction
@@ -22,17 +21,14 @@ const GRADIENT_LEVELS = {
  *
  * @param {object} config
  * @param {object} config.styles
- * @param {string} config.styles.color - precisa ser uma cor RGB|HEX|RGBA
+ * @param {string} config.styles.color - cor CSS (RGB|HEX|RGBA ou variável CSS). Default: "var(--qas-surface)"
  * @param {string} config.styles.size - tamanho do gradient (mudar somente quando for necessário)
  * @param {1|2|3} config.styles.gradientLevel - nível de intensidade do gradiente (1: suave, 2: médio, 3: forte). Default: 3
  * @param {'y'|'x'} config.orientation - direção do scroll (vertical ou horizontal)
  */
 export default function setScrollGradient (config = {}) {
   const { styles, orientation = 'y' } = config
-  const { color = '#FFFFFF', size = '40px', gradientLevel = 3 } = styles || {}
-
-  const { r, g, b } = convertToRgb(color) || {}
-  const rgbParam = `${r}, ${g}, ${b}`
+  const { color = 'var(--qas-surface)', size = '40px', gradientLevel = 3 } = styles || {}
 
   const isVertical = orientation === 'y'
 
@@ -125,6 +121,18 @@ export default function setScrollGradient (config = {}) {
   function createSpan ({ direction, element }) {
     const span = document.createElement('span')
 
+    /*
+     * A cor fica no fundo e a transparência na máscara, assim a cor pode ser uma variável CSS
+     * (como a "--qas-surface", que muda no modo escuro) e o gradiente acompanha a troca de tema.
+     */
+    const maskImage = (
+      `linear-gradient(
+        to ${getDirection(direction)},
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, ${level.mid}) 51%,
+        rgba(0, 0, 0, ${level.end}) 75%)`
+    )
+
     // styles
     Object.assign(span.style, {
       pointerEvents: 'none',
@@ -136,13 +144,9 @@ export default function setScrollGradient (config = {}) {
       opacity: '0',
       visibility: 'hidden',
       transition: 'opacity 0.3s ease-in-out, visibility 0.3s ease-in-out',
-      backgroundImage: (
-        `linear-gradient(
-          to ${getDirection(direction)},
-          rgba(${rgbParam}, 0) 0%,
-          rgba(${rgbParam}, ${level.mid}) 51%,
-          rgba(${rgbParam}, ${level.end}) 75%)`
-      )
+      backgroundColor: color,
+      maskImage,
+      webkitMaskImage: maskImage
     })
 
     // atributos

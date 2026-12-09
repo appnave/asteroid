@@ -113,7 +113,7 @@ const component = computed(() => {
       min-width: 18px;
 
       &::before {
-        color: $primary;
+        color: var(--qas-primary-text);
       }
     }
 
@@ -122,7 +122,7 @@ const component = computed(() => {
 
       .q-radio__label,
       .q-radio__inner {
-        color: $grey-6;
+        color: var(--qas-text-muted);
       }
     }
   }

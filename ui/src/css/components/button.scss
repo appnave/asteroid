@@ -93,7 +93,7 @@
       background-color: var(--q-primary) !important;
 
       &:not(:disabled):hover {
-        background-color: var(--q-primary-contrast) !important;
+        background-color: var(--qas-primary-hover) !important;
       }
     }
 
@@ -106,8 +106,8 @@
     }
 
     &:disabled {
-      background-color: $grey-4 !important;
-      color: $grey-8 !important;
+      background-color: var(--qas-disabled-background) !important;
+      color: var(--qas-text) !important;
     }
   }
 
@@ -115,7 +115,7 @@
     border: 1px solid currentColor !important;
 
     &-primary {
-      color: var(--q-primary);
+      color: var(--qas-primary-text);
 
       &:hover {
         color: var(--q-primary-contrast) !important;
@@ -123,7 +123,7 @@
     }
 
     &-negative {
-      color: var(--q-negative) !important;
+      color: var(--qas-negative-text) !important;
 
       &:hover {
         color: $red-6 !important;
@@ -131,7 +131,7 @@
     }
 
     &:disabled {
-      color: $grey-6 !important;
+      color: var(--qas-text-muted) !important;
     }
   }
 
@@ -140,11 +140,11 @@
     padding: 0 !important;
 
     &:disabled {
-      color: $grey-6 !important;
+      color: var(--qas-text-muted) !important;
     }
 
     &-grey-10 {
-      color: $grey-10;
+      color: var(--qas-text-strong);
 
       &:hover:not(&:disabled) {
         color: var(--q-primary-contrast) !important;
@@ -152,7 +152,7 @@
     }
 
     &-primary {
-      color: var(--q-primary) !important;
+      color: var(--qas-primary-text) !important;
 
       &:hover:not(:disabled) {
         color: var(--q-primary-contrast) !important;
@@ -168,7 +168,7 @@
     }
 
     &-negative {
-      color: var(--q-negative) !important;
+      color: var(--qas-negative-text) !important;
 
       &:hover:not(:disabled) {
         color: $red-6 !important;
@@ -248,7 +248,7 @@
 
       .q-icon,
       .qas-btn__label {
-        background: var(--qas-magic-ai-gradient) !important;
+        background: var(--qas-magic-ai-text-gradient) !important;
         background-clip: text !important;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -289,7 +289,7 @@
     &#{$root}--tertiary:not(:disabled) {
       .q-icon,
       .qas-btn__label {
-        background: var(--qas-magic-ai-gradient);
+        background: var(--qas-magic-ai-text-gradient);
         background-clip: text;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;

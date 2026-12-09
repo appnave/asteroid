@@ -14,6 +14,23 @@ Podemos ter pequenas breaking changes sem alterar o `major` version, apesar de s
 Devemos adicionar o comentário `<!-- N/A -->` (Não adicionar), para que não precise adicionar um item do changelog ao lançar uma nova versão stable.
 Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicionados. Caso adicionado na linha, será considerado apenas ela.
 
+## Não publicado
+### Adicionado
+- Modo escuro: novo feature toggle `asteroidConfig.framework.featureToggle.useDarkMode` (padrão `false`). Quando ativado, o boot `boot/theme` aplica o tema salvo pelo usuário (claro, escuro ou do sistema) e o `QasAppMenu` exibe o botão "Modo escuro"/"Modo claro" na lista inferior.
+- `useTheme`: adicionado composable para controlar o tema (`currentTheme`, `isDark`, `isDarkModeEnabled`, `initTheme`, `setTheme` e `toggleTheme`), usando o plugin `Dark` do Quasar e salvando a escolha no LocalStorage (`qas-theme`).
+- Tokens de cor do tema em variáveis CSS (`--qas-surface`, `--qas-surface-raised`, `--qas-text-strong`, `--qas-text`, `--qas-text-muted`, `--qas-text-disabled`, `--qas-disabled-background`, `--qas-highlight-background`, `--qas-hover-background`, `--qas-primary-text`, `--qas-primary-text-hover`, `--qas-primary-hover`, `--qas-negative-text` e `--qas-magic-ai-text-gradient`), com os valores do modo escuro em `body.body--dark`.
+- No modo escuro, as classes `text-grey-5` a `text-grey-10`, `text-black`, `text-primary`, `text-negative`, `bg-white`, `bg-grey-1` a `bg-grey-4`, `bg-light-blue-1`, `bg-indigo-1` e `bg-blue-1` são remapeadas para os tokens (assim como a `text-dark`, que ficaria invisível), e o texto escuro sobre fundos pastel de tons 2 e 3 (ex.: badges `indigo-2`) é mantido escuro. Assim as aplicações que usam essas classes recebem o tema sem alterar código.
+- `QasAppMenu`: adicionadas as props `dark-brand` e `dark-mini-brand`, logotipos usados no modo escuro.
+- `QasBadge`: no modo escuro a cor da prop `color` é convertida para uma versão escura do mesmo matiz, com contraste mínimo de 4,5:1 (WCAG AA). A prop `text-color` é ignorada no modo escuro, exceto com `use-subtle`. Cada cor é calculada uma única vez e reaproveitada pelos demais badges.
+
+### Modificado
+- Estilos base e componentes passaram a usar os tokens de cor no lugar de cores fixas (`$grey-*`, `white`). No tema claro o visual continua o mesmo.
+- `setScrollGradient`: a cor padrão passou a ser `var(--qas-surface)` e o gradiente agora usa `mask-image`, aceitando variáveis CSS em `styles.color` e acompanhando a troca de tema.
+- `QasDialog`: o container deixou de usar a classe `bg-white` e passou a usar `--qas-surface-raised`.
+- `QasExpansionItem`, `QasCheckbox`, `QasBoardGenerator` e o mixin `set-error-message`: a cor de erro passou a usar `--qas-negative-text` no lugar de `$negative`. No tema claro continua `red-14`, no escuro é `red-4`.
+- Campos (`q-field`): no modo escuro a linha de foco usa `--qas-primary-text`, para ter contraste mínimo de 3:1 com o fundo.
+- `QasChartView`: as cores de texto e de grade passaram a seguir o tema (removida a constante `textColor` de `chart-view/config`).
+
 ## [4.0.0-beta.4] - 02-12-2026
 ### Adicionado
 - `boot/notifications`: adicionado suporte ao Laravel Reverb como servidor de websocket. Quando a env `REVERB_APP_KEY` estiver definida, a conexão é feita no Reverb (`REVERB_HOST`, `REVERB_PORT` e `REVERB_SCHEME`); sem ela, continua conectando no Ably (`ABLY_KEY`), sem mudanças para as aplicações que ainda não migraram.

@@ -20,6 +20,16 @@ props:
     type: Array
     default: () => []
 
+  dark-brand:
+    desc: Logotipo para o modo escuro quando o menu está aberto. Se não informado, usa o "brand".
+    type: String
+    default: "''"
+
+  dark-mini-brand:
+    desc: Logotipo para o modo escuro quando em modo "mini". Se não informado, usa o "mini-brand".
+    type: String
+    default: "''"
+
   home-route:
     desc: Rota do item de "home/inicio".
     type: [String, Object]

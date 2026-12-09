@@ -891,7 +891,7 @@ export default {
     &__dnd {
       align-items: center;
       background: $primary !important;
-      background: white !important;
+      background: var(--qas-surface) !important;
       border-radius: $generic-border-radius !important;
       display: flex;
       flex-direction: column;
@@ -899,11 +899,11 @@ export default {
       justify-content: center;
       opacity: 0.9;
       outline-offset: 0 !important;
-      outline: 1px dashed var(--q-primary) !important;
+      outline: 1px dashed var(--qas-primary-text) !important;
 
       // content e font-family para adicionar ícone do material icons.
       &::before {
-        color: var(--q-primary);
+        color: var(--qas-primary-text);
         content: 'attach_file_add';
         font-family: 'Material Symbols Rounded';
         font-size: 24px;
@@ -912,14 +912,14 @@ export default {
       &::after {
         @include set-typography($subtitle1);
 
-        color: var(--q-primary);
+        color: var(--qas-primary-text);
         content: 'Solte o arquivo aqui.';
       }
     }
 
     &__header {
       background-color: transparent;
-      color: $grey-10;
+      color: var(--qas-text-strong);
     }
 
     &__list {

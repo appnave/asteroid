@@ -1,0 +1,167 @@
+---
+title: Modo escuro
+---
+
+O Asteroid tem suporte a modo escuro. As cores dos componentes vêm de **tokens** (variáveis CSS `--qas-*`) que têm um valor no tema claro e outro no tema escuro. A troca é feita pelo plugin [Dark](https://quasar.dev/quasar-plugins/dark) do Quasar, que adiciona a classe `body--dark` no `body`: com ela, os tokens são redefinidos e todos os componentes mudam de tema sem nenhuma alteração.
+
+Você pode testar nesta documentação pelo botão de tema no topo da página.
+
+## Como ativar
+
+O modo escuro é desativado por padrão. Para ativar, use a opção `useDarkMode` no `asteroid.config.js` da aplicação:
+
+```js
+// asteroid.config.js
+export default {
+  framework: {
+    featureToggle: {
+      useDarkMode: true
+    }
+  }
+}
+```
+
+Com a opção ativada:
+
+- A app-extension registra um boot que aplica, antes da aplicação ser montada, o tema salvo pelo usuário (claro, escuro ou do sistema). Na primeira vez, o tema é o claro;
+- O [QasAppMenu](/components/app-menu) exibe o item "Modo escuro" / "Modo claro" na lista inferior do menu, que alterna o tema;
+- O composable [useTheme](/composables/use-theme) passa a funcionar, para controlar o tema por código.
+
+A escolha do usuário é salva no LocalStorage, na chave `qas-theme`.
+
+:::info
+Com a opção desativada, os tokens continuam existindo com os valores do tema claro, então usar os tokens em uma aplicação que ainda não tem modo escuro não muda nada visualmente.
+:::
+
+## Tokens
+
+Os tokens ficam em `ui/src/css/variables/theme.scss`. Os valores claros ficam no `:root` e os escuros no `body.body--dark`.
+
+| Token | Uso | Claro | Escuro |
+|-------|-----|-------|--------|
+| `--qas-background-color` | Fundo da página | `rgba(15, 83, 175, 0.03)` | `#0d121c` |
+| `--qas-surface` | Superfícies (cards, menus, diálogos, campos) | `#ffffff` | `#151c29` |
+| `--qas-surface-raised` | Superfícies elevadas, sobre outra superfície | `#ffffff` | `#1c2534` |
+| `--qas-border-grey` | Bordas e separadores | `#e0e0e0` (`$grey-4`) | `#283245` |
+| `--qas-text-strong` | Títulos e textos de destaque | `#212121` (`$grey-10`) | `#e8ecf3` |
+| `--qas-text` | Texto padrão | `#424242` (`$grey-8`) | `#a9b3c4` |
+| `--qas-text-muted` | Textos secundários, legendas e placeholders | `#9e9e9e` (`$grey-6`) | `#8792a6` |
+| `--qas-text-disabled` | Textos desabilitados (ex.: dias fora do mês no QasDate) | `#e0e0e0` (`$grey-4`) | `#4a5468` |
+| `--qas-highlight-background` | Fundo de destaque (linhas destacadas e grupos do QasTableGenerator) | `#e1f5fe` (`$light-blue-1`) | `#1e2c42` |
+| `--qas-disabled-background` | Fundo de elementos desabilitados | `#e0e0e0` (`$grey-4`) | `#283245` |
+| `--qas-hover-background` | Fundo de hover de itens | `var(--qas-background-color)` | `rgba(127, 176, 245, 6%)` |
+| `--qas-primary-text` | Texto e ícones na cor primária | `var(--q-primary)` | `#7fb0f5` |
+| `--qas-primary-text-hover` | Hover de texto na cor primária | `var(--q-primary-contrast)` | `#a9cbfa` |
+| `--qas-primary-hover` | Hover de preenchimento na cor primária | `var(--q-primary-contrast)` | `#2f6dd0` |
+| `--qas-negative-text` | Texto na cor negativa (erros) | `var(--q-negative)` (`red-14`) | `#e57373` (`red-4`) |
+| `--qas-magic-ai-text-gradient` | Gradiente aplicado em textos de magic AI | `var(--qas-magic-ai-gradient)` | `linear-gradient(90deg, #7fb0f5 0%, #f06292 100%)` |
+
+No tema escuro também são redefinidas variáveis do Quasar:
+
+| Variável | Escuro |
+|----------|--------|
+| `--q-primary` | `#2a66c6` (preenchimento da primária) |
+| `--q-primary-contrast` | `#a9cbfa` |
+| `--q-dark` | `#1c2534` |
+| `--q-dark-page` | `#0d121c` |
+
+:::tip
+No tema escuro a cor primária tem dois tons: `--q-primary` para **preenchimentos** (botão primário, badges) e `--qas-primary-text` para **textos e ícones**, mais claro para manter o contraste com o fundo escuro. No tema claro os dois são a mesma cor.
+:::
+
+### Usando os tokens
+
+```scss
+.app-customer-card {
+  background-color: var(--qas-surface);
+  border: 1px solid var(--qas-border-grey);
+  color: var(--qas-text);
+
+  &__title {
+    color: var(--qas-text-strong);
+  }
+
+  &__caption {
+    color: var(--qas-text-muted);
+  }
+}
+```
+
+## Classes remapeadas
+
+Para que as aplicações recebam o tema escuro sem alterar código, as classes de cor do Quasar mais usadas são remapeadas para os tokens quando o `body--dark` está ativo (`ui/src/css/utils/theme.scss`):
+
+| Classe | No modo escuro usa |
+|--------|--------------------|
+| `text-black`, `text-dark`, `text-grey-10`, `text-grey-9` | `--qas-text-strong` |
+| `text-grey-8`, `text-grey-7` | `--qas-text` |
+| `text-grey-6`, `text-grey-5` | `--qas-text-muted` |
+| `text-primary` | `--qas-primary-text` |
+| `text-primary-contrast` | `--qas-primary-text-hover` |
+| `text-negative` | `--qas-negative-text` |
+| `bg-white` | `--qas-surface` |
+| `bg-grey-1`, `bg-grey-2`, `bg-grey-3` | `--qas-surface-raised` |
+| `bg-grey-4` | `--qas-disabled-background` |
+| `bg-light-blue-1`, `bg-indigo-1`, `bg-blue-1` | `--qas-highlight-background` |
+
+Fora de badges, os fundos pastel de tons 2 e 3 (ex.: `bg-indigo-2`, `bg-light-blue-3`) continuam claros no modo escuro. Por isso, texto escuro sobre eles (`text-black`, `text-grey-8` a `text-grey-10`) não é remapeado e mantém o contraste.
+
+## Badges
+
+No modo escuro o `QasBadge` converte automaticamente a cor recebida na prop `color` (ex.: `red-14`, `yellow-4`, `positive`) para uma versão escura do **mesmo matiz**: fundo escuro e texto claro da mesma cor. Assim um status amarelo continua amarelo, sem precisar de uma prop de cor para o modo escuro.
+
+- O texto sempre tem contraste mínimo de 4,5:1 com o fundo (WCAG AA), por isso a prop `text-color` é ignorada no modo escuro.
+- Cinzas, preto e branco usam as cores do tema (`--qas-disabled-background` e `--qas-text-strong`).
+- Badges com `use-subtle` não mudam, já usam um fundo translúcido da cor.
+- Tons diferentes da mesma cor (ex.: `red-14` e `red-4`) ficam parecidos no modo escuro, então não diferencie status só pela intensidade da mesma cor.
+
+## Contraste
+
+Os tokens do modo escuro seguem o WCAG AA: textos com contraste mínimo de 4,5:1 nas superfícies (página, card, dialog e linha destacada) e a linha de foco dos campos com no mínimo 3:1. Por isso a cor de erro no escuro é o `red-4` (o `red-14` ficaria em torno de 3:1).
+
+Itens ativos (`q-item--active`, `q-router-link--active`) e abas ativas (`q-tab--active`) também usam o `--qas-primary-text`.
+
+## Boas práticas para as aplicações
+
+- **Não use cores fixas** (`#fff`, `white`, `$grey-*`, `rgba(0, 0, 0, ...)`) em textos, fundos e bordas. Use os tokens `--qas-*` no CSS ou as classes remapeadas acima no template;
+- Prefira as classes `text-grey-*` / `bg-white` / `bg-grey-*` que já são remapeadas a criar CSS novo;
+- Cores fora da tabela acima (`text-grey-4`, `bg-blue-1`, `text-white` etc.) **não** mudam no modo escuro. Se usar, confira as duas versões;
+- Cores de status (`positive`, `warning`, `info`) são as mesmas nos dois temas;
+- Quando precisar da cor em JavaScript (gráficos, mapas, canvas), use o `isDark` do [useTheme](/composables/use-theme) em vez de ler a classe do `body`;
+- Se precisar de um ajuste específico para o escuro, use o seletor `.body--dark`:
+
+```scss
+.app-highlight {
+  background-color: $light-blue-1;
+
+  .body--dark & {
+    background-color: rgba(127, 176, 245, 8%);
+  }
+}
+```
+
+- Sempre confira a tela nos dois temas antes de abrir a PR.
+
+### Logotipo
+
+Logotipos escuros sobre fundo transparente somem no modo escuro. Informe uma versão para fundo escuro no [QasAppMenu](/components/app-menu) pelas propriedades `dark-brand` e `dark-mini-brand`. Sem elas, o menu usa o `brand` e o `mini-brand` também no escuro.
+
+```html
+<qas-app-menu
+  brand="/logo.svg"
+  dark-brand="/logo-dark.svg"
+  dark-mini-brand="/logo-mini-dark.svg"
+  mini-brand="/logo-mini.svg"
+  ...
+/>
+```
+
+## O que continua claro
+
+Conteúdos que representam um documento físico continuam no tema claro mesmo com o modo escuro ativo, para que o resultado seja o mesmo para todos os usuários:
+
+- Impressão (`@media print`);
+- Visualização e geração de PDF;
+- Área de assinatura (o traço é gravado na imagem, por isto o fundo precisa continuar branco).
+
+Siga a mesma regra em conteúdos da aplicação que serão impressos, exportados ou enviados para terceiros.

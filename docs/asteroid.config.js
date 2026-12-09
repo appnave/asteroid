@@ -39,10 +39,14 @@ export default {
      * - Toast de notificação em real time;
      * - Ícone de notificação no menu em real time.
      *
-     * @type {{ useNotifications: boolean }}
+     * O "useDarkMode" ativa o modo escuro: adiciona o botão de alternar tema no QasAppMenu e aplica,
+     * ao abrir a aplicação, o tema salvo pelo usuário (claro, escuro ou do sistema).
+     *
+     * @type {{ useNotifications: boolean, useDarkMode: boolean }}
      */
     featureToggle: {
-      useNotifications: false
+      useNotifications: false,
+      useDarkMode: true
     },
 
     /**

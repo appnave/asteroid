@@ -29,6 +29,10 @@ export default {
 
   .q-item__section--avatar {
     color: $brand-primary;
+
+    .body--dark & {
+      color: var(--qas-primary-text);
+    }
   }
 }
 </style>

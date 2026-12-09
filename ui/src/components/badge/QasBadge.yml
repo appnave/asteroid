@@ -9,7 +9,7 @@ props:
     type: String
 
   color:
-    desc: Cor da badge.
+    desc: Cor da badge. No modo escuro é convertida para uma versão escura do mesmo matiz.
     default: light-blue-2
     type: String
 
@@ -23,7 +23,7 @@ props:
     type: Boolean
 
   text-color:
-    desc: Cor do texto.
+    desc: Cor do texto. Ignorada no modo escuro (exceto com "use-subtle"), onde o texto segue a cor da badge.
     default: black
     type: String
 

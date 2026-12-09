@@ -47,8 +47,8 @@ export default {
   word-wrap: break-word;
 
   &:hover {
-    border-color: var(--q-primary-contrast);
-    color: var(--q-primary-contrast) !important;
+    border-color: var(--qas-primary-text-hover);
+    color: var(--qas-primary-text-hover) !important;
   }
 
   @media (max-width: $breakpoint-xs) {

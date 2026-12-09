@@ -81,6 +81,37 @@ export default {
     }
   }
 
+  // Modo escuro: fundo com a cor do tipo em baixa opacidade sobre a superfície escura.
+  .body--dark & {
+    background-color: var(--qas-surface);
+    border-color: var(--qas-border-grey);
+
+    .doc-code,
+    .doc-token {
+      background: rgba(black, 0.3);
+    }
+  }
+
+  .body--dark &--danger {
+    background-color: rgba($negative, 0.12);
+    border-color: rgba($negative, 0.5);
+  }
+
+  .body--dark &--info {
+    background-color: rgba($primary, 0.18);
+    border-color: rgba($primary, 0.7);
+  }
+
+  .body--dark &--tip {
+    background-color: rgba($positive, 0.12);
+    border-color: rgba($positive, 0.5);
+  }
+
+  .body--dark &--warning {
+    background-color: rgba($warning, 0.12);
+    border-color: rgba($warning, 0.5);
+  }
+
   > p,
   > ul,
   > .doc-code {

@@ -7,7 +7,7 @@
   }
 
   &:not(&--clickable) {
-    color: $grey-8;
+    color: var(--qas-text);
   }
 
   &.q-manual-focusable--focused {
@@ -19,9 +19,9 @@
     font-weight: 600;
 
     &::before {
-      background-color: var(--q-primary);
+      background-color: var(--qas-primary-text);
       bottom: 0;
-      color: var(--q-primary);
+      color: var(--qas-primary-text);
       content: '';
       left: 0;
       position: absolute;
@@ -32,7 +32,7 @@
 
   &--clickable:not(&--active) {
     &:not(.q-manual-focusable--focused) {
-      color: $grey-10 !important;
+      color: var(--qas-text-strong) !important;
     }
 
     transition: var(--qas-generic-transition);

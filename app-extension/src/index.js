@@ -27,6 +27,11 @@ function extendQuasar (quasar, api, asteroidConfigFile) {
     quasar.boot.push(...resolve('boot/notifications'))
   }
 
+  // controle do modo escuro
+  if (asteroidConfigFile.framework.featureToggle?.useDarkMode) {
+    quasar.boot.push(...resolve('boot/theme'))
+  }
+
   // Adiciona todas classes do asteroid
   quasar.css.push(...resolve('index.scss'))
 

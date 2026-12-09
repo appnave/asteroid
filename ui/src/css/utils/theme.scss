@@ -1,0 +1,91 @@
+// Remapeia, no modo escuro, as classes de cor do Quasar mais usadas pelos componentes e pelas aplicações
+// (text-grey-*, bg-white, text-primary...). Assim, quem usa essas classes recebe o tema escuro sem alterar código.
+.body--dark {
+  // "text-dark" usa a "--q-dark", que no modo escuro é a cor das superfícies e deixaria o texto invisível.
+  .text-black,
+  .text-dark,
+  .text-grey-10,
+  .text-grey-9 {
+    color: var(--qas-text-strong) !important;
+  }
+
+  .text-grey-8,
+  .text-grey-7 {
+    color: var(--qas-text) !important;
+  }
+
+  .text-grey-6,
+  .text-grey-5 {
+    color: var(--qas-text-muted) !important;
+  }
+
+  .text-primary {
+    color: var(--qas-primary-text) !important;
+  }
+
+  .q-item--active,
+  .q-item.q-router-link--active,
+  .q-tab--active {
+    color: var(--qas-primary-text) !important;
+  }
+
+  .text-primary-contrast {
+    color: var(--qas-primary-text-hover) !important;
+  }
+
+  .text-negative {
+    color: var(--qas-negative-text) !important;
+  }
+
+  .bg-white {
+    background-color: var(--qas-surface) !important;
+  }
+
+  .bg-grey-1,
+  .bg-grey-2,
+  .bg-grey-3 {
+    background-color: var(--qas-surface-raised) !important;
+  }
+
+  .bg-grey-4 {
+    background-color: var(--qas-disabled-background) !important;
+  }
+
+  // Fundos pastel claros usados como destaque: no escuro viram um azul escuro para manter o texto legível.
+  .bg-light-blue-1,
+  .bg-indigo-1,
+  .bg-blue-1 {
+    background-color: var(--qas-highlight-background) !important;
+  }
+
+  // Fundos pastel (tons 2 e 3) continuam claros no modo escuro, usados em badges para diferenciar status. O texto
+  // escuro sobre eles (padrão do QasBadge) não pode ser remapeado para o tom claro, senão perde o contraste.
+  // nomes entre aspas para o Sass não tratar "red", "brown"... como valores de cor.
+  $pastel-colors: 'red', 'pink', 'purple', 'deep-purple', 'indigo', 'blue', 'light-blue', 'cyan', 'teal', 'green',
+    'light-green', 'lime', 'yellow', 'amber', 'orange', 'deep-orange', 'brown', 'blue-grey';
+
+  @each $color in $pastel-colors {
+    @each $shade in (2, 3) {
+      .bg-#{$color}-#{$shade} {
+        &.text-black,
+        &.text-dark,
+        &.text-grey-10,
+        &.text-grey-9,
+        &.text-grey-8 {
+          color: $grey-10 !important;
+        }
+      }
+    }
+  }
+
+  // Quasar aplica "q-dark" nos componentes (q-card, q-menu, q-table...) com a cor de texto branca, aqui
+  // mantemos a hierarquia de textos do Asteroid.
+  .q-dark {
+    color: var(--qas-text);
+  }
+
+  // A sombra perde força no fundo escuro, a borda separa as superfícies.
+  .shadow-2 {
+    outline: 1px solid var(--qas-border-grey);
+  }
+}

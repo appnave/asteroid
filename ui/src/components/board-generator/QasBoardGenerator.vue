@@ -1445,11 +1445,11 @@ function getCardsContainerProps (header) {
   }
 
   &__column-error {
-    border: 1px solid $negative;
+    border: 1px solid var(--qas-negative-text);
   }
 
   &__ghost {
-    border: 1px solid $grey-4 !important;
+    border: 1px solid var(--qas-border-grey) !important;
     overflow: hidden;
     border-radius: $generic-border-radius;
     position: relative;
@@ -1459,7 +1459,7 @@ function getCardsContainerProps (header) {
       align-items: center;
       background-color: $grey-3;
       border-radius: inherit;
-      color: $grey-8;
+      color: var(--qas-text);
       content: 'place_item';
       display: flex;
       font-family: 'Material Symbols Rounded';
@@ -1468,6 +1468,11 @@ function getCardsContainerProps (header) {
       justify-content: center;
       position: absolute;
       z-index: 999;
+    }
+
+    // Não há token equivalente ao $grey-3, então só no modo escuro o espaço reservado usa a superfície elevada.
+    .body--dark &::after {
+      background-color: var(--qas-surface-raised);
     }
   }
 }

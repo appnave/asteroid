@@ -27,7 +27,7 @@ import QasEmptyResultText from '../empty-result-text/QasEmptyResultText.vue'
 import QasFilters from '../filters/QasFilters.vue'
 import QasHeader from '../header/QasHeader.vue'
 
-import { useOverlayNavigation } from '../../composables'
+import { useOverlayNavigation, useTheme } from '../../composables'
 
 // Importações do chart.js
 import {
@@ -166,6 +166,7 @@ export default {
 
   data () {
     const { isBackgroundOverlay } = useOverlayNavigation()
+    const { isDark } = useTheme()
 
     return {
       cancelBeforeFetch: false,
@@ -173,7 +174,9 @@ export default {
       filters: {},
       isFetched: false,
       isFetching: false,
-      isBackgroundOverlay
+      isBackgroundOverlay,
+      isDark,
+      themeColors: {}
     }
   },
 
@@ -192,7 +195,8 @@ export default {
 
       const datasets = this.data.map(({ label, data }, index) => {
         const backgroundColor = this.isDoughnut ? colors : colors.at(index)
-        const borderColor = this.isDoughnut ? 'white' : colors.at(index)
+        // no doughnut a borda separa as fatias, por isso usa a cor da superfície (branca no tema claro)
+        const borderColor = this.isDoughnut ? this.themeColors.surface : colors.at(index)
         const yAxisData = []
         const xAxisData = []
 
@@ -243,10 +247,45 @@ export default {
     },
 
     chartOptions () {
-      const { options, type } = this
+      const { options, themeOptions, type } = this
 
-      // Retorna as opções do gráfico mescladas com as opções padrão em uma copia para evitar mutação
-      return extend(true, {}, charts[type], options)
+      /**
+       * Retorna as opções do gráfico mescladas com as opções padrão em uma copia para evitar mutação.
+       * As cores do tema vêm antes da prop "options" para que quem usa o componente ainda possa sobrescrevê-las.
+       */
+      return extend(true, {}, charts[type], themeOptions, options)
+    },
+
+    /**
+     * Cores de textos e linhas de grade de acordo com o tema. O doughnut não tem eixos, então recebe só a cor
+     * do texto (legenda), já que criar "scales" nele faria o chart.js desenhar eixos.
+     */
+    themeOptions () {
+      const { border, text } = this.themeColors
+
+      if (this.isDoughnut) {
+        return {
+          color: text
+        }
+      }
+
+      const scale = {
+        grid: {
+          color: border
+        },
+
+        ticks: {
+          color: text
+        }
+      }
+
+      return {
+        color: text,
+        scales: {
+          x: scale,
+          y: scale
+        }
+      }
     },
 
     chartPlugins () {
@@ -366,6 +405,11 @@ export default {
       this.handleFetchData()
     },
 
+    isDark: {
+      handler: 'setThemeColors',
+      immediate: true
+    },
+
     isFetching (value) {
       this.$emit('update:fetching', value)
     },
@@ -461,6 +505,20 @@ export default {
       )
 
       ChartJS.defaults.font = font
+    },
+
+    /**
+     * O chart.js desenha num canvas e não entende variáveis CSS, então lemos os valores já resolvidos dos tokens
+     * do tema no body. Chamado sempre que o tema muda, o que recalcula as opções e atualiza o gráfico.
+     */
+    setThemeColors () {
+      const style = getComputedStyle(document.body)
+
+      this.themeColors = {
+        border: style.getPropertyValue('--qas-border-grey').trim(),
+        surface: style.getPropertyValue('--qas-surface').trim(),
+        text: style.getPropertyValue('--qas-text').trim()
+      }
     },
 
     unregisterChartJS () {

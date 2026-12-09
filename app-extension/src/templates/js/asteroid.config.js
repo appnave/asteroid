@@ -39,11 +39,15 @@ export default {
      * assíncronos) no mesmo canal das notificações, disponibilizando o "useProcessListener".
      * Depende do "useNotifications" estar ativado.
      *
-     * @type {{ useNotifications: boolean, useProcessEvents: boolean }}
+     * O "useDarkMode" ativa o modo escuro: adiciona o botão de alternar tema no QasAppMenu e aplica,
+     * ao abrir a aplicação, o tema salvo pelo usuário (claro, escuro ou do sistema).
+     *
+     * @type {{ useNotifications: boolean, useProcessEvents: boolean, useDarkMode: boolean }}
      */
     featureToggle: {
       useNotifications: false,
-      useProcessEvents: false
+      useProcessEvents: false,
+      useDarkMode: false
     }
   }
 }

@@ -1,11 +1,9 @@
-import { textColor } from '../defaults'
 import { legendPluginConfig, tooltipPluginConfig, zoomPluginConfig } from '../plugins'
 
 export const bar = {
   barPercentage: 0.7,
   borderSkipped: true,
   borderWidth: 2,
-  color: textColor,
   maintainAspectRatio: false,
   plugins: {
     legend: legendPluginConfig,

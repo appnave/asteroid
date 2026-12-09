@@ -420,7 +420,7 @@ function useSelectDialog () {
   // simulando q-field--error
   &__error {
     padding-top: var(--qas-spacing-sm);
-    color: var(--q-negative) !important;
+    color: var(--qas-negative-text) !important;
     font-size: 12px;
   }
 

@@ -2,6 +2,6 @@
   &__content {
     @include set-typography($body1);
 
-    color: $grey-10;
+    color: var(--qas-text-strong);
   }
 }
