@@ -16,6 +16,7 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 
 ## Não publicado
 ### BREAKING CHANGES
+- `QasDialog`: com `use-form`, o evento `validate` agora emite um boolean no lugar de uma Promise. Se o seu código usa `.then()` no valor recebido pelo `@validate`, troque para usar o boolean direto.
 - `QasGridGenerator`: `use-empty-result` agora funciona. Campos com lista ou objeto vazio passam a exibir "-" e, com `false`, campos vazios são escondidos.
 
 ### Adicionado
@@ -27,7 +28,6 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
   - Corrigido o erro sem tratamento no console ao clicar em "Tentar novamente" ou "Ver mais" quando a coluna falha de novo.
   - Removido `console.log` de depuração ao buscar as colunas.
 - `QasDateTimeInput`: Corrigida a validação de datas que não existem (ex: `31/04` ou `29/02` em ano não bissexto), que eram salvas como a data seguinte sem aviso. Agora exibe "Data inválida.".
-- `QasDialog`: Corrigido o evento `validate` com `use-form`, que emitia uma Promise no lugar do boolean.
 - `QasDialogFilePreview`:
   - Corrigido o aviso "Erro ao carregar imagem.", que continuava aparecendo ao abrir outra imagem depois de uma falha.
   - Corrigido o download, que salvava o arquivo como "undefined" por usar um prop inexistente (`fileName`) com o argumento errado no helper. Agora usa o prop `fileName` quando fornecido, ou o nome derivado da URL pelo próprio navegador como fallback.
