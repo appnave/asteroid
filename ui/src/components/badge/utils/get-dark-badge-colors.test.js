@@ -50,4 +50,8 @@ describe('getDarkBadgeColors', () => {
     expect(getDarkBadgeColors('black')).toEqual(neutralColors)
     expect(getDarkBadgeColors('#9e9e9e')).toEqual(neutralColors)
   })
+
+  it('calcula cada cor uma única vez', () => {
+    expect(getDarkBadgeColors('purple-6')).toBe(getDarkBadgeColors('purple-6'))
+  })
 })

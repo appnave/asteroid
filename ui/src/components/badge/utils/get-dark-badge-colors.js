@@ -24,6 +24,10 @@ const MAX_TEXT_LIGHTNESS = 0.95
 const MAX_BACKGROUND_SATURATION = 0.5
 const MAX_TEXT_SATURATION = 0.85
 
+// cores já convertidas. O "getPaletteColor" lê a cor do DOM e força o navegador a recalcular o estilo da
+// página, então cada cor é calculada uma única vez.
+const cache = new Map()
+
 /**
  * Converte uma cor do badge para a versão do modo escuro, mantendo o matiz: o fundo vira um tom escuro da
  * mesma cor e o texto um tom claro, sempre com contraste mínimo de 4,5:1 (WCAG AA).
@@ -36,6 +40,19 @@ const MAX_TEXT_SATURATION = 0.85
  * getDarkBadgeColors('red-14') // { backgroundColor: '#4d1a1a', color: '#f58484' }
  */
 export default function getDarkBadgeColors (color) {
+  if (!cache.has(color)) {
+    cache.set(color, convertColor(color))
+  }
+
+  return cache.get(color)
+}
+
+// functions
+/**
+ * @param {string} color
+ * @returns {{ backgroundColor: string, color: string }}
+ */
+function convertColor (color) {
   if (hasNeutralName(color)) return NEUTRAL_COLORS
 
   const hex = color.startsWith('#') ? color : getPaletteColor(color)
@@ -61,7 +78,6 @@ export default function getDarkBadgeColors (color) {
   }
 }
 
-// functions
 /**
  * Cinzas, preto e branco não têm matiz para manter. No modo escuro o Asteroid remapeia as classes de texto
  * cinza, então elas são identificadas pelo nome e não pela cor calculada.

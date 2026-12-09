@@ -21,7 +21,7 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 - Tokens de cor do tema em variáveis CSS (`--qas-surface`, `--qas-surface-raised`, `--qas-text-strong`, `--qas-text`, `--qas-text-muted`, `--qas-text-disabled`, `--qas-disabled-background`, `--qas-highlight-background`, `--qas-hover-background`, `--qas-primary-text`, `--qas-primary-text-hover`, `--qas-primary-hover`, `--qas-negative-text` e `--qas-magic-ai-text-gradient`), com os valores do modo escuro em `body.body--dark`.
 - No modo escuro, as classes `text-grey-5` a `text-grey-10`, `text-black`, `text-primary`, `text-negative`, `bg-white`, `bg-grey-1` a `bg-grey-4`, `bg-light-blue-1`, `bg-indigo-1` e `bg-blue-1` são remapeadas para os tokens (assim como a `text-dark`, que ficaria invisível), e o texto escuro sobre fundos pastel de tons 2 e 3 (ex.: badges `indigo-2`) é mantido escuro. Assim as aplicações que usam essas classes recebem o tema sem alterar código.
 - `QasAppMenu`: adicionadas as props `dark-brand` e `dark-mini-brand`, logotipos usados no modo escuro.
-- `QasBadge`: no modo escuro a cor da prop `color` é convertida para uma versão escura do mesmo matiz, com contraste mínimo de 4,5:1 (WCAG AA). A prop `text-color` é ignorada no modo escuro, exceto com `use-subtle`.
+- `QasBadge`: no modo escuro a cor da prop `color` é convertida para uma versão escura do mesmo matiz, com contraste mínimo de 4,5:1 (WCAG AA). A prop `text-color` é ignorada no modo escuro, exceto com `use-subtle`. Cada cor é calculada uma única vez e reaproveitada pelos demais badges.
 
 ### Modificado
 - Estilos base e componentes passaram a usar os tokens de cor no lugar de cores fixas (`$grey-*`, `white`). No tema claro o visual continua o mesmo.
