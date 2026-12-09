@@ -66,7 +66,7 @@ const routerLinkProps = computed(() => {
   color: inherit;
 
   &:hover {
-    color: $primary;
+    color: var(--qas-primary-text);
   }
 }
 </style>

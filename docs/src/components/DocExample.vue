@@ -170,6 +170,11 @@ export default {
   &__tabs {
     background: $grey-3;
     color: $grey-7;
+
+    .body--dark & {
+      background: var(--qas-surface);
+      color: var(--qas-text);
+    }
   }
 
   &__code {

@@ -147,6 +147,9 @@ export default {
 .qas-signature-pad {
   &__canvas {
     border: 1px solid $separator-color;
+
+    // Fica sempre claro, inclusive no tema escuro, porque a caneta é preta e a assinatura é exportada assim.
+    background-color: #fff;
   }
 }
 </style>

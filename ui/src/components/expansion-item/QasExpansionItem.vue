@@ -200,7 +200,7 @@ function setShowContent () {
 
   &--disabled-full {
     #{$root}__label {
-      color: $grey-6 !important;
+      color: var(--qas-text-muted) !important;
     }
   }
 

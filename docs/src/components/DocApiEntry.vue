@@ -195,16 +195,20 @@ export default {
     color: $grey-7;
     display: inline-block;
     font-size: 0.8em;
+
+    .body--dark & {
+      color: var(--qas-text);
+    }
   }
 
   &__item-example-badge {
-    border-color: $grey-4;
+    border-color: var(--qas-border-grey);
     font-size: 0.8em;
   }
 
   &__children {
     border: 1px solid;
-    border-color: $grey-4;
+    border-color: var(--qas-border-grey);
   }
 }
 </style>

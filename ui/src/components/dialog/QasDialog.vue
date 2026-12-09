@@ -1,6 +1,6 @@
 <template>
   <q-dialog ref="dialogRef" v-model="model" class="qas-dialog" :class="classes" data-cy="dialog" v-bind="dialogProps">
-    <div class="bg-white full-width q-pa-md qas-dialog__container">
+    <div class="full-width q-pa-md qas-dialog__container">
       <header v-if="hasHeaderSlot" class="q-mb-md">
         <slot name="header" />
       </header>
@@ -422,6 +422,11 @@ function useDynamicComponents () {
     #{$root}__container {
       max-width: 1100px !important;
     }
+  }
+
+  // dialog fica acima da página, então usa a superfície elevada (no modo escuro é mais clara que a "bg-white")
+  &__container {
+    background-color: var(--qas-surface-raised);
   }
 
   // tamanho mínimo dos botões de ação (primário e secundário)

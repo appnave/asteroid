@@ -124,7 +124,7 @@ function previous () {
     &__caption {
       @include set-typography($caption);
 
-      color: $grey-6;
+      color: var(--qas-text-muted);
     }
 
     &__title,
@@ -153,20 +153,20 @@ function previous () {
 
       &--navigation:hover {
         .q-stepper__dot {
-          background-color: var(--q-primary-contrast) !important;
+          background-color: var(--qas-primary-hover) !important;
         }
 
         .q-stepper {
           &__caption,
           &__title {
-            color: var(--q-primary-contrast) !important;
+            color: var(--qas-primary-text-hover) !important;
           }
         }
       }
 
       &:not(.q-stepper__tab--active).q-stepper__tab--error-with-icon {
         .q-stepper__title {
-          color: $grey-10;
+          color: var(--qas-text-strong);
         }
 
         &:not(.q-stepper__tab--navigation:hover) {
@@ -279,13 +279,13 @@ function previous () {
   &--disable {
     .q-stepper {
       &__title {
-        color: $grey-6;
+        color: var(--qas-text-muted);
       }
 
       &__line::after,
       &__line::before,
       &__dot {
-        background-color: $grey-6 !important;
+        background-color: var(--qas-text-muted) !important;
       }
     }
   }

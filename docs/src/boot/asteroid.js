@@ -3,6 +3,7 @@ import fontFace from 'asteroid-boot/font-face.js'
 import debug from 'asteroid-boot/debug.js'
 import overlayNavigation from 'asteroid-boot/overlay-navigation.js'
 import beforeEach from 'asteroid-boot/before-each.js'
+import theme from 'asteroid-boot/theme.js'
 
 import axios from 'axios'
 import { boot } from 'quasar/wrappers'
@@ -19,4 +20,8 @@ export default boot(config => {
   debug()
   fontFace()
   overlayNavigation(config)
+
+  // a doc não usa a app-extension (que registra este boot quando o "useDarkMode" está ativo), então aplica aqui o
+  // tema salvo pelo usuário.
+  theme()
 })

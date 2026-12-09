@@ -447,7 +447,7 @@ function onNavigation (date) {
   &__event {
     @include set-typography($caption);
 
-    color: $primary;
+    color: var(--qas-primary-text);
     font-size: 10px !important;
     line-height: 1;
     transition: color var(--qas-generic-transition);
@@ -479,7 +479,7 @@ function onNavigation (date) {
       &__calendar-item--fill {
         @include set-typography($subtitle2);
 
-        color: $grey-4;
+        color: var(--qas-text-disabled);
         line-height: 1;
         visibility: unset;
 
@@ -491,7 +491,7 @@ function onNavigation (date) {
     }
 
     .qas-date__event--inactive.qas-date__event--counter {
-      color: $grey-4 !important;
+      color: var(--qas-text-disabled) !important;
     }
   }
 
@@ -520,7 +520,7 @@ function onNavigation (date) {
     }
 
     &__calendar-weekdays {
-      color: $grey-8;
+      color: var(--qas-text);
 
       > div {
         @include set-typography($caption);
@@ -530,17 +530,17 @@ function onNavigation (date) {
     }
 
     &__calendar-item--out {
-      color: $grey-4;
+      color: var(--qas-text-disabled);
       opacity: 1;
     }
 
     &__months,
     &__years {
       .q-btn {
-        background-color: white !important;
+        background-color: transparent !important;
 
         &.bg-primary {
-          color: $primary !important;
+          color: var(--qas-primary-text) !important;
         }
 
         @include set-button(tertiary, false, false, grey-10);
@@ -552,7 +552,7 @@ function onNavigation (date) {
     }
 
     &__calendar-days-container {
-      color: $grey-10;
+      color: var(--qas-text-strong);
       min-height: auto;
 
       .q-btn {
@@ -580,18 +580,18 @@ function onNavigation (date) {
         }
 
         &:hover {
-          color: var(--q-primary-contrast);
+          color: var(--qas-primary-text-hover);
         }
 
         &.bg-primary,
         &.q-date__today {
-          border-color: $primary;
+          border-color: var(--qas-primary-text);
           border-radius: $generic-border-radius;
           font-weight: 700;
         }
 
         &.q-date__today {
-          color: $primary;
+          color: var(--qas-primary-text);
         }
       }
     }

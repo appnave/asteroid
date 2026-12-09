@@ -198,7 +198,7 @@ const style = computed(() => {
 
   return {
     backgroundImage: props.gradientStatusColor
-      ? `linear-gradient(270deg, ${props.gradientStatusColor} 0%, #FFFFFF 60%) !important`
+      ? `linear-gradient(270deg, ${props.gradientStatusColor} 0%, var(--qas-surface) 60%) !important`
       : undefined,
 
     borderLeft: `4px solid ${palletColor} !important`
@@ -263,10 +263,10 @@ const expansionItemProps = computed(() => {
     }
 
     &:hover {
-      color: $primary;
+      color: var(--qas-primary-text);
 
       .q-expansion-item__toggle-icon {
-        color: $primary;
+        color: var(--qas-primary-text);
       }
     }
   }

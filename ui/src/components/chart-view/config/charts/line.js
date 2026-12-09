@@ -1,10 +1,8 @@
-import { textColor } from '../defaults'
 import { legendPluginConfig, tooltipPluginConfig, zoomPluginConfig } from '../plugins'
 
 export const line = {
   borderSkipped: true,
   borderWidth: 2,
-  color: textColor,
   maintainAspectRatio: false,
   pointStyle: false,
   responsive: true,
@@ -27,10 +25,6 @@ export const line = {
         display: false
       },
 
-      grid: {
-        color: '#E0E0E0'
-      },
-
       ticks: {
         padding: 8
       }
@@ -42,10 +36,6 @@ export const line = {
 
       border: {
         display: false
-      },
-
-      grid: {
-        color: '#E0E0E0'
       },
 
       ticks: {

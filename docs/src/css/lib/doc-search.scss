@@ -10,3 +10,36 @@
 .DocSearch-Container {
   z-index: 99999 !important;
 }
+
+// Modo escuro: o DocSearch só tem tema escuro via "html[data-theme=dark]", então redefinimos as variáveis
+// no "body--dark" (classe do plugin Dark do Quasar) usando os tokens do Asteroid. O modal é inserido no body,
+// por isto herda as variáveis.
+.body--dark {
+  --docsearch-primary-color: var(--qas-primary-text);
+  --docsearch-soft-primary-color: rgba(127, 176, 245, 12%);
+  --docsearch-text-color: var(--qas-text-strong);
+  --docsearch-secondary-text-color: var(--qas-text);
+  --docsearch-muted-color: var(--qas-text-muted);
+  --docsearch-subtle-color: var(--qas-border-grey);
+  --docsearch-background-color: var(--qas-surface-raised);
+  --docsearch-highlight-color: var(--qas-primary-text);
+  --docsearch-focus-color: var(--qas-primary-text);
+  --docsearch-icon-color: var(--qas-text);
+  --docsearch-logo-color: var(--qas-text-strong);
+  --docsearch-container-background: rgba(5, 8, 13, 80%);
+  --docsearch-modal-background: var(--qas-surface);
+  --docsearch-modal-shadow: inset 1px 1px 0 0 var(--qas-border-grey), 0 3px 8px 0 rgba(0, 0, 0, 60%);
+  --docsearch-searchbox-background: var(--qas-surface-raised);
+  --docsearch-searchbox-focus-background: var(--qas-surface-raised);
+  --docsearch-search-button-background: var(--qas-surface-raised);
+  --docsearch-search-button-text-color: var(--qas-text);
+  --docsearch-hit-color: var(--qas-text);
+  --docsearch-hit-highlight-color: rgba(127, 176, 245, 12%);
+  --docsearch-hit-shadow: none;
+  --docsearch-hit-background: var(--qas-surface-raised);
+  --docsearch-key-background: var(--qas-border-grey);
+  --docsearch-key-color: var(--qas-text);
+  --docsearch-key-pressed-shadow: inset 0 2px 4px rgba(0, 0, 0, 40%);
+  --docsearch-footer-background: var(--qas-surface-raised);
+  --docsearch-footer-shadow: inset 0 1px 0 0 var(--qas-border-grey);
+}

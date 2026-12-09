@@ -1,6 +1,7 @@
-body {
+body,
+body.body--dark {
   background-color: $background-color;
-  color: $grey-8;
+  color: var(--qas-text);
 }
 
 .material-symbols-rounded {

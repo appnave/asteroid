@@ -93,7 +93,7 @@ function getFormattedValue (item, mask) {
   // dos chunks CSS no build, que não é determinística quando o mesmo CSS é referenciado por
   // múltiplos chunks assíncronos.
   .q-timeline__entry .q-timeline__subtitle {
-    color: $grey-10;
+    color: var(--qas-text-strong);
     opacity: initial;
     padding-right: 0;
     position: relative;
@@ -120,7 +120,7 @@ function getFormattedValue (item, mask) {
     .active {
       .q-timeline__subtitle {
         &::before {
-          background-color: $primary;
+          background-color: var(--qas-primary-text);
           opacity: 1;
         }
       }

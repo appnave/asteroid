@@ -172,7 +172,7 @@ function onQuerySlugChange (value) {
         position: relative;
 
         &::before {
-          background: var(--q-primary);
+          background: var(--qas-primary-text);
           bottom: 0;
           content: '';
           height: 2px;
@@ -208,7 +208,7 @@ function onQuerySlugChange (value) {
         transition: color var(--qas-generic-transition);
 
         &:not([disabled]):hover {
-          color: var(--q-primary-contrast) !important;
+          color: var(--qas-primary-text-hover) !important;
         }
       }
 
@@ -217,7 +217,7 @@ function onQuerySlugChange (value) {
       }
 
       &__arrow--faded {
-        color: $grey-6;
+        color: var(--qas-text-muted);
         opacity: 1 !important;
       }
 
@@ -227,11 +227,11 @@ function onQuerySlugChange (value) {
     }
 
     &__arrow:not(&--faded) {
-      color: $grey-10;
+      color: var(--qas-text-strong);
       transition: color var(--qas-generic-transition);
 
       &:hover {
-        color: var(--q-primary-contrast);
+        color: var(--qas-primary-text-hover);
       }
     }
   }

@@ -119,7 +119,7 @@ import QasBtn from '../btn/QasBtn.vue'
 import useAppMenuDropdown from './composables/use-app-menu-dropdown'
 import useAppUser from './composables/use-app-user'
 import useDevelopmentBadge from './composables/use-development-badge'
-import { useScreen } from '../../composables'
+import { useScreen, useTheme } from '../../composables'
 import { useAuthUser } from '../../composables/private'
 
 import { handleProcess, setScrollGradient } from '../../helpers'
@@ -145,6 +145,16 @@ const props = defineProps({
   },
 
   brand: {
+    type: String,
+    default: ''
+  },
+
+  darkBrand: {
+    type: String,
+    default: ''
+  },
+
+  darkMiniBrand: {
     type: String,
     default: ''
   },
@@ -202,6 +212,7 @@ const screen = useScreen()
 const router = useRouter()
 
 const { toggleChat } = useChatMenu()
+const { isDark, isDarkModeEnabled, toggleTheme } = useTheme()
 
 // refs
 const hasOpenedMenu = ref(false)
@@ -255,7 +266,14 @@ const normalizedItems = computed(() => {
 
 const behavior = computed(() => screen.untilLarge ? 'mobile' : 'desktop')
 const drawerWidth = computed(() => screen.untilLarge ? 320 : 280)
-const normalizedBrand = computed(() => isMini.value ? props.miniBrand : props.brand)
+/**
+ * No modo escuro usa o logotipo para fundo escuro quando informado, senão mantém o logotipo padrão.
+ */
+const normalizedBrand = computed(() => {
+  if (isMini.value) return (isDark.value && props.darkMiniBrand) || props.miniBrand
+
+  return (isDark.value && props.darkBrand) || props.brand
+})
 
 const isMiniMode = computed(() => {
   return screen.isLarge && isMini.value && !hasOpenedMenu.value && !hasOpenedHelpChat.value
@@ -274,6 +292,17 @@ const classes = computed(() => {
 })
 
 /**
+ * Botão de alternar entre o modo claro e escuro, mostrado quando o "useDarkMode" está ativo.
+ */
+const themeToggleItem = computed(() => {
+  return {
+    icon: isDark.value ? 'sym_r_light_mode' : 'sym_r_dark_mode',
+    label: isDark.value ? 'Modo claro' : 'Modo escuro',
+    onClick: toggleTheme
+  }
+})
+
+/**
  * Botões como Chat de ajuda, e outros à mais como por exemplo NaveZap.
  */
 const formattedBottomListItems = computed(() => {
@@ -284,7 +313,9 @@ const formattedBottomListItems = computed(() => {
       onClick: toggleChat,
       icon: 'sym_r_chat',
       label: 'Solicitar ajuda'
-    }] : [])
+    }] : []),
+
+    ...(isDarkModeEnabled ? [themeToggleItem.value] : [])
   ]
 })
 

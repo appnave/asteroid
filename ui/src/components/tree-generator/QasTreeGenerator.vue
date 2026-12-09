@@ -485,7 +485,7 @@ export default {
 <style lang="scss">
 .qas-tree-generator {
   &__item:hover {
-    color: var(--q-primary);
+    color: var(--qas-primary-text);
   }
 
   .q-tree__node-header {

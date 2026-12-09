@@ -141,6 +141,9 @@ onBeforeUnmount(() => {
 <style lang="scss">
 .qas-grabbable {
   &__container {
+    // cor do degradê que indica a rolagem nas laterais, no modo escuro acompanha o fundo da página
+    --qas-grabbable-fade-color: #{rgba($grey-1, 0.7)};
+
     -webkit-overflow-scrolling: touch;
     -ms-overflow-style: none;
     overflow-x: auto;
@@ -157,12 +160,12 @@ onBeforeUnmount(() => {
     }
 
     &::before {
-      background: linear-gradient(-270deg, rgba($grey-1, 0.7) 0%, rgba(251, 251, 251, 0) 100%);
+      background: linear-gradient(-270deg, var(--qas-grabbable-fade-color) 0%, transparent 100%);
       left: 0;
     }
 
     &::after {
-      background: linear-gradient(270deg, rgba($grey-1, 0.7) 0%, rgba(251, 251, 251, 0) 100%);
+      background: linear-gradient(270deg, var(--qas-grabbable-fade-color) 0%, transparent 100%);
       right: 0;
     }
 
@@ -179,6 +182,10 @@ onBeforeUnmount(() => {
     &--grab-start::before,
     &--grab-end::after {
       content: none !important;
+    }
+
+    .body--dark & {
+      --qas-grabbable-fade-color: rgba(13, 18, 28, 70%);
     }
   }
 }

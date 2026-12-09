@@ -44,7 +44,7 @@ const defaultProps = computed(() => {
     min-width: 24px !important;
 
     &.text-primary {
-      color: var(--q-primary) !important;
+      color: var(--qas-primary-text) !important;
     }
   }
 

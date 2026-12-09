@@ -1,7 +1,7 @@
 <template>
   <doc-page>
-    <div class="column items-center q-gutter-y-lg q-mt-lg text-center text-grey-7">
-      <q-img src="../assets/logo/dashboard_logo.png" width="300px" />
+    <div class="column doc-home items-center q-gutter-y-lg q-mt-lg text-center text-grey-7">
+      <q-img class="doc-logo" src="../assets/logo/dashboard_logo.png" width="300px" />
       <q-badge class="q-pa-xs" color="primary" :label="version" />
       <q-badge class="q-pa-xs" color="quasar" :label="quasarVersion" />
       <div>
@@ -10,7 +10,7 @@
       <div class="q-gutter-sm">
         <q-btn color="primary" label="Começando" to="/start/usage" unelevated />
         <q-btn color="primary" label="Porque existe?" outline to="/why-asteroid" />
-        <q-btn color="black" href="https://github.com/bildvitta/asteroid" label="github" target="blank" unelevated />
+        <q-btn class="doc-home__github-btn" color="black" href="https://github.com/bildvitta/asteroid" label="github" target="blank" unelevated />
       </div>
 
       <div class="column q-gutter-y-sm">
@@ -51,3 +51,13 @@ export default {
   }
 }
 </script>
+
+<style lang="scss">
+.doc-home {
+  // botão preto some no fundo escuro, no modo escuro ele inverte para o tom claro de texto.
+  .body--dark &__github-btn {
+    background-color: var(--qas-text-strong) !important;
+    color: var(--qas-surface) !important;
+  }
+}
+</style>

@@ -35,5 +35,10 @@ export default {
   line-height: 1;
   padding: 2px 4px;
   white-space: nowrap;
+
+  .body--dark & {
+    background-color: var(--qas-border-grey);
+    color: var(--qas-text-strong);
+  }
 }
 </style>

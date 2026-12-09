@@ -19,7 +19,7 @@ export default {
 .doc-card-title {
   background: $grey-4;
   border-radius: 3px 5px 5px 0;
-  color: $grey-10;
+  color: var(--qas-text-strong);
   margin-left: -24px;
   padding: 2px 10px 2px 24px;
   position: relative;
@@ -34,6 +34,15 @@ export default {
     position: absolute;
     top: 100%;
     width: 0;
+  }
+
+  // a "dobra" (::after) usa um tom mais escuro que o fundo do título para dar o efeito de fita.
+  .body--dark & {
+    background: var(--qas-border-grey);
+
+    &::after {
+      border-top-color: var(--qas-background-color);
+    }
   }
 }
 </style>

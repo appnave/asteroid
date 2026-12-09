@@ -69,6 +69,10 @@ export default {
 .doc-heading {
   color: $brand-primary;
 
+  .body--dark & {
+    color: var(--qas-primary-text);
+  }
+
   &__title {
     line-height: 1;
 
@@ -93,7 +97,7 @@ export default {
     }
 
     &2 {
-      border-bottom: 1px solid $grey-4;
+      border-bottom: 1px solid var(--qas-border-grey);
       font-size: 2rem;
       font-weight: 600;
       margin: 4rem 0 1.5rem;

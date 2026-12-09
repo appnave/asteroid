@@ -15,5 +15,3 @@ export const colors = [
   '#7E57C2',
   '#8BC34A'
 ]
-
-export const textColor = '#616161'

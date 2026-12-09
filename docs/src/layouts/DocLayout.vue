@@ -1,17 +1,19 @@
 <template>
   <q-layout class="app" view="lHh LpR lff">
-    <q-header bordered class="app-header text-dark">
+    <q-header bordered class="app-header">
       <q-toolbar>
         <q-btn dense flat icon="menu" @click="toggleLeftDrawer" />
         <q-toolbar-title>
           <router-link class="app-header__title" to="/">
-            <q-img src="../assets/logo/minimalist_logo.png" width="150px" />
+            <q-img class="doc-logo" src="../assets/logo/minimalist_logo.png" width="150px" />
           </router-link>
         </q-toolbar-title>
 
         <q-space />
 
         <div class="text-bold">v{{ version }}</div>
+
+        <qas-btn class="q-ml-sm" v-bind="themeButtonProps" />
       </q-toolbar>
     </q-header>
 
@@ -40,7 +42,7 @@
 <script>
 import PvLayoutOverlayDrawer from '@appnave/quasar-ui-asteroid/src/components/layout/private/PvLayoutOverlayDrawer.vue'
 
-import { version } from 'asteroid'
+import { useTheme, version } from 'asteroid'
 import { createMetaMixin } from 'quasar'
 
 import docsearch from '@docsearch/js'
@@ -61,13 +63,30 @@ export default {
   data () {
     return {
       leftDrawerState: false,
-      hasSearchButton: false
+      hasSearchButton: false,
+      theme: useTheme()
     }
   },
 
   computed: {
     menuItems () {
       return menuItems
+    },
+
+    themeButtonProps () {
+      const isDark = this.theme.isDark
+      const label = isDark ? 'Ativar modo claro' : 'Ativar modo escuro'
+
+      return {
+        'aria-label': label,
+        'data-cy': 'doc-layout-theme-btn',
+        icon: isDark ? 'sym_r_light_mode' : 'sym_r_dark_mode',
+        title: label,
+        variant: 'tertiary',
+
+        // events
+        onClick: this.theme.toggleTheme
+      }
     },
 
     version () {
@@ -115,17 +134,27 @@ export default {
 
 <style lang="scss">
 :root {
-  --docsearch-searchbox-background: $grey-4;
+  --docsearch-searchbox-background: #{$grey-4};
 }
 
 .app {
   &-header,
   &-search-bar {
     background-color: $grey-4;
+    color: var(--qas-text-strong);
 
     @supports (backdrop-filter: none) {
       backdrop-filter: blur(7px);
       background-color: rgba(black, 0.1);
+    }
+
+    // superfície do tema escuro ("--qas-surface") com transparência para manter o efeito de blur.
+    .body--dark & {
+      background-color: var(--qas-surface);
+
+      @supports (backdrop-filter: none) {
+        background-color: rgba(21, 28, 41, 85%);
+      }
     }
 
     &__title {
