@@ -45,7 +45,7 @@ Os tokens ficam em `ui/src/css/variables/theme.scss`. Os valores claros ficam no
 | `--qas-border-grey` | Bordas e separadores | `#e0e0e0` (`$grey-4`) | `#283245` |
 | `--qas-text-strong` | Títulos e textos de destaque | `#212121` (`$grey-10`) | `#e8ecf3` |
 | `--qas-text` | Texto padrão | `#424242` (`$grey-8`) | `#a9b3c4` |
-| `--qas-text-muted` | Textos secundários, legendas e placeholders | `#757575` (`$grey-6`) | `#7a8599` |
+| `--qas-text-muted` | Textos secundários, legendas e placeholders | `#9e9e9e` (`$grey-6`) | `#8792a6` |
 | `--qas-text-disabled` | Textos desabilitados (ex.: dias fora do mês no QasDate) | `#e0e0e0` (`$grey-4`) | `#4a5468` |
 | `--qas-highlight-background` | Fundo de destaque (linhas destacadas e grupos do QasTableGenerator) | `#e1f5fe` (`$light-blue-1`) | `#1e2c42` |
 | `--qas-disabled-background` | Fundo de elementos desabilitados | `#e0e0e0` (`$grey-4`) | `#283245` |
@@ -53,7 +53,7 @@ Os tokens ficam em `ui/src/css/variables/theme.scss`. Os valores claros ficam no
 | `--qas-primary-text` | Texto e ícones na cor primária | `var(--q-primary)` | `#7fb0f5` |
 | `--qas-primary-text-hover` | Hover de texto na cor primária | `var(--q-primary-contrast)` | `#a9cbfa` |
 | `--qas-primary-hover` | Hover de preenchimento na cor primária | `var(--q-primary-contrast)` | `#2f6dd0` |
-| `--qas-negative-text` | Texto na cor negativa (erros) | `var(--q-negative)` | `#ff6b6b` |
+| `--qas-negative-text` | Texto na cor negativa (erros) | `var(--q-negative)` (`red-14`) | `#e57373` (`red-4`) |
 | `--qas-magic-ai-text-gradient` | Gradiente aplicado em textos de magic AI | `var(--qas-magic-ai-gradient)` | `linear-gradient(90deg, #7fb0f5 0%, #f06292 100%)` |
 
 No tema escuro também são redefinidas variáveis do Quasar:
@@ -104,7 +104,20 @@ Para que as aplicações recebam o tema escuro sem alterar código, as classes d
 | `bg-grey-4` | `--qas-disabled-background` |
 | `bg-light-blue-1`, `bg-indigo-1`, `bg-blue-1` | `--qas-highlight-background` |
 
-Os fundos pastel de tons 2 e 3 (ex.: `bg-indigo-2`, `bg-light-blue-3`), comuns em badges de status, continuam claros no modo escuro. Por isso, texto escuro sobre eles (`text-black`, `text-grey-8` a `text-grey-10`) não é remapeado e mantém o contraste.
+Fora de badges, os fundos pastel de tons 2 e 3 (ex.: `bg-indigo-2`, `bg-light-blue-3`) continuam claros no modo escuro. Por isso, texto escuro sobre eles (`text-black`, `text-grey-8` a `text-grey-10`) não é remapeado e mantém o contraste.
+
+## Badges
+
+No modo escuro o `QasBadge` converte automaticamente a cor recebida na prop `color` (ex.: `red-14`, `yellow-4`, `positive`) para uma versão escura do **mesmo matiz**: fundo escuro e texto claro da mesma cor. Assim um status amarelo continua amarelo, sem precisar de uma prop de cor para o modo escuro.
+
+- O texto sempre tem contraste mínimo de 4,5:1 com o fundo (WCAG AA), por isso a prop `text-color` é ignorada no modo escuro.
+- Cinzas, preto e branco usam as cores do tema (`--qas-disabled-background` e `--qas-text-strong`).
+- Badges com `use-subtle` não mudam, já usam um fundo translúcido da cor.
+- Tons diferentes da mesma cor (ex.: `red-14` e `red-4`) ficam parecidos no modo escuro, então não diferencie status só pela intensidade da mesma cor.
+
+## Contraste
+
+Os tokens do modo escuro seguem o WCAG AA: textos com contraste mínimo de 4,5:1 nas superfícies (página, card, dialog e linha destacada) e a linha de foco dos campos com no mínimo 3:1. Por isso a cor de erro no escuro é o `red-4` (o `red-14` ficaria em torno de 3:1).
 
 Itens ativos (`q-item--active`, `q-router-link--active`) e abas ativas (`q-tab--active`) também usam o `--qas-primary-text`.
 

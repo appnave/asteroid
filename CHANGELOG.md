@@ -21,11 +21,14 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 - Tokens de cor do tema em variáveis CSS (`--qas-surface`, `--qas-surface-raised`, `--qas-text-strong`, `--qas-text`, `--qas-text-muted`, `--qas-text-disabled`, `--qas-disabled-background`, `--qas-highlight-background`, `--qas-hover-background`, `--qas-primary-text`, `--qas-primary-text-hover`, `--qas-primary-hover`, `--qas-negative-text` e `--qas-magic-ai-text-gradient`), com os valores do modo escuro em `body.body--dark`.
 - No modo escuro, as classes `text-grey-5` a `text-grey-10`, `text-black`, `text-primary`, `text-negative`, `bg-white`, `bg-grey-1` a `bg-grey-4`, `bg-light-blue-1`, `bg-indigo-1` e `bg-blue-1` são remapeadas para os tokens (assim como a `text-dark`, que ficaria invisível), e o texto escuro sobre fundos pastel de tons 2 e 3 (ex.: badges `indigo-2`) é mantido escuro. Assim as aplicações que usam essas classes recebem o tema sem alterar código.
 - `QasAppMenu`: adicionadas as props `dark-brand` e `dark-mini-brand`, logotipos usados no modo escuro.
+- `QasBadge`: no modo escuro a cor da prop `color` é convertida para uma versão escura do mesmo matiz, com contraste mínimo de 4,5:1 (WCAG AA). A prop `text-color` é ignorada no modo escuro, exceto com `use-subtle`.
 
 ### Modificado
 - Estilos base e componentes passaram a usar os tokens de cor no lugar de cores fixas (`$grey-*`, `white`). No tema claro o visual continua o mesmo.
 - `setScrollGradient`: a cor padrão passou a ser `var(--qas-surface)` e o gradiente agora usa `mask-image`, aceitando variáveis CSS em `styles.color` e acompanhando a troca de tema.
 - `QasDialog`: o container deixou de usar a classe `bg-white` e passou a usar `--qas-surface-raised`.
+- `QasExpansionItem`, `QasCheckbox`, `QasBoardGenerator` e o mixin `set-error-message`: a cor de erro passou a usar `--qas-negative-text` no lugar de `$negative`. No tema claro continua `red-14`, no escuro é `red-4`.
+- Campos (`q-field`): no modo escuro a linha de foco usa `--qas-primary-text`, para ter contraste mínimo de 3:1 com o fundo.
 - `QasChartView`: as cores de texto e de grade passaram a seguir o tema (removida a constante `textColor` de `chart-view/config`).
 
 ## [4.0.0-beta.4] - 02-12-2026

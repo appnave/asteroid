@@ -35,6 +35,12 @@
     height: 1px;
   }
 
+  // a linha de foco usa a cor do controle, no modo escuro o primary (#2a66c6) teria contraste abaixo de 3:1 com
+  // o fundo, então usa o tom de texto do primary.
+  .body--dark & &__control {
+    color: var(--qas-primary-text);
+  }
+
   &--outlined &__control::after,
   &--outlined.q-field--highlighted &__control::after {
     border-width: 1px !important;

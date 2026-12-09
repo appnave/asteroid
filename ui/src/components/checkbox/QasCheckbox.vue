@@ -265,10 +265,10 @@ function getModelValue (index) {
   }
 
   &--error {
-    color: $negative;
+    color: var(--qas-negative-text);
 
     .q-checkbox__bg {
-      color: $negative;
+      color: var(--qas-negative-text);
     }
   }
 }

@@ -206,16 +206,16 @@ function setShowContent () {
 
   &--error {
     #{$root}__header {
-      color: $negative;
+      color: var(--qas-negative-text);
 
       .qas-label,
       .qas-btn {
-        color: $negative !important;
+        color: var(--qas-negative-text) !important;
       }
     }
 
     #{$root}__box {
-      border: 1px solid $negative !important;
+      border: 1px solid var(--qas-negative-text) !important;
     }
   }
 

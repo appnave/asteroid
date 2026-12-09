@@ -14,8 +14,9 @@
 </template>
 
 <script setup>
-import { QChip, QBadge, colors } from 'quasar'
+import { QChip, QBadge, Dark, colors } from 'quasar'
 
+import getDarkBadgeColors from './utils/get-dark-badge-colors'
 import { baseProps } from '../../shared/badge-config'
 
 import { computed } from 'vue'
@@ -38,16 +39,23 @@ const model = defineModel({ type: Boolean, default: true })
 const { getPaletteColor, hexToRgb } = colors
 
 // computeds
+/**
+ * No modo escuro a cor do badge é convertida para uma versão escura do mesmo matiz (ver "getDarkBadgeColors"),
+ * aplicada por style. O modo "subtle" já usa um fundo translúcido e não precisa da conversão.
+ */
+const hasDarkColors = computed(() => Dark.isActive && !props.useSubtle)
+
 const component = computed(() => {
   const isChip = props.removable
+  const hasPaletteColor = !props.useSubtle && !hasDarkColors.value
 
   return {
     is: isChip ? QChip : QBadge,
     props: {
       // comum
-      color: props.useSubtle ? undefined : props.color,
+      color: hasPaletteColor ? props.color : undefined,
       dense: true,
-      textColor: props.textColor,
+      textColor: hasDarkColors.value ? undefined : props.textColor,
 
       // somente QChip
       ...(isChip && {
@@ -79,6 +87,8 @@ const componentClasses = computed(() => {
 })
 
 const componentStyle = computed(() => {
+  if (hasDarkColors.value) return getDarkBadgeColors(props.color)
+
   if (!props.useSubtle) return {}
 
   const colorHex = getPaletteColor(props.color)

@@ -1445,7 +1445,7 @@ function getCardsContainerProps (header) {
   }
 
   &__column-error {
-    border: 1px solid $negative;
+    border: 1px solid var(--qas-negative-text);
   }
 
   &__ghost {

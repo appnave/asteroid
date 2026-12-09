@@ -5,9 +5,9 @@
 
   @if $important {
     padding-top: var(--qas-spacing-sm) !important;
-    color: $negative !important;
+    color: var(--qas-negative-text) !important;
   } @else {
     padding-top: var(--qas-spacing-sm);
-    color: $negative;
+    color: var(--qas-negative-text);
   }
 }
