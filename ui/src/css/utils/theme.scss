@@ -1,7 +1,9 @@
 // Remapeia, no modo escuro, as classes de cor do Quasar mais usadas pelos componentes e pelas aplicações
 // (text-grey-*, bg-white, text-primary...). Assim, quem usa essas classes recebe o tema escuro sem alterar código.
 .body--dark {
+  // "text-dark" usa a "--q-dark", que no modo escuro é a cor das superfícies e deixaria o texto invisível.
   .text-black,
+  .text-dark,
   .text-grey-10,
   .text-grey-9 {
     color: var(--qas-text-strong) !important;
@@ -54,6 +56,25 @@
   .bg-indigo-1,
   .bg-blue-1 {
     background-color: var(--qas-highlight-background) !important;
+  }
+
+  // Fundos pastel (tons 2 e 3) continuam claros no modo escuro, usados em badges para diferenciar status. O texto
+  // escuro sobre eles (padrão do QasBadge) não pode ser remapeado para o tom claro, senão perde o contraste.
+  $pastel-colors: red, pink, purple, deep-purple, indigo, blue, light-blue, cyan, teal, green, light-green, lime,
+    yellow, amber, orange, deep-orange, brown, blue-grey;
+
+  @each $color in $pastel-colors {
+    @each $shade in (2, 3) {
+      .bg-#{$color}-#{$shade} {
+        &.text-black,
+        &.text-dark,
+        &.text-grey-10,
+        &.text-grey-9,
+        &.text-grey-8 {
+          color: $grey-10 !important;
+        }
+      }
+    }
   }
 
   // Quasar aplica "q-dark" nos componentes (q-card, q-menu, q-table...) com a cor de texto branca, aqui

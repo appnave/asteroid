@@ -93,7 +93,7 @@ Para que as aplicações recebam o tema escuro sem alterar código, as classes d
 
 | Classe | No modo escuro usa |
 |--------|--------------------|
-| `text-black`, `text-grey-10`, `text-grey-9` | `--qas-text-strong` |
+| `text-black`, `text-dark`, `text-grey-10`, `text-grey-9` | `--qas-text-strong` |
 | `text-grey-8`, `text-grey-7` | `--qas-text` |
 | `text-grey-6`, `text-grey-5` | `--qas-text-muted` |
 | `text-primary` | `--qas-primary-text` |
@@ -103,6 +103,8 @@ Para que as aplicações recebam o tema escuro sem alterar código, as classes d
 | `bg-grey-1`, `bg-grey-2`, `bg-grey-3` | `--qas-surface-raised` |
 | `bg-grey-4` | `--qas-disabled-background` |
 | `bg-light-blue-1`, `bg-indigo-1`, `bg-blue-1` | `--qas-highlight-background` |
+
+Os fundos pastel de tons 2 e 3 (ex.: `bg-indigo-2`, `bg-light-blue-3`), comuns em badges de status, continuam claros no modo escuro. Por isso, texto escuro sobre eles (`text-black`, `text-grey-8` a `text-grey-10`) não é remapeado e mantém o contraste.
 
 Itens ativos (`q-item--active`, `q-router-link--active`) e abas ativas (`q-tab--active`) também usam o `--qas-primary-text`.
 
