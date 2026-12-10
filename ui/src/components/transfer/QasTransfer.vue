@@ -217,13 +217,20 @@ export default {
      */
     setLists () {
       const options = extend(true, [], this.options)
-      const selectedValues = this.modelValue.map(item => this.emitValue ? item : item[this.valueKey])
+      const selectedValues = []
+
+      this.selectedList = []
+
+      this.modelValue.forEach(item => {
+        const value = this.emitValue ? item : item[this.valueKey]
+        const option = options.find(option => option[this.valueKey] === value)
+
+        selectedValues.push(value)
+
+        if (option) this.selectedList.push(option)
+      })
 
       this.optionsList = options.filter(option => !selectedValues.includes(option[this.valueKey]))
-
-      this.selectedList = selectedValues
-        .map(value => options.find(option => option[this.valueKey] === value))
-        .filter(Boolean)
 
       this.firstQueue = []
       this.secondQueue = []
