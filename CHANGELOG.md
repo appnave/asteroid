@@ -14,6 +14,17 @@ Podemos ter pequenas breaking changes sem alterar o `major` version, apesar de s
 Devemos adicionar o comentário `<!-- N/A -->` (Não adicionar), para que não precise adicionar um item do changelog ao lançar uma nova versão stable.
 Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicionados. Caso adicionado na linha, será considerado apenas ela.
 
+## Não publicado
+### Adicionado
+- `boot/notifications`: adicionado suporte ao Laravel Reverb como servidor de websocket (backport da v4). Quando a env `REVERB_APP_KEY` estiver definida, a conexão é feita no Reverb (`REVERB_HOST`, `REVERB_PORT` e `REVERB_SCHEME`, sendo porta e protocolo opcionais, com padrão `443` e `https`); sem ela, continua conectando no Ably (`ABLY_KEY`).
+- `boot/notifications`: em desenvolvimento local (`localhost`), a conexão passa a ser estabelecida quando o Reverb estiver configurado (`REVERB_APP_KEY`).
+
+### Modificado
+- `app-extension`: atualizado `laravel-echo` de `^1.15.3` para `^1.16.0`, versão que introduz o broadcaster `reverb`.
+
+### Removido
+- `laravel-echo`: removida configuração local do soketi (`localhost:6001`, key `app-key`), que nunca era utilizada, já que o boot não conectava em `localhost`.
+
 ## [3.20.0] - 28-09-2026
 ## BREAKING CHANGES
 - `filter-object.js`: validar os locais que é usado, pois pode acontecer de retornar dados diferentes com essa correção, que antes não retornava.
