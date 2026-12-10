@@ -6,7 +6,7 @@
 import { isLocalDevelopment } from '@bildvitta/quasar-ui-asteroid/src/helpers'
 
 import onLeaderElectionChannel from '../helpers/on-leader-election-channel'
-import { setLaravelEcho, setLaravelEchoListener } from '../helpers/laravel-echo'
+import { isReverbEnabled, setLaravelEcho, setLaravelEchoListener } from '../helpers/laravel-echo'
 import { setNotificationsChannelListener, setNotificationsUtilsChannel } from '../helpers/notifications-channels'
 
 import { LocalStorage } from 'quasar'
@@ -14,9 +14,11 @@ import { boot } from 'quasar/wrappers'
 
 export default boot(() => {
   /**
-   * Se estivermos em desenvolvimento local, não vamos estabelecer conexão com o servidor.
+   * Em desenvolvimento local só estabelecemos conexão se o Reverb estiver configurado
+   * ("REVERB_APP_KEY"), já que o servidor local sobe o Reverb. Sem ele, não há servidor
+   * de websocket local para conectar.
    */
-  if (isLocalDevelopment()) return
+  if (isLocalDevelopment() && !isReverbEnabled()) return
 
   window.addEventListener('message', ({ data }) => {
     if (data.type !== 'updateUser') return
