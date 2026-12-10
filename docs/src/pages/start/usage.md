@@ -104,5 +104,9 @@ Abaixo temos uma lista de variáveis de ambiente, as que estão marcadas como `o
 | `SERVER_BASE_URL` * | Endereço base de acesso do servidor **(OBRIGATÓRIO)** |
 | `DEBUGGING` * | Habilita os loggers dos componentes **(OBRIGATÓRIO)** |
 | `MAPS_API_KEY` | Key do google maps **(OBRIGATÓRIO SE ESPECIFICADO NO "thirdPartyComponents")** |
-| `ABLY_KEY` | Key do Ably (notificações) |
+| `REVERB_APP_KEY` | Key pública do Reverb (notificações), nunca o secret |
+| `REVERB_HOST` | Host do Reverb (notificações) |
+| `REVERB_PORT` | Porta do Reverb (opcional, padrão `443`) |
+| `REVERB_SCHEME` | Protocolo do Reverb (opcional, padrão `https`) |
+| `ABLY_KEY` | Key do Ably (notificações), usada só sem `REVERB_APP_KEY` (depreciada) |
 | `ME_VERSION` * | Versão do endpoint `users/me` **(OBRIGATÓRIO)** |
