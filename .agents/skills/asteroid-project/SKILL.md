@@ -1,3 +1,8 @@
+---
+name: asteroid-project
+description: "Visão geral do Asteroid (design system Quasar/Vue 3 da Bild & Vitta): monorepo, pacotes NPM, tecnologias, variáveis de ambiente, scripts do root e git flow. Use para se situar no repositório ou quando a tarefa envolver mais de um módulo."
+---
+
 # Asteroid — Visão Geral do Projeto
 
 ## O que é

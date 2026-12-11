@@ -75,6 +75,11 @@ const props = defineProps({
     default: null
   },
 
+  fileName: {
+    type: String,
+    default: ''
+  },
+
   fileType: {
     type: String,
     default: ''
@@ -215,6 +220,7 @@ function onDialogOpen (isOpen) {
   if (!isOpen || isPdf.value) return
 
   resetZoom()
+  hasError.value = false
   isLoading.value = true
 }
 
@@ -238,7 +244,7 @@ function resetZoom () {
 function handleDownload () {
   props.customDownload
     ? props.customDownload(props.url)
-    : downloadFile({ url: props.url, fileName: props.fileName })
+    : downloadFile({ url: props.url, name: props.fileName })
 }
 </script>
 

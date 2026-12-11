@@ -1,3 +1,8 @@
+---
+name: asteroid-coding-conventions
+description: "Convenções de código do Asteroid: nomenclatura, estrutura de componentes (Options API vs Composition API), padrões de template, documentação YML de API, idioma, debug, testes e git flow. Use sempre que escrever ou revisar código no Asteroid."
+---
+
 # Convenções de Código do Asteroid
 
 ## Nomenclatura
@@ -54,6 +59,8 @@
 | Export | Objeto PascalCase | `Align`, `Status` |
 
 ## Estrutura de Componente
+
+> Componentes novos usam Composition API (`<script setup>`). Componentes existentes em Options API continuam em Options API: não migrar para Composition API como parte de outra tarefa, só quando a migração for pedida. Isso vale mesmo que outra skill (como `vue-best-practices`) recomende sempre Composition API.
 
 ### Options API (padrão atual — maioria dos componentes)
 

@@ -248,7 +248,18 @@ function updateModelValue (value) {
 function validateDateOnly (value = '') {
   const [day, month] = value.split('/')
 
-  return day > 31 || month > 12
+  return day > 31 || month > 12 || isNonExistentDate(value)
+}
+
+/**
+ * Data inexistente (ex: "31/04") muda ao ser formatada de volta. Só valida com a data completa.
+ */
+function isNonExistentDate (value) {
+  if (value.length !== props.dateMask.length) return false
+
+  const extractedDate = date.extractDate(value, props.dateMask)
+
+  return date.formatDate(extractedDate, props.dateMask) !== value
 }
 
 function validateTimeOnly (value = '') {

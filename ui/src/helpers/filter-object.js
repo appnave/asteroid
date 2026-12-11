@@ -11,7 +11,7 @@
  *  email: { label: 'E-mail', value: 2 }
  * }, ['name'])
  */
-export default function (fields = {}, models) {
+export default function (fields = {}, models = []) {
   if (!models.length) return fields
 
   if (!Object.keys(fields).length) {
