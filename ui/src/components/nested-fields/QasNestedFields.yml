@@ -34,10 +34,9 @@ props:
           row:
             desc: Valores contendo na linha atual.
             type: Object
-    examples: [
-      "{ label: 'Excluir este item', icon: 'sym_r_delete' }",
-      "({ index, row }) => ({ label: 'Teste', disable: !row.status })"
-    ]
+    examples:
+      - "{ label: 'Excluir este item', icon: 'sym_r_delete' }"
+      - "({ index, row }) => ({ label: 'Teste', disable: !row.status })"
     type: [Object, Function]
 
   button-duplicate-props:
@@ -50,6 +49,10 @@ props:
     desc: Quando excluímos uma "row" e propriedade "useRemoveOnDestroy" for "false", adicionamos uma propriedade para saber que é para ser deletada, com esta prop você escolhe como se chamará essa chave.
     default: destroyed
     type: String
+
+  disable:
+    desc: Desabilita os campos, o botão de adicionar novas linhas e as ações laterais.
+    type: Boolean
 
   disabled-rows:
     desc: Com esta propriedade é possível desabilitar rows (linhas) especificas passando um array com chaves identificadoras, caso queira desativar todas passe um valor boolean "true", ou também é possível utilizar uma função de callback, que receberá a "row" como parâmetro. (Isto vai remover todos os botões da linha, como por exemplo, o duplicar e excluir).
@@ -78,10 +81,9 @@ props:
     desc: Propriedade para repassar propriedades para cada campo individualmente. Ao utilizar uma função de callback, você recebe como parâmetro o "index" e "row" de cada linha do nested.
     default: {}
     type: [Object, Function]
-    examples: [
-      "{ name: { dense: true, onClick: () => alert('Estou sendo clicado') } }",
-      "({ index, row }) => ({ name: { disable: !row.status })"
-    ]
+    examples:
+      - "{ name: { dense: true, onClick: () => alert('Estou sendo clicado') } }"
+      - "({ index, row }) => ({ name: { disable: !row.status })"
 
   form-columns:
     desc: Colunas do grid de cada campo.
@@ -156,7 +158,12 @@ props:
     type: Boolean
 
   use-destroy-always:
-    desc: Controla o botão de remover em todas linhas, incluindo a primeira.
+    desc: Controla se terá o botão de remover em todas linhas, incluindo a primeira.
+    type: Boolean
+
+  use-destroy-button:
+    desc: Controla se terá o botão de remover linha.
+    default: true
     type: Boolean
 
   use-duplicate:

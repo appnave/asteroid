@@ -4,6 +4,12 @@ meta:
   desc: Componente de dialog para pré-visualização de arquivos. Suporta imagens (com zoom e pan via panzoom) e PDFs (renderizados via pdfjs-dist, com scroll interno e zoom). Exibe estados de carregamento e erro para ambos os tipos.
 
 props:
+  file-name:
+    desc: Nome do arquivo usado no download. Quando não definido, o navegador deriva o nome a partir da URL.
+    type: String
+    default: ''
+    examples: ["'contrato-locacao.pdf'", "'foto-fachada.jpg'"]
+
   file-type:
     desc: Força o modo de exibição do arquivo. Quando definido como "pdf", o componente usa o renderizador de PDF independentemente da extensão da URL.
     type: String

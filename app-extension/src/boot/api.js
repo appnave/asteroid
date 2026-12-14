@@ -1,38 +1,23 @@
 import { camelizeKeys, decamelizeKeys } from 'humps'
+import { handleProcess } from 'asteroid'
 
 import asteroidConfig from 'asteroid-config'
 
-function getBaseURL (isProduction) {
-  // Permite sobrescrever a URL base da API via query string, útil para ambiente de preview.
-  const previewURL = new URLSearchParams(window.location.search).get('$base')
-
-  // TODO: Validar variavel de ambiente se é produção.
-  if (previewURL && !isProduction) {
-    try {
-      const { hostname, protocol } = new URL(previewURL)
-
-      // Somente permite URLs seguras (https) e do domínio nave.dev.br para evitar possíveis ataques de SSRF.
-      if (protocol === 'https:' && hostname.endsWith('.nave.dev.br')) return previewURL
-    } catch {}
-  }
-
-  // Caso não haja uma URL de preview válida, utiliza a URL base definida nas variáveis de ambiente ou locahost.
-  return process.env.SERVER_BASE_URL || '/'
-}
+import { getBaseURL } from '../helpers/get-base-url.js'
 
 export default async ({ app, router }) => {
   const api = app.config.globalProperties.$axios
-  const isProduction = process.env.ENVIRONMENT === 'production'
+  const isProduction = handleProcess(() => import.meta.env.ENVIRONMENT === 'production', false)
 
   // Defaults
-  api.defaults.baseURL = getBaseURL(isProduction)
+  api.defaults.baseURL = getBaseURL()
 
   if (!isProduction) {
     /**
      * Permite que parâmetros de query string iniciados com $ sejam propagados para todas as rotas,
      * útil para ambiente de preview.
      */
-    router.beforeEach((to, from, next) => {
+    router.beforeEach((to, from) => {
       // Extrai os parâmetros de query string iniciados com $ da rota de origem (from).
       const dollarParams = Object.fromEntries(Object.entries(from.query).filter(([key]) => key.startsWith('$')))
 
@@ -43,9 +28,7 @@ export default async ({ app, router }) => {
       const hasMissingDollarParams = Object.keys(dollarParams).some(key => !(key in to.query))
 
       if (hasMissingDollarParams) {
-        next({ ...to, query: { ...dollarParams, ...to.query } })
-      } else {
-        next()
+        return { ...to, query: { ...dollarParams, ...to.query } }
       }
     })
 

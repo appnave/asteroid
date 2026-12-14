@@ -14,7 +14,7 @@ export const activeTooltip = ref(null)
 <script setup>
 import QasBreakline from '../breakline/QasBreakline.vue'
 
-import { inject, onUnmounted } from 'vue' // eslint-disable-line import/no-duplicates
+import { inject, onBeforeUnmount } from 'vue' // eslint-disable-line import/no-duplicates
 
 defineOptions({ name: 'QasTooltip' })
 
@@ -96,7 +96,7 @@ function onHide (evt) {
  * Ao desmontar, limpo a referência compartilhada se este ainda era o ativo, para não
  * deixar o activeTooltip apontando para um componente que não existe mais.
  */
-onUnmounted(() => {
+onBeforeUnmount(() => {
   if (activeTooltip.value === tooltipRef.value) {
     activeTooltip.value = null
   }

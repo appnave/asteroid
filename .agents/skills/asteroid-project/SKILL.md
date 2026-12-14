@@ -1,3 +1,8 @@
+---
+name: asteroid-project
+description: "Visão geral do Asteroid (design system Quasar/Vue 3 da Bild & Vitta): monorepo, pacotes NPM, tecnologias, variáveis de ambiente, scripts do root e git flow. Use para se situar no repositório ou quando a tarefa envolver mais de um módulo."
+---
+
 # Asteroid — Visão Geral do Projeto
 
 ## O que é
@@ -45,7 +50,7 @@ asteroid/
 | **@bildvitta/store-adapter** | Abstração de state management (Vuex/Pinia agnóstico) |
 | **Axios** | HTTP client com transformers camelCase/snake_case |
 | **date-fns** | Manipulação de datas (locale pt-BR) |
-| **unplugin-vue-components** | Auto-import de componentes (Vite e Webpack) |
+| **unplugin-vue-components** | Auto-import de componentes (Vite) |
 
 ## Variáveis de Ambiente
 

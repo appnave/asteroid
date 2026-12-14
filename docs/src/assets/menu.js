@@ -1,4 +1,4 @@
-module.exports = [
+export default [
   {
     icon: 'sym_r_room',
     name: 'Por que o Asteroid existe?',
@@ -388,6 +388,10 @@ module.exports = [
       {
         name: 'Transfer',
         path: '/components/transfer'
+      },
+      {
+        name: 'TransferList',
+        path: '/components/transfer-list'
       },
       {
         name: 'TreeGenerator',

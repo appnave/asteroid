@@ -24,7 +24,7 @@
 <script setup>
 import QasEmptyResultText from '../empty-result-text/QasEmptyResultText.vue'
 
-import { ref, computed, inject, nextTick } from 'vue'
+import { ref, computed, inject, nextTick, onMounted } from 'vue'
 
 import NotifyError from '../../plugins/notify-error/NotifyError.js'
 import { useOverlayNavigation } from '../../composables'
@@ -42,6 +42,11 @@ const props = defineProps({
     default: () => ({})
   },
 
+  metadata: {
+    type: Object,
+    default: () => ({})
+  },
+
   limitPerPage: {
     type: Number,
     default: 12
@@ -49,8 +54,7 @@ const props = defineProps({
 
   url: {
     type: String,
-    default: '',
-    required: true
+    default: ''
   },
 
   params: {
@@ -77,6 +81,7 @@ const emit = defineEmits(['fetch-success', 'fetch-error'])
 // models
 const modelList = defineModel('list', { type: Array, default: () => [] })
 const modelFields = defineModel('fields', { type: Object, default: () => ({}) })
+const modelMetadata = defineModel('metadata', { type: Object, default: () => ({}) })
 
 // globals
 const axios = inject('axios')
@@ -92,6 +97,13 @@ const isFetching = ref(false)
 const hasMadeFirstFetch = ref(false)
 const count = ref(0)
 const offset = ref(0)
+
+// consts
+/**
+ * Identifica a busca mais recente. Ao chamar o "refresh" com uma busca em andamento (ex: troca de filtro),
+ * a resposta antiga é descartada para não misturar os dados anteriores na lista nova.
+ */
+let lastFetchId = 0
 
 // computeds
 const listLength = computed(() => modelList.value.length)
@@ -136,9 +148,28 @@ async function onLoad (_, done) {
   }
 
   done()
+
+  /**
+   * Caso a busca tenha sido descartada por um "refresh" no meio dela, a primeira página
+   * da nova lista ainda não foi buscada, então busca agora.
+   */
+  if (!hasMadeFirstFetch.value && !hasFetchingError.value) fetchFirstPage()
+}
+
+// hooks
+onMounted(fetchFirstPage)
+
+/**
+ * O QInfiniteScroll só dispara o "load" quando o fim do conteúdo está próximo da área visível. Para a primeira
+ * página isso não é garantido (ex: conteúdo acima da lista ou skeleton ocupando a tela), então forçamos o "load".
+ */
+function fetchFirstPage () {
+  nextTick(() => infiniteScroll.value?.trigger())
 }
 
 async function fetchList () {
+  const fetchId = ++lastFetchId
+
   try {
     isFetching.value = true
 
@@ -146,12 +177,15 @@ async function fetchList () {
       params: { offset: offset.value, limit: props.limitPerPage, ...props.params }
     })
 
+    if (isOutdatedFetch(fetchId)) return
+
     const newList = [...modelList.value, ...(data.results || [])]
 
     modelList.value = newList
     offset.value = newList.length
     count.value = data.count
     modelFields.value = data.fields
+    modelMetadata.value = data.metadata || {}
 
     /**
      * Sinalizar que houve já uma busca, para evitar que onLoad entre em looping,
@@ -159,28 +193,47 @@ async function fetchList () {
     */
     hasMadeFirstFetch.value = true
 
-    emit('fetch-success', { list: newList, fields: modelFields.value, offset: offset.value, count: count.value })
+    emit('fetch-success', {
+      list: newList,
+      fields: modelFields.value,
+      metadata: modelMetadata.value,
+      offset: offset.value,
+      count: count.value
+    })
   } catch (error) {
+    if (isOutdatedFetch(fetchId)) return
+
     NotifyError('Ops… Não conseguimos acessar as informações. Por favor, tente novamente em alguns minutos.')
 
     hasFetchingError.value = true
 
     emit('fetch-error', error)
   } finally {
-    isFetching.value = false
+    if (!isOutdatedFetch(fetchId)) isFetching.value = false
   }
 }
 
+function isOutdatedFetch (fetchId) {
+  return fetchId !== lastFetchId
+}
+
 function refresh () {
+  // Invalida a busca em andamento, caso exista.
+  lastFetchId++
+
+  isFetching.value = false
   count.value = 0
   offset.value = 0
   modelList.value = []
 
   hasMadeFirstFetch.value = false
+  hasFetchingError.value = false
 
   nextTick(() => {
     infiniteScroll.value.reset()
     infiniteScroll.value.resume()
+
+    fetchFirstPage()
   })
 }
 

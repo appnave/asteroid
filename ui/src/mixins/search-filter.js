@@ -181,12 +181,12 @@ export default {
     },
 
     async mx_fetchOptions () {
+      if (!this.entity) this.mx_setMissingPropsMessage('entity')
+      if (!this.name) this.mx_setMissingPropsMessage('name')
+
       this.mx_fetchCount++
 
       try {
-        if (!this.entity) this.mx_setMissingPropsMessage('entity')
-        if (!this.name) this.mx_setMissingPropsMessage('name')
-
         this.mx_hasFetchError = false
         this.mx_isFetching = true
 
@@ -334,15 +334,9 @@ export default {
     },
 
     mx_getOptions (options = []) {
-      if (this.mx_hasOptionsToExclude) {
-        this.optionsToExclude.forEach(option => {
-          const index = options.findIndex(({ value }) => value === option)
+      if (!this.mx_hasOptionsToExclude) return options
 
-          if (~index) options.splice(index, 1)
-        })
-      }
-
-      return options
+      return options.filter(({ value }) => !this.optionsToExclude.includes(value))
     },
 
     mx_registerSelectedOptionsEvent () {

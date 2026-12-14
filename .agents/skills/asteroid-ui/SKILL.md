@@ -1,3 +1,8 @@
+---
+name: asteroid-ui
+description: "Módulo ui/ (@bildvitta/quasar-ui-asteroid): estrutura de pastas, componentes Qas*, composables, helpers, mixins, plugins, CSS e build Rollup. Use ao criar, alterar ou testar qualquer coisa dentro de ui/."
+---
+
 # Módulo UI (`ui/`)
 
 O pacote `@bildvitta/quasar-ui-asteroid` é o coração do Asteroid. Contém todos os componentes, helpers, composables, plugins, mixins, diretivas e estilos do Design System.
@@ -126,7 +131,7 @@ slots:
     desc: "Conteúdo do botão"
 ```
 
-Esses YMLs são processados pelo `build/api.js` para gerar JSON e pelo `build/vetur.js` para gerar arquivos de autocomplete IDE.
+Esses YMLs são processados pelo `build/api.js` para gerar JSON.
 
 ## Composables
 

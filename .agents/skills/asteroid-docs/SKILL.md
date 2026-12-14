@@ -1,3 +1,8 @@
+---
+name: asteroid-docs
+description: "Módulo docs/ (site de documentação do Asteroid): páginas markdown, componentes de documentação, menu lateral, build do markdown e como documentar um novo componente. Use ao criar ou alterar documentação de componentes."
+---
+
 # Módulo Docs (`docs/`)
 
 Aplicação Quasar dedicada à documentação do Asteroid, hospedada como PWA em https://asteroid-v3.vercel.app/.
@@ -7,7 +12,7 @@ Aplicação Quasar dedicada à documentação do Asteroid, hospedada como PWA em
 ```
 docs/
 ├── package.json             # @appnave/asteroid-docs (privado)
-├── quasar.conf.js           # Config do Quasar (Webpack)
+├── quasar.config.js         # Config do Quasar (Vite)
 ├── asteroid.config.js       # Config do Asteroid para a própria doc
 ├── babel.config.js
 ├── build/                   # Plugins de build para Markdown
@@ -95,7 +100,7 @@ O `quasar.conf.js` utiliza plugins `markdown-it` customizados para:
 - **Headings:** Auto-geração de anchors
 - **Tables:** Wrapper responsivo
 
-Arquivos `.md` são tratados como componentes Vue via webpack loader customizado usando `getVueComponent()`.
+Arquivos `.md` são tratados como componentes Vue via plugin Vite customizado usando `getVueComponent()`.
 
 ## Como Adicionar Documentação de um Novo Componente
 
