@@ -21,6 +21,7 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 
 ### Adicionado
 - Testes unitários nos componentes, composables, helpers, mixins e plugins.
+- `QasInfiniteScroll`: Adicionado o model `metadata`, preenchido com o `metadata` retornado pela API a cada busca e também enviado no evento `fetch-success`.
 
 ### Corrigido
 - `filterObject` (helper): Corrigido erro ao chamar sem o segundo argumento, que quebrava com `Cannot read properties of undefined`. Adicionado valor padrão `[]` para `models`.
@@ -38,7 +39,9 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 - `QasGallery`: Corrigido o `update:modelValue` ao excluir sem `use-object-model`, que emitia lista de objetos `{ url }` em vez da lista de URLs original.
 - `QasGridGenerator`: Corrigida a prop `use-empty-result`, que não tinha efeito. Com `false`, os campos vazios são escondidos. No padrão (`true`), campos com lista ou objeto vazio, que antes eram escondidos, agora aparecem com "-".
 - `QasHeader`: Corrigido o slot `actions`, que não era exibido quando o header não tinha label nem descrição.
-- `QasInfiniteScroll`: Corrigido o `refresh`, que não buscava a lista de novo depois de um erro (ex: ao trocar de aba no histórico da venda).
+- `QasInfiniteScroll`:
+  - Corrigido o `refresh`, que não buscava a lista de novo depois de um erro (ex: ao trocar de aba no histórico da venda).
+  - Corrigido o `refresh` com uma busca em andamento (ex: ao trocar de filtro ou aba enquanto a próxima página carrega), que misturava a resposta antiga na lista nova. Agora a resposta antiga é descartada.
 - `QasOptionGroup`: Corrigido o `type="checkbox"` (e `toggle`), que não tinha efeito e sempre renderizava radio buttons. A prop `type` agora é repassada ao `QOptionGroup` do Quasar.
 - `QasPasswordStrengthChecker`: Corrigido erro que quebrava o componente quando a senha não atendia nenhum critério (ex: só "ç" ou espaço). Agora exibe "Muito fraco".
 - `QasReportsFilters`: Corrigido o botão "Filtrar", que ficava habilitado quando um filtro obrigatório era limpo.
