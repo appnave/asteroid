@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 
 import QasInfiniteScroll from './QasInfiniteScroll.vue'
@@ -24,7 +24,8 @@ function createApi ({ total = 30, fail = false } = {}) {
       data: {
         results: makeItems(Math.max(0, Math.min(params.limit, total - params.offset)), params.offset + 1),
         count: total,
-        fields: { name: { name: 'name' } }
+        fields: { name: { name: 'name' } },
+        metadata: { total }
       }
     }
   })
@@ -52,12 +53,21 @@ describe('QasInfiniteScroll', () => {
       expect(axios.get).toHaveBeenCalledWith('users', { params: { offset: 0, limit: 5, status: 'active' } })
     })
 
-    it('atualiza a lista e os fields e emite "fetch-success"', async () => {
+    it('atualiza a lista, os fields e o metadata e emite "fetch-success"', async () => {
       const { wrapper } = await mountInfiniteScroll({ props: { limitPerPage: 5 } })
 
       expect(getLastList(wrapper)).toEqual(makeItems(5))
       expect(wrapper.emitted('update:fields').at(-1)).toEqual([{ name: { name: 'name' } }])
-      expect(wrapper.emitted('fetch-success')[0][0]).toMatchObject({ offset: 5, count: 30 })
+      expect(wrapper.emitted('update:metadata').at(-1)).toEqual([{ total: 30 }])
+      expect(wrapper.emitted('fetch-success')[0][0]).toMatchObject({ offset: 5, count: 30, metadata: { total: 30 } })
+    })
+
+    it('sem metadata na resposta, mantém o metadata como objeto vazio', async () => {
+      const axios = createAxiosMock(async () => ({ data: { results: makeItems(3), count: 3, fields: {} } }))
+
+      const { wrapper } = await mountInfiniteScroll({ axios })
+
+      expect(wrapper.emitted('update:metadata').at(-1)).toEqual([{}])
     })
 
     it('a próxima busca continua de onde parou', async () => {
@@ -81,6 +91,34 @@ describe('QasInfiniteScroll', () => {
       const { wrapper } = await mountInfiniteScroll({ axios: createApi({ total: 0 }) })
 
       expect(wrapper.findComponent(QasEmptyResultText).exists()).toBe(true)
+    })
+  })
+
+  describe('primeira página', () => {
+    afterEach(() => {
+      delete document.body.scrollHeight
+    })
+
+    it('busca a primeira página mesmo com o conteúdo ocupando a tela', async () => {
+      // conteúdo maior que a tela, o QInfiniteScroll não dispara o "load" sozinho
+      Object.defineProperty(document.body, 'scrollHeight', { configurable: true, value: 5000 })
+
+      const { axios } = await mountInfiniteScroll()
+
+      expect(axios.get).toHaveBeenCalledTimes(1)
+    })
+
+    it('"refresh" busca a primeira página mesmo com o conteúdo ocupando a tela', async () => {
+      const { wrapper, axios } = await mountInfiniteScroll({ props: { limitPerPage: 5 } })
+
+      Object.defineProperty(document.body, 'scrollHeight', { configurable: true, value: 5000 })
+
+      await wrapper.setProps({ list: getLastList(wrapper) })
+      wrapper.vm.refresh()
+      await flushPromises()
+
+      expect(axios.get).toHaveBeenCalledTimes(2)
+      expect(axios.get).toHaveBeenLastCalledWith('users', { params: { offset: 0, limit: 5 } })
     })
   })
 
@@ -122,6 +160,40 @@ describe('QasInfiniteScroll', () => {
       await flushPromises()
 
       expect(axios.get).toHaveBeenCalledTimes(2)
+    })
+
+    it('"refresh" com uma busca em andamento descarta a resposta antiga', async () => {
+      let resolveOutdatedFetch
+
+      const axios = createAxiosMock(({ config: { params } }) => {
+        if (params.status === 'old') {
+          return new Promise(resolve => {
+            resolveOutdatedFetch = resolve
+          })
+        }
+
+        return { data: { results: makeItems(2, 10), count: 2, fields: {}, metadata: { status: 'new' } } }
+      })
+
+      const { wrapper } = await mountInfiniteScroll({ axios, props: { limitPerPage: 5, params: { status: 'old' } } })
+
+      // troca o filtro enquanto a busca anterior ainda não respondeu
+      await wrapper.setProps({ params: { status: 'new' } })
+      wrapper.vm.refresh()
+
+      resolveOutdatedFetch({ data: { results: makeItems(5), count: 30, fields: {}, metadata: { status: 'old' } } })
+      await flushPromises()
+
+      const emittedLists = wrapper.emitted('update:list').map(([list]) => list)
+
+      // a resposta antiga não chega na lista, no metadata nem no "fetch-success"
+      expect(emittedLists).not.toContainEqual(makeItems(5))
+      expect(wrapper.emitted('update:metadata')).toEqual([[{ status: 'new' }]])
+      expect(wrapper.emitted('fetch-success')).toHaveLength(1)
+
+      // e a primeira página do novo filtro é buscada em seguida
+      expect(axios.get).toHaveBeenLastCalledWith('users', { params: { offset: 0, limit: 5, status: 'new' } })
+      expect(getLastList(wrapper)).toEqual(makeItems(2, 10))
     })
   })
 

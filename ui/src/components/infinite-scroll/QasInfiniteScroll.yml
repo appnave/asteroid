@@ -11,6 +11,13 @@ props:
     examples: [v-model:fields="fields"]
     model: true
 
+  metadata:
+    desc: Model do metadata retornado pela API, atualizado a cada busca.
+    default: {}
+    type: Object
+    examples: [v-model:metadata="metadata"]
+    model: true
+
   list:
     desc: Model da lista de itens.
     default: []
@@ -58,16 +65,24 @@ events:
         count: Erro enviado da API.
         type: Object
 
-  '@fetch-success -> function ({ count, list, offset })':
+  '@fetch-success -> function ({ count, fields, list, metadata, offset })':
     desc: Dispara toda vez que é feito uma nova busca com sucesso na API.
     params:
       count:
         count: Tamanho máximo de itens.
         type: Number
 
+      fields:
+        desc: Fields do endpoint.
+        type: Object
+
       list:
         desc: Lista do endpoint.
         type: Array
+
+      metadata:
+        desc: Metadata do endpoint.
+        type: Object
 
       offset:
         desc: valor atual que indica a posição inicial ao recuperar resultados da lista.
