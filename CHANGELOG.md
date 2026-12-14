@@ -14,7 +14,7 @@ Podemos ter pequenas breaking changes sem alterar o `major` version, apesar de s
 Devemos adicionar o comentário `<!-- N/A -->` (Não adicionar), para que não precise adicionar um item do changelog ao lançar uma nova versão stable.
 Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicionados. Caso adicionado na linha, será considerado apenas ela.
 
-## Não publicado
+## [4.0.0-beta.5] - 14-12-2026
 ### BREAKING CHANGES
 - `QasDialog`: com `use-form`, o evento `validate` agora emite um boolean no lugar de uma Promise. Se o seu código usa `.then()` no valor recebido pelo `@validate`, troque para usar o boolean direto.
 - `QasGridGenerator`: `use-empty-result` agora funciona. Campos com lista ou objeto vazio passam a exibir "-" e, com `false`, campos vazios são escondidos.
@@ -130,3 +130,4 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 [4.0.0-beta.2]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.2-alpha.3...v4.0.0-beta.2?expand=1
 [4.0.0-beta.3]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.2...v4.0.0-beta.3?expand=1
 [4.0.0-beta.4]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.4-alpha.1...v4.0.0-beta.4?expand=1
+[4.0.0-beta.5]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.5-alpha.3...v4.0.0-beta.5?expand=1
