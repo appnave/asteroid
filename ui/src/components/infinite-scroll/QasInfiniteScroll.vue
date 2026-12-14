@@ -105,9 +105,6 @@ const offset = ref(0)
  */
 let lastFetchId = 0
 
-// lifecycle
-onMounted(fetchFirstPage)
-
 // computeds
 const listLength = computed(() => modelList.value.length)
 
@@ -158,6 +155,9 @@ async function onLoad (_, done) {
    */
   if (!hasMadeFirstFetch.value && !hasFetchingError.value) fetchFirstPage()
 }
+
+// hooks
+onMounted(fetchFirstPage)
 
 /**
  * O QInfiniteScroll só dispara o "load" quando o fim do conteúdo está próximo da área visível. Para a primeira
