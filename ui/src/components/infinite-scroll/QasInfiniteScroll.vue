@@ -24,7 +24,7 @@
 <script setup>
 import QasEmptyResultText from '../empty-result-text/QasEmptyResultText.vue'
 
-import { ref, computed, inject, nextTick } from 'vue'
+import { ref, computed, inject, nextTick, onMounted } from 'vue'
 
 import NotifyError from '../../plugins/notify-error/NotifyError.js'
 import { useOverlayNavigation } from '../../composables'
@@ -105,6 +105,9 @@ const offset = ref(0)
  */
 let lastFetchId = 0
 
+// lifecycle
+onMounted(fetchFirstPage)
+
 // computeds
 const listLength = computed(() => modelList.value.length)
 
@@ -148,6 +151,20 @@ async function onLoad (_, done) {
   }
 
   done()
+
+  /**
+   * Caso a busca tenha sido descartada por um "refresh" no meio dela, a primeira página
+   * da nova lista ainda não foi buscada, então busca agora.
+   */
+  if (!hasMadeFirstFetch.value && !hasFetchingError.value) fetchFirstPage()
+}
+
+/**
+ * O QInfiniteScroll só dispara o "load" quando o fim do conteúdo está próximo da área visível. Para a primeira
+ * página isso não é garantido (ex: conteúdo acima da lista ou skeleton ocupando a tela), então forçamos o "load".
+ */
+function fetchFirstPage () {
+  nextTick(() => infiniteScroll.value?.trigger())
 }
 
 async function fetchList () {
@@ -215,6 +232,8 @@ function refresh () {
   nextTick(() => {
     infiniteScroll.value.reset()
     infiniteScroll.value.resume()
+
+    fetchFirstPage()
   })
 }
 

@@ -42,6 +42,7 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 - `QasInfiniteScroll`:
   - Corrigido o `refresh`, que não buscava a lista de novo depois de um erro (ex: ao trocar de aba no histórico da venda).
   - Corrigido o `refresh` com uma busca em andamento (ex: ao trocar de filtro ou aba enquanto a próxima página carrega), que misturava a resposta antiga na lista nova. Agora a resposta antiga é descartada.
+  - Corrigida a primeira página, que só era buscada ao rolar a tela quando o conteúdo já ocupava a tela (ex: conteúdo acima da lista ou skeleton). Agora a primeira página é sempre buscada ao montar o componente e no `refresh`.
 - `QasOptionGroup`: Corrigido o `type="checkbox"` (e `toggle`), que não tinha efeito e sempre renderizava radio buttons. A prop `type` agora é repassada ao `QOptionGroup` do Quasar.
 - `QasPasswordStrengthChecker`: Corrigido erro que quebrava o componente quando a senha não atendia nenhum critério (ex: só "ç" ou espaço). Agora exibe "Muito fraco".
 - `QasReportsFilters`: Corrigido o botão "Filtrar", que ficava habilitado quando um filtro obrigatório era limpo.

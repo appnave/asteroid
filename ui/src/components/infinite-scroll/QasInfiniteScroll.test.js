@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 
 import QasInfiniteScroll from './QasInfiniteScroll.vue'
@@ -94,6 +94,34 @@ describe('QasInfiniteScroll', () => {
     })
   })
 
+  describe('primeira página', () => {
+    afterEach(() => {
+      delete document.body.scrollHeight
+    })
+
+    it('busca a primeira página mesmo com o conteúdo ocupando a tela', async () => {
+      // conteúdo maior que a tela, o QInfiniteScroll não dispara o "load" sozinho
+      Object.defineProperty(document.body, 'scrollHeight', { configurable: true, value: 5000 })
+
+      const { axios } = await mountInfiniteScroll()
+
+      expect(axios.get).toHaveBeenCalledTimes(1)
+    })
+
+    it('"refresh" busca a primeira página mesmo com o conteúdo ocupando a tela', async () => {
+      const { wrapper, axios } = await mountInfiniteScroll({ props: { limitPerPage: 5 } })
+
+      Object.defineProperty(document.body, 'scrollHeight', { configurable: true, value: 5000 })
+
+      await wrapper.setProps({ list: getLastList(wrapper) })
+      wrapper.vm.refresh()
+      await flushPromises()
+
+      expect(axios.get).toHaveBeenCalledTimes(2)
+      expect(axios.get).toHaveBeenLastCalledWith('users', { params: { offset: 0, limit: 5 } })
+    })
+  })
+
   describe('métodos', () => {
     it('"refresh" limpa a lista para buscar de novo do início', async () => {
       const { wrapper } = await mountInfiniteScroll({ props: { limitPerPage: 5 } })
@@ -158,15 +186,14 @@ describe('QasInfiniteScroll', () => {
 
       const emittedLists = wrapper.emitted('update:list').map(([list]) => list)
 
+      // a resposta antiga não chega na lista, no metadata nem no "fetch-success"
       expect(emittedLists).not.toContainEqual(makeItems(5))
-      expect(wrapper.emitted('update:metadata')).toBeUndefined()
-      expect(wrapper.emitted('fetch-success')).toBeUndefined()
+      expect(wrapper.emitted('update:metadata')).toEqual([[{ status: 'new' }]])
+      expect(wrapper.emitted('fetch-success')).toHaveLength(1)
 
-      await wrapper.vm.fetchList()
-
+      // e a primeira página do novo filtro é buscada em seguida
       expect(axios.get).toHaveBeenLastCalledWith('users', { params: { offset: 0, limit: 5, status: 'new' } })
       expect(getLastList(wrapper)).toEqual(makeItems(2, 10))
-      expect(wrapper.emitted('update:metadata').at(-1)).toEqual([{ status: 'new' }])
     })
   })
 
