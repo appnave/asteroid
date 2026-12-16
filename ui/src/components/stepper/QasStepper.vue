@@ -139,7 +139,7 @@ function previous () {
       &--active {
         .q-icon {
           font-size: 14px;
-          color: white;
+          color: var(--qas-on-primary);
         }
 
         .q-stepper__dot {

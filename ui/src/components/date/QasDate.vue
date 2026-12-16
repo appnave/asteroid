@@ -572,11 +572,11 @@ function onNavigation (date) {
         }
 
         &.bg-primary .qas-date__event--active {
-          color: white !important;
+          color: var(--qas-on-primary) !important;
         }
 
         &.bg-primary .qas-date__event--active .qas-date__event-pointer {
-          background-color: white !important;
+          background-color: var(--qas-on-primary) !important;
         }
 
         &:hover {

@@ -52,7 +52,8 @@ Os tokens ficam em `ui/src/css/variables/theme.scss`. Os valores claros ficam no
 | `--qas-hover-background` | Fundo de hover de itens | `var(--qas-background-color)` | `rgba(255, 255, 255, 4%)` |
 | `--qas-primary-text` | Texto e ícones na cor primária | `var(--q-primary)` | `#8ab4f8` |
 | `--qas-primary-text-hover` | Hover de texto na cor primária | `var(--q-primary-contrast)` | `#b4cefb` |
-| `--qas-primary-hover` | Hover de preenchimento na cor primária | `var(--q-primary-contrast)` | `#0d47a1` |
+| `--qas-primary-hover` | Hover de preenchimento na cor primária | `var(--q-primary-contrast)` | `#93c5fd` |
+| `--qas-on-primary` | Texto e ícones sobre o preenchimento primário (botão, avatar, dia do calendário, check do checkbox) | `#fff` | `#09090b` |
 | `--qas-negative-text` | Texto na cor negativa (erros) | `var(--q-negative)` (`red-14`) | `#ff958c` |
 | `--qas-negative-text-hover` | Hover de texto na cor negativa | `#f44336` (`red-6`) | `#ffb3ac` |
 | `--qas-negative-hover` | Hover de preenchimento na cor negativa | `#f44336` (`red-6`) | `#8e0000` |
@@ -65,7 +66,7 @@ No tema escuro também são redefinidas variáveis do Quasar:
 
 | Variável | Escuro |
 |----------|--------|
-| `--q-primary` | `#0f53af` (preenchimento da primária, o mesmo azul do tema claro) |
+| `--q-primary` | `#60a5fa` (preenchimento da primária, azul claro como no app.nave) |
 | `--q-primary-contrast` | `#b4cefb` |
 | `--q-negative` | `#b00000` (preenchimento da negativa) |
 | `--q-dark` | `#222226` |
@@ -73,7 +74,7 @@ No tema escuro também são redefinidas variáveis do Quasar:
 | `--qas-magic-ai-gradient` | `linear-gradient(90deg, #0f54ae 0%, #a3124a 100%)` |
 
 :::tip
-O tema escuro segue o padrão do app.nave: fundo neutro quase preto (escala zinc) e botões sólidos com texto branco. A cor primária tem dois tons: `--q-primary` para **preenchimentos** (botão primário), o mesmo azul do tema claro, e `--qas-primary-text` para **textos e ícones**, mais claro para manter o contraste com o fundo escuro. No tema claro os dois são a mesma cor.
+O tema escuro segue o padrão do app.nave: fundo neutro quase preto (escala zinc). A cor primária é um azul claro (`--q-primary`, `#60a5fa`) com **texto escuro** em cima (`--qas-on-primary`), assim o preenchimento fica visível sobre o fundo escuro (botão, radio, checkbox, toggle, stepper, calendário, avatar). Textos e ícones na cor primária usam `--qas-primary-text`. No tema claro a primária continua com texto branco. O conteúdo branco que o Quasar coloca sobre `bg-primary` (`text-white`) e o check do checkbox recebem `--qas-on-primary` automaticamente no modo escuro.
 :::
 
 ### Usando os tokens
@@ -124,7 +125,7 @@ No modo escuro o `QasBadge` converte automaticamente a cor recebida na prop `col
 
 ## Contraste
 
-Os tokens do modo escuro seguem o WCAG AAA: textos com contraste mínimo de 7:1 nas superfícies (página, card, menu, dialog e linha destacada), inclusive o texto branco dos botões primário (`#0f53af`) e negativo (`#b00000`). A linha de foco dos campos tem no mínimo 3:1. Elementos desabilitados não entram na regra, como define o WCAG.
+Os tokens do modo escuro seguem o WCAG AAA: textos com contraste mínimo de 7:1 nas superfícies (página, card, menu, dialog e linha destacada), inclusive o texto dos botões primário (`#09090b` sobre `#60a5fa`, 7,8:1) e negativo (branco sobre `#b00000`). A linha de foco dos campos tem no mínimo 3:1. Elementos desabilitados não entram na regra, como define o WCAG.
 
 Itens ativos (`q-item--active`, `q-router-link--active`) e abas ativas (`q-tab--active`) também usam o `--qas-primary-text`.
 

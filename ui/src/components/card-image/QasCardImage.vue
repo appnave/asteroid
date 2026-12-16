@@ -16,7 +16,7 @@
           </div>
         </slot>
 
-        <qas-skeleton v-if="props.skeleton" use-overlay />
+        <qas-skeleton v-if="props.skeleton" class="no-border-radius" use-overlay />
       </header>
 
       <q-card-section class="col-grow column full-width justify-between">

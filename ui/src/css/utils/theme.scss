@@ -29,6 +29,15 @@
     color: var(--qas-primary-text) !important;
   }
 
+  // Quasar coloca texto branco sobre "bg-primary" (avatar, dia do QDate, QBtn e notify com color="primary") e o
+  // check do checkbox é branco. No escuro a primária é clara, então o conteúdo usa "--qas-on-primary".
+  // O checkbox sem "color" usa a primária por padrão, sem classe "text-*".
+  .bg-primary.text-white,
+  .q-checkbox__inner--truthy.text-primary .q-checkbox__svg,
+  .q-checkbox__inner--truthy:not([class*='text-']) .q-checkbox__svg {
+    color: var(--qas-on-primary) !important;
+  }
+
   .text-primary-contrast {
     color: var(--qas-primary-text-hover) !important;
   }

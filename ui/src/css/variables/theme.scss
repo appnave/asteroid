@@ -22,6 +22,7 @@
   --qas-primary-text: var(--q-primary);
   --qas-primary-text-hover: var(--q-primary-contrast);
   --qas-primary-hover: var(--q-primary-contrast);
+  --qas-on-primary: #fff; // texto e ícones sobre o preenchimento primário
 
   // negativa: texto separado do preenchimento para manter o contraste no escuro
   --qas-negative-text: var(--q-negative);
@@ -38,13 +39,14 @@
 }
 
 // Modo escuro, no mesmo padrão do app.nave: fundo neutro quase preto (escala zinc), botões sólidos com texto
-// branco e textos com contraste mínimo de 7:1 (WCAG AAA). A primária tem dois tons: o preenchimento usa o mesmo
-// azul do tema claro e o texto (links, abas, itens ativos) usa um azul claro.
+// branco e textos com contraste mínimo de 7:1 (WCAG AAA). A primária segue o app.nave: azul claro com texto escuro
+// em cima ("--qas-on-primary"), visível sobre o fundo escuro. O texto primário (links, abas, itens ativos) usa outro
+// tom de azul claro.
 body.body--dark {
   color-scheme: dark;
 
   // Quasar
-  --q-primary: #0f53af;
+  --q-primary: #60a5fa;
   --q-primary-contrast: #b4cefb;
   --q-secondary-contrast: #162740;
   --q-negative: #b00000;
@@ -67,7 +69,8 @@ body.body--dark {
   --qas-hover-background: rgba(255, 255, 255, 4%);
   --qas-primary-text: #8ab4f8;
   --qas-primary-text-hover: #b4cefb;
-  --qas-primary-hover: #0d47a1;
+  --qas-primary-hover: #93c5fd;
+  --qas-on-primary: #09090b;
   --qas-negative-text: #ff958c;
   --qas-negative-text-hover: #ffb3ac;
   --qas-negative-hover: #8e0000;

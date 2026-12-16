@@ -91,6 +91,7 @@
 
     &-primary {
       background-color: var(--q-primary) !important;
+      color: var(--qas-on-primary) !important;
 
       &:not(:disabled):hover {
         background-color: var(--qas-primary-hover) !important;

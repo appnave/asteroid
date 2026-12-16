@@ -136,9 +136,15 @@ const skeletonProps = computed(() => {
     position: absolute;
   }
 
-  // O "blue-grey-4" do contraste fica claro demais no escuro, a borda do tema mantém o destaque sem brilhar.
+  // No escuro o Quasar usa um branco 5% transparente, e o skeleton com "useOverlay" deixava aparecer o conteúdo
+  // por baixo. O fundo fica sólido, como o cinza do tema claro.
+  .body--dark &.q-skeleton--dark {
+    background-color: var(--qas-disabled-background);
+  }
+
+  // O "blue-grey-4" do contraste fica claro demais no escuro, um tom acima do skeleton mantém o destaque.
   .body--dark &.bg-blue-grey-4 {
-    background-color: var(--qas-border-grey) !important;
+    background-color: var(--qas-badge-neutral-background) !important;
   }
 }
 </style>
