@@ -33,6 +33,8 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 - `QasChartView`: as cores de texto e de grade passaram a seguir o tema (removida a constante `textColor` de `chart-view/config`).
 - `QasSkeleton`: no modo escuro o fundo passou a ser sólido (`--qas-disabled-background`); o padrão do Quasar é branco 5% transparente e, com `use-overlay`, deixava o conteúdo aparecer por baixo.
 - `QasCardImage`: o skeleton da imagem deixou de ter borda arredondada, que deixava aparecer os cantos da imagem por baixo.
+- Páginas de erro (`NotFound`, `Forbidden`, `Unauthorized` e `ServerError`): no modo escuro usam versões das ilustrações com traços claros (`big-shoes-*-dark.svg`), já que os traços pretos sumiam no fundo.
+- Modo escuro: o indicador do "puxar para atualizar" (`QPullToRefresh`) deixa de ter fundo branco.
 
 ## [4.0.0-beta.4] - 02-12-2026
 ### Adicionado

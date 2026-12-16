@@ -93,6 +93,12 @@
     color: var(--qas-text);
   }
 
+  // O indicador do "puxar para atualizar" (QPullToRefresh) tem fundo branco fixo no Quasar.
+  .q-pull-to-refresh__puller {
+    background-color: var(--qas-surface-raised);
+    box-shadow: 0 0 0 1px var(--qas-border-grey);
+  }
+
   // A sombra perde força no fundo escuro, a borda separa as superfícies.
   .shadow-2 {
     outline: 1px solid var(--qas-border-grey);

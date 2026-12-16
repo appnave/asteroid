@@ -5,6 +5,7 @@
 <script>
 import ErrorComponent from './ErrorComponent.vue'
 import bigShoesHereSVG from '../assets/big-shoes-hero.svg'
+import bigShoesHereDarkSVG from '../assets/big-shoes-hero-dark.svg'
 
 export default {
   name: 'NotFound',
@@ -18,7 +19,8 @@ export default {
       return {
         code: '404',
         description: 'A página que você está tentando acessar está indisponível ou não existe.',
-        imagePath: bigShoesHereSVG,
+        // no modo escuro a ilustração usa traços claros, os pretos sumiriam no fundo.
+        imagePath: this.$q.dark.isActive ? bigShoesHereDarkSVG : bigShoesHereSVG,
         buttonProps: {
           to: { path: '/' },
           label: 'Voltar ao início'
