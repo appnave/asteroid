@@ -101,7 +101,7 @@
       background-color: var(--q-negative) !important;
 
       &:not(:disabled):hover {
-        background-color: $red-6 !important;
+        background-color: var(--qas-negative-hover) !important;
       }
     }
 
@@ -126,7 +126,7 @@
       color: var(--qas-negative-text) !important;
 
       &:hover {
-        color: $red-6 !important;
+        color: var(--qas-negative-text-hover) !important;
       }
     }
 
@@ -171,7 +171,7 @@
       color: var(--qas-negative-text) !important;
 
       &:hover:not(:disabled) {
-        color: $red-6 !important;
+        color: var(--qas-negative-text-hover) !important;
       }
     }
 
@@ -272,12 +272,12 @@
       }
 
       &:hover {
-        color: $deep-purple-6 !important;
+        color: var(--qas-magic-ai-hover) !important;
 
         .q-icon,
         .qas-btn__label {
-          color: $deep-purple-6 !important;
-          -webkit-text-fill-color: $deep-purple-6 !important;
+          color: var(--qas-magic-ai-hover) !important;
+          -webkit-text-fill-color: var(--qas-magic-ai-hover) !important;
         }
 
         &::after {
@@ -299,8 +299,8 @@
       &:hover {
         .q-icon,
         .qas-btn__label {
-          color: $deep-purple-6 !important;
-          -webkit-text-fill-color: $deep-purple-6 !important;
+          color: var(--qas-magic-ai-hover) !important;
+          -webkit-text-fill-color: var(--qas-magic-ai-hover) !important;
         }
       }
     }

@@ -26,10 +26,10 @@ function getHue (hex) {
 const statusColors = ['#d50000', '#fff176', '#b9f6ca', '#b3e5fc', '#7b1fa2']
 
 describe('getDarkBadgeColors', () => {
-  it.each(statusColors)('garante contraste mínimo de 4,5:1 para %s', color => {
+  it.each(statusColors)('garante contraste mínimo de 7:1 (AAA) para %s', color => {
     const { backgroundColor, color: textColor } = getDarkBadgeColors(color)
 
-    expect(getContrast(textColor, backgroundColor)).toBeGreaterThanOrEqual(4.5)
+    expect(getContrast(textColor, backgroundColor)).toBeGreaterThanOrEqual(7)
   })
 
   it.each(statusColors)('mantém o matiz de %s no fundo e no texto', color => {
@@ -42,7 +42,8 @@ describe('getDarkBadgeColors', () => {
 
   it('usa as cores do tema para cinzas, preto e branco', () => {
     const neutralColors = {
-      backgroundColor: 'var(--qas-disabled-background)',
+      backgroundColor: 'var(--qas-badge-neutral-background)',
+      boxShadow: 'inset 0 0 0 1px var(--qas-badge-neutral-border)',
       color: 'var(--qas-text-strong)'
     }
 

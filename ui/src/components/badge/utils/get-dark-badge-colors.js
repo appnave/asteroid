@@ -8,36 +8,38 @@ const NEUTRAL_COLOR_PREFIXES = ['grey', 'black', 'white', 'dark']
 const NEUTRAL_SATURATION = 0.12
 
 const NEUTRAL_COLORS = {
-  backgroundColor: 'var(--qas-disabled-background)',
+  backgroundColor: 'var(--qas-badge-neutral-background)',
+  boxShadow: 'inset 0 0 0 1px var(--qas-badge-neutral-border)',
   color: 'var(--qas-text-strong)'
 }
 
-// contraste mínimo do texto (WCAG AA para texto normal).
-const MIN_CONTRAST = 4.5
+// cinza neutro com o mesmo brilho da superfície do modo escuro (--qas-surface: #18181b). É neutro, sem o toque
+// azulado da superfície, para a mistura não desviar o matiz da cor. Branco é a base do texto.
+const SURFACE_COLOR = { r: 24, g: 24, b: 24 }
+const WHITE_COLOR = { r: 255, g: 255, b: 255 }
 
-// luminosidade do fundo e do texto, em HSL.
-const BACKGROUND_LIGHTNESS = 0.2
-const TEXT_LIGHTNESS = 0.74
-const MAX_TEXT_LIGHTNESS = 0.95
+// quanto da cor original entra no fundo, na borda e no texto.
+const BACKGROUND_WEIGHT = 0.28
+const BORDER_WEIGHT = 0.5
+const TEXT_WEIGHT = 0.3
 
-// limites de saturação, para o fundo não ficar berrante e o texto não perder legibilidade.
-const MAX_BACKGROUND_SATURATION = 0.5
-const MAX_TEXT_SATURATION = 0.85
+// contraste mínimo do texto (WCAG AAA para texto normal).
+const MIN_CONTRAST = 7
 
 // cores já convertidas. O "getPaletteColor" lê a cor do DOM e força o navegador a recalcular o estilo da
 // página, então cada cor é calculada uma única vez.
 const cache = new Map()
 
 /**
- * Converte uma cor do badge para a versão do modo escuro, mantendo o matiz: o fundo vira um tom escuro da
- * mesma cor e o texto um tom claro, sempre com contraste mínimo de 4,5:1 (WCAG AA).
- * Assim um badge amarelo continua amarelo no modo escuro, sem precisar de uma prop de cor específica.
+ * Converte uma cor do badge para a versão do modo escuro, no mesmo padrão do app.nave: o fundo mistura 28% da
+ * cor com a superfície, a borda mistura 50% e o texto é um branco tingido da mesma cor, com contraste mínimo
+ * de 7:1 (WCAG AAA). Assim um badge amarelo continua amarelo no modo escuro, sem fundo pastel claro.
  *
  * @param {string} color - cor do badge, da paleta do Quasar (ex.: "red-14", "positive") ou hexadecimal.
- * @returns {{ backgroundColor: string, color: string }}
+ * @returns {{ backgroundColor: string, boxShadow: string, color: string }}
  *
  * @example
- * getDarkBadgeColors('red-14') // { backgroundColor: '#4d1a1a', color: '#f58484' }
+ * getDarkBadgeColors('red-14') // { backgroundColor: '#4d1111', boxShadow: 'inset 0 0 0 1px #770c0c', color: '#f2b3b3' }
  */
 export default function getDarkBadgeColors (color) {
   if (!cache.has(color)) {
@@ -50,30 +52,29 @@ export default function getDarkBadgeColors (color) {
 // functions
 /**
  * @param {string} color
- * @returns {{ backgroundColor: string, color: string }}
+ * @returns {{ backgroundColor: string, boxShadow: string, color: string }}
  */
 function convertColor (color) {
   if (hasNeutralName(color)) return NEUTRAL_COLORS
 
-  const hex = color.startsWith('#') ? color : getPaletteColor(color)
-  const { hue, saturation } = rgbToHsl(textToRgb(hex))
+  const rgb = textToRgb(color.startsWith('#') ? color : getPaletteColor(color))
 
-  if (saturation < NEUTRAL_SATURATION) return NEUTRAL_COLORS
+  if (getSaturation(rgb) < NEUTRAL_SATURATION) return NEUTRAL_COLORS
 
-  const textSaturation = Math.min(saturation, MAX_TEXT_SATURATION)
-  const backgroundColor = hslToHex(hue, Math.min(saturation, MAX_BACKGROUND_SATURATION), BACKGROUND_LIGHTNESS)
+  const backgroundColor = rgbToHex(mix(rgb, SURFACE_COLOR, BACKGROUND_WEIGHT))
 
-  let textLightness = TEXT_LIGHTNESS
-  let textColor = hslToHex(hue, textSaturation, textLightness)
+  let textWeight = TEXT_WEIGHT
+  let textColor = rgbToHex(mix(rgb, WHITE_COLOR, textWeight))
 
-  // clareia o texto até atingir o contraste mínimo.
-  while (getContrast(textColor, backgroundColor) < MIN_CONTRAST && textLightness < MAX_TEXT_LIGHTNESS) {
-    textLightness += 0.02
-    textColor = hslToHex(hue, textSaturation, textLightness)
+  // aproxima o texto do branco até atingir o contraste mínimo.
+  while (getContrast(textColor, backgroundColor) < MIN_CONTRAST && textWeight > 0) {
+    textWeight = Math.max(textWeight - 0.05, 0)
+    textColor = rgbToHex(mix(rgb, WHITE_COLOR, textWeight))
   }
 
   return {
     backgroundColor,
+    boxShadow: `inset 0 0 0 1px ${rgbToHex(mix(rgb, SURFACE_COLOR, BORDER_WEIGHT))}`,
     color: textColor
   }
 }
@@ -101,49 +102,33 @@ function getContrast (colorA, colorB) {
 }
 
 /**
- * @param {{ r: number, g: number, b: number }} rgb
- * @returns {{ hue: number, saturation: number }} matiz em graus (0 a 360) e saturação de 0 a 1.
+ * Mistura duas cores RGB.
+ *
+ * @param {{ r: number, g: number, b: number }} color
+ * @param {{ r: number, g: number, b: number }} base
+ * @param {number} weight - quanto de "color" entra na mistura, de 0 a 1.
  */
-function rgbToHsl ({ r, g, b }) {
-  const [red, green, blue] = [r, g, b].map(value => value / 255)
-
-  const max = Math.max(red, green, blue)
-  const min = Math.min(red, green, blue)
-  const delta = max - min
-  const lightness = (max + min) / 2
-
-  if (!delta) return { hue: 0, saturation: 0 }
-
-  const saturation = lightness > 0.5 ? delta / (2 - max - min) : delta / (max + min)
-
-  let hue = (red - green) / delta + 4
-
-  if (max === red) {
-    hue = (green - blue) / delta + (green < blue ? 6 : 0)
-  } else if (max === green) {
-    hue = (blue - red) / delta + 2
-  }
+function mix (color, base, weight) {
+  const getChannel = channel => Math.round(color[channel] * weight + base[channel] * (1 - weight))
 
   return {
-    hue: hue * 60,
-    saturation
+    r: getChannel('r'),
+    g: getChannel('g'),
+    b: getChannel('b')
   }
 }
 
 /**
- * @param {number} hue - matiz em graus (0 a 360).
- * @param {number} saturation - de 0 a 1.
- * @param {number} lightness - de 0 a 1.
+ * Saturação da cor em HSL, de 0 a 1.
+ *
+ * @param {{ r: number, g: number, b: number }} rgb
  */
-function hslToHex (hue, saturation, lightness) {
-  const chroma = saturation * Math.min(lightness, 1 - lightness)
+function getSaturation ({ r, g, b }) {
+  const max = Math.max(r, g, b) / 255
+  const min = Math.min(r, g, b) / 255
+  const lightness = (max + min) / 2
 
-  const getChannel = offset => {
-    const position = (offset + hue / 30) % 12
-    const value = lightness - chroma * Math.max(-1, Math.min(position - 3, 9 - position, 1))
+  if (max === min) return 0
 
-    return Math.round(value * 255)
-  }
-
-  return rgbToHex({ r: getChannel(0), g: getChannel(8), b: getChannel(4) })
+  return lightness > 0.5 ? (max - min) / (2 - max - min) : (max - min) / (max + min)
 }

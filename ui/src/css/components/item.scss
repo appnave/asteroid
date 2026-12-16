@@ -56,8 +56,8 @@
 
   &:not(.disabled):hover .text-magic-ai {
     background: none !important;
-    color: $deep-purple-6 !important;
-    -webkit-text-fill-color: $deep-purple-6 !important;
+    color: var(--qas-magic-ai-hover) !important;
+    -webkit-text-fill-color: var(--qas-magic-ai-hover) !important;
   }
 
   &__section--side {

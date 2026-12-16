@@ -39,34 +39,41 @@ Os tokens ficam em `ui/src/css/variables/theme.scss`. Os valores claros ficam no
 
 | Token | Uso | Claro | Escuro |
 |-------|-----|-------|--------|
-| `--qas-background-color` | Fundo da página | `rgba(15, 83, 175, 0.03)` | `#0d121c` |
-| `--qas-surface` | Superfícies (cards, menus, diálogos, campos) | `#ffffff` | `#151c29` |
-| `--qas-surface-raised` | Superfícies elevadas, sobre outra superfície | `#ffffff` | `#1c2534` |
-| `--qas-border-grey` | Bordas e separadores | `#e0e0e0` (`$grey-4`) | `#283245` |
-| `--qas-text-strong` | Títulos e textos de destaque | `#212121` (`$grey-10`) | `#e8ecf3` |
-| `--qas-text` | Texto padrão | `#424242` (`$grey-8`) | `#a9b3c4` |
-| `--qas-text-muted` | Textos secundários, legendas e placeholders | `#9e9e9e` (`$grey-6`) | `#8792a6` |
-| `--qas-text-disabled` | Textos desabilitados (ex.: dias fora do mês no QasDate) | `#e0e0e0` (`$grey-4`) | `#4a5468` |
-| `--qas-highlight-background` | Fundo de destaque (linhas destacadas e grupos do QasTableGenerator) | `#e1f5fe` (`$light-blue-1`) | `#1e2c42` |
-| `--qas-disabled-background` | Fundo de elementos desabilitados | `#e0e0e0` (`$grey-4`) | `#283245` |
-| `--qas-hover-background` | Fundo de hover de itens | `var(--qas-background-color)` | `rgba(127, 176, 245, 6%)` |
-| `--qas-primary-text` | Texto e ícones na cor primária | `var(--q-primary)` | `#7fb0f5` |
-| `--qas-primary-text-hover` | Hover de texto na cor primária | `var(--q-primary-contrast)` | `#a9cbfa` |
-| `--qas-primary-hover` | Hover de preenchimento na cor primária | `var(--q-primary-contrast)` | `#2f6dd0` |
-| `--qas-negative-text` | Texto na cor negativa (erros) | `var(--q-negative)` (`red-14`) | `#e57373` (`red-4`) |
-| `--qas-magic-ai-text-gradient` | Gradiente aplicado em textos de magic AI | `var(--qas-magic-ai-gradient)` | `linear-gradient(90deg, #7fb0f5 0%, #f06292 100%)` |
+| `--qas-background-color` | Fundo da página | `rgba(15, 83, 175, 0.03)` | `#09090b` |
+| `--qas-surface` | Superfícies (cards, menus, diálogos, campos) | `#ffffff` | `#18181b` |
+| `--qas-surface-raised` | Superfícies elevadas, sobre outra superfície | `#ffffff` | `#222226` |
+| `--qas-border-grey` | Bordas e separadores | `#e0e0e0` (`$grey-4`) | `#2e2e33` |
+| `--qas-text-strong` | Títulos e textos de destaque | `#212121` (`$grey-10`) | `#fafafa` |
+| `--qas-text` | Texto padrão | `#424242` (`$grey-8`) | `#d4d4d8` |
+| `--qas-text-muted` | Textos secundários, legendas e placeholders | `#9e9e9e` (`$grey-6`) | `#adadb5` |
+| `--qas-text-disabled` | Textos desabilitados (ex.: dias fora do mês no QasDate) | `#e0e0e0` (`$grey-4`) | `#52525b` |
+| `--qas-highlight-background` | Fundo de destaque (linhas destacadas e grupos do QasTableGenerator) | `#e1f5fe` (`$light-blue-1`) | `#162740` |
+| `--qas-disabled-background` | Fundo de elementos desabilitados | `#e0e0e0` (`$grey-4`) | `#2e2e33` |
+| `--qas-hover-background` | Fundo de hover de itens | `var(--qas-background-color)` | `rgba(255, 255, 255, 4%)` |
+| `--qas-primary-text` | Texto e ícones na cor primária | `var(--q-primary)` | `#8ab4f8` |
+| `--qas-primary-text-hover` | Hover de texto na cor primária | `var(--q-primary-contrast)` | `#b4cefb` |
+| `--qas-primary-hover` | Hover de preenchimento na cor primária | `var(--q-primary-contrast)` | `#0d47a1` |
+| `--qas-negative-text` | Texto na cor negativa (erros) | `var(--q-negative)` (`red-14`) | `#ff958c` |
+| `--qas-negative-text-hover` | Hover de texto na cor negativa | `#f44336` (`red-6`) | `#ffb3ac` |
+| `--qas-negative-hover` | Hover de preenchimento na cor negativa | `#f44336` (`red-6`) | `#8e0000` |
+| `--qas-magic-ai-text-gradient` | Gradiente aplicado em textos de magic AI | `var(--qas-magic-ai-gradient)` | `linear-gradient(90deg, #8ab4f8 0%, #f48fb1 100%)` |
+| `--qas-magic-ai-hover` | Hover de botões e itens de magic AI | `#673ab7` (`deep-purple-6`) | `#bfaae0` |
+| `--qas-badge-neutral-background` | Fundo de badges cinza, preto e branco | `#e0e0e0` (`$grey-4`) | `#3f3f46` |
+| `--qas-badge-neutral-border` | Borda de badges cinza, preto e branco | `#e0e0e0` (`$grey-4`) | `#52525b` |
 
 No tema escuro também são redefinidas variáveis do Quasar:
 
 | Variável | Escuro |
 |----------|--------|
-| `--q-primary` | `#2a66c6` (preenchimento da primária) |
-| `--q-primary-contrast` | `#a9cbfa` |
-| `--q-dark` | `#1c2534` |
-| `--q-dark-page` | `#0d121c` |
+| `--q-primary` | `#0f53af` (preenchimento da primária, o mesmo azul do tema claro) |
+| `--q-primary-contrast` | `#b4cefb` |
+| `--q-negative` | `#b00000` (preenchimento da negativa) |
+| `--q-dark` | `#222226` |
+| `--q-dark-page` | `#09090b` |
+| `--qas-magic-ai-gradient` | `linear-gradient(90deg, #0f54ae 0%, #a3124a 100%)` |
 
 :::tip
-No tema escuro a cor primária tem dois tons: `--q-primary` para **preenchimentos** (botão primário, badges) e `--qas-primary-text` para **textos e ícones**, mais claro para manter o contraste com o fundo escuro. No tema claro os dois são a mesma cor.
+O tema escuro segue o padrão do app.nave: fundo neutro quase preto (escala zinc) e botões sólidos com texto branco. A cor primária tem dois tons: `--q-primary` para **preenchimentos** (botão primário), o mesmo azul do tema claro, e `--qas-primary-text` para **textos e ícones**, mais claro para manter o contraste com o fundo escuro. No tema claro os dois são a mesma cor.
 :::
 
 ### Usando os tokens
@@ -108,16 +115,16 @@ Fora de badges, os fundos pastel de tons 2 e 3 (ex.: `bg-indigo-2`, `bg-light-bl
 
 ## Badges
 
-No modo escuro o `QasBadge` converte automaticamente a cor recebida na prop `color` (ex.: `red-14`, `yellow-4`, `positive`) para uma versão escura do **mesmo matiz**: fundo escuro e texto claro da mesma cor. Assim um status amarelo continua amarelo, sem precisar de uma prop de cor para o modo escuro.
+No modo escuro o `QasBadge` converte automaticamente a cor recebida na prop `color` (ex.: `red-14`, `yellow-4`, `positive`) para uma versão escura do **mesmo matiz**, no mesmo padrão do app.nave: o fundo mistura 28% da cor com a superfície, a borda de 1px mistura 50% e o texto é um branco tingido da mesma cor. Assim um status amarelo continua amarelo, sem precisar de uma prop de cor para o modo escuro.
 
-- O texto sempre tem contraste mínimo de 4,5:1 com o fundo (WCAG AA), por isso a prop `text-color` é ignorada no modo escuro.
-- Cinzas, preto e branco usam as cores do tema (`--qas-disabled-background` e `--qas-text-strong`).
+- O texto sempre tem contraste mínimo de 7:1 com o fundo (WCAG AAA), por isso a prop `text-color` é ignorada no modo escuro.
+- Cinzas, preto e branco usam as cores do tema (`--qas-badge-neutral-background`, `--qas-badge-neutral-border` e `--qas-text-strong`).
 - Badges com `use-subtle` não mudam, já usam um fundo translúcido da cor.
 - Tons diferentes da mesma cor (ex.: `red-14` e `red-4`) ficam parecidos no modo escuro, então não diferencie status só pela intensidade da mesma cor.
 
 ## Contraste
 
-Os tokens do modo escuro seguem o WCAG AA: textos com contraste mínimo de 4,5:1 nas superfícies (página, card, dialog e linha destacada) e a linha de foco dos campos com no mínimo 3:1. Por isso a cor de erro no escuro é o `red-4` (o `red-14` ficaria em torno de 3:1).
+Os tokens do modo escuro seguem o WCAG AAA: textos com contraste mínimo de 7:1 nas superfícies (página, card, menu, dialog e linha destacada), inclusive o texto branco dos botões primário (`#0f53af`) e negativo (`#b00000`). A linha de foco dos campos tem no mínimo 3:1. Elementos desabilitados não entram na regra, como define o WCAG.
 
 Itens ativos (`q-item--active`, `q-router-link--active`) e abas ativas (`q-tab--active`) também usam o `--qas-primary-text`.
 
