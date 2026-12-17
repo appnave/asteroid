@@ -791,8 +791,10 @@ export default {
 .qas-table-generator {
   $root: &;
 
-  // Fundo de destaque (linhas destacadas, total fixo e grupos de colunas), opaco porque o total fica fixo
-  // sobre as linhas ao rolar.
+  /*
+   * Fundo de destaque (linhas destacadas, total fixo e grupos de colunas), opaco porque o total fica fixo
+   * sobre as linhas ao rolar.
+   */
   --qas-table-generator-highlight-background: var(--qas-highlight-background);
 
   .q-table {

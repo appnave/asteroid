@@ -35,8 +35,10 @@
     height: 1px;
   }
 
-  // a linha de foco usa a cor do controle, no modo escuro o primary (#0f53af) teria contraste abaixo de 3:1 com
-  // o fundo, então usa o tom de texto do primary.
+  /*
+   * a linha de foco usa a cor do controle, no modo escuro o primary (#0f53af) teria contraste abaixo de 3:1 com
+   * o fundo, então usa o tom de texto do primary.
+   */
   .body--dark & &__control {
     color: var(--qas-primary-text);
   }

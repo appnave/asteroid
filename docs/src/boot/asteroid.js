@@ -21,7 +21,9 @@ export default boot(config => {
   fontFace()
   overlayNavigation(config)
 
-  // a doc não usa a app-extension (que registra este boot quando o "useDarkMode" está ativo), então aplica aqui o
-  // tema salvo pelo usuário.
+  /*
+   * a doc não usa a app-extension (que registra este boot quando o "useDarkMode" está ativo), então aplica aqui o
+   * tema salvo pelo usuário.
+   */
   theme()
 })

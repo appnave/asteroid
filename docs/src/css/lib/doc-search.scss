@@ -11,9 +11,11 @@
   z-index: 99999 !important;
 }
 
-// Modo escuro: o DocSearch só tem tema escuro via "html[data-theme=dark]", então redefinimos as variáveis
-// no "body--dark" (classe do plugin Dark do Quasar) usando os tokens do Asteroid. O modal é inserido no body,
-// por isto herda as variáveis.
+/*
+ * Modo escuro: o DocSearch só tem tema escuro via "html[data-theme=dark]", então redefinimos as variáveis
+ * no "body--dark" (classe do plugin Dark do Quasar) usando os tokens do Asteroid. O modal é inserido no body,
+ * por isto herda as variáveis.
+ */
 .body--dark {
   --docsearch-primary-color: var(--qas-primary-text);
   --docsearch-soft-primary-color: rgba(127, 176, 245, 12%);

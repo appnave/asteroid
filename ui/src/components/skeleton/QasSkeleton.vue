@@ -136,8 +136,10 @@ const skeletonProps = computed(() => {
     position: absolute;
   }
 
-  // No escuro o Quasar usa um branco 5% transparente, e o skeleton com "useOverlay" deixava aparecer o conteúdo
-  // por baixo. O fundo fica sólido, como o cinza do tema claro.
+  /*
+   * No escuro o Quasar usa um branco 5% transparente, e o skeleton com "useOverlay" deixava aparecer o conteúdo
+   * por baixo. O fundo fica sólido, como o cinza do tema claro.
+   */
   .body--dark &.q-skeleton--dark {
     background-color: var(--qas-disabled-background);
   }

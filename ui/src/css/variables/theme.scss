@@ -1,7 +1,9 @@
 // Tokens de cor do tema (claro e escuro).
-//
-// Os componentes usam estas variáveis CSS em vez de cores fixas ($grey-*, white), assim o modo escuro
-// troca as cores só redefinindo as variáveis em "body.body--dark" (classe aplicada pelo plugin Dark do Quasar).
+/*
+ *
+ * Os componentes usam estas variáveis CSS em vez de cores fixas ($grey-*, white), assim o modo escuro
+ * troca as cores só redefinindo as variáveis em "body.body--dark" (classe aplicada pelo plugin Dark do Quasar).
+ */
 :root {
   // superfícies
   --qas-surface: #fff;
@@ -38,10 +40,12 @@
   --qas-badge-neutral-border: #{$grey-4};
 }
 
-// Modo escuro, no mesmo padrão do app.nave: fundo neutro quase preto (escala zinc), botões sólidos com texto
-// branco e textos com contraste mínimo de 7:1 (WCAG AAA). A primária segue o app.nave: azul claro com texto escuro
-// em cima ("--qas-on-primary"), visível sobre o fundo escuro. O texto primário (links, abas, itens ativos) usa outro
-// tom de azul claro.
+/*
+ * Modo escuro, no mesmo padrão do app.nave: fundo neutro quase preto (escala zinc), botões sólidos com texto
+ * branco e textos com contraste mínimo de 7:1 (WCAG AAA). A primária segue o app.nave: azul claro com texto escuro
+ * em cima ("--qas-on-primary"), visível sobre o fundo escuro. O texto primário (links, abas, itens ativos) usa outro
+ * tom de azul claro.
+ */
 body.body--dark {
   color-scheme: dark;
 

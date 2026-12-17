@@ -1,5 +1,7 @@
-// Remapeia, no modo escuro, as classes de cor do Quasar mais usadas pelos componentes e pelas aplicações
-// (text-grey-*, bg-white, text-primary...). Assim, quem usa essas classes recebe o tema escuro sem alterar código.
+/*
+ * Remapeia, no modo escuro, as classes de cor do Quasar mais usadas pelos componentes e pelas aplicações
+ * (text-grey-*, bg-white, text-primary...). Assim, quem usa essas classes recebe o tema escuro sem alterar código.
+ */
 .body--dark {
   // "text-dark" usa a "--q-dark", que no modo escuro é a cor das superfícies e deixaria o texto invisível.
   .text-black,
@@ -29,9 +31,11 @@
     color: var(--qas-primary-text) !important;
   }
 
-  // Quasar coloca texto branco sobre "bg-primary" (avatar, dia do QDate, QBtn e notify com color="primary") e o
-  // check do checkbox é branco. No escuro a primária é clara, então o conteúdo usa "--qas-on-primary".
-  // O checkbox sem "color" usa a primária por padrão, sem classe "text-*".
+  /*
+   * Quasar coloca texto branco sobre "bg-primary" (avatar, dia do QDate, QBtn e notify com color="primary") e o
+   * check do checkbox é branco. No escuro a primária é clara, então o conteúdo usa "--qas-on-primary".
+   * O checkbox sem "color" usa a primária por padrão, sem classe "text-*".
+   */
   .bg-primary.text-white,
   .q-checkbox__inner--truthy.text-primary .q-checkbox__svg,
   .q-checkbox__inner--truthy:not([class*='text-']) .q-checkbox__svg {
@@ -67,9 +71,11 @@
     background-color: var(--qas-highlight-background) !important;
   }
 
-  // Fundos pastel (tons 2 e 3) continuam claros no modo escuro, usados em badges para diferenciar status. O texto
-  // escuro sobre eles (padrão do QasBadge) não pode ser remapeado para o tom claro, senão perde o contraste.
-  // nomes entre aspas para o Sass não tratar "red", "brown"... como valores de cor.
+  /*
+   * Fundos pastel (tons 2 e 3) continuam claros no modo escuro, usados em badges para diferenciar status. O texto
+   * escuro sobre eles (padrão do QasBadge) não pode ser remapeado para o tom claro, senão perde o contraste.
+   * nomes entre aspas para o Sass não tratar "red", "brown"... como valores de cor.
+   */
   $pastel-colors: 'red', 'pink', 'purple', 'deep-purple', 'indigo', 'blue', 'light-blue', 'cyan', 'teal', 'green',
     'light-green', 'lime', 'yellow', 'amber', 'orange', 'deep-orange', 'brown', 'blue-grey';
 
@@ -87,8 +93,10 @@
     }
   }
 
-  // Quasar aplica "q-dark" nos componentes (q-card, q-menu, q-table...) com a cor de texto branca, aqui
-  // mantemos a hierarquia de textos do Asteroid.
+  /*
+   * Quasar aplica "q-dark" nos componentes (q-card, q-menu, q-table...) com a cor de texto branca, aqui
+   * mantemos a hierarquia de textos do Asteroid.
+   */
   .q-dark {
     color: var(--qas-text);
   }

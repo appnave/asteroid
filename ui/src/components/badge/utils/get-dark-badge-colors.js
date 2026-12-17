@@ -13,8 +13,10 @@ const NEUTRAL_COLORS = {
   color: 'var(--qas-text-strong)'
 }
 
-// cinza neutro com o mesmo brilho da superfície do modo escuro (--qas-surface: #18181b). É neutro, sem o toque
-// azulado da superfície, para a mistura não desviar o matiz da cor. Branco é a base do texto.
+/*
+ * cinza neutro com o mesmo brilho da superfície do modo escuro (--qas-surface: #18181b). É neutro, sem o toque
+ * azulado da superfície, para a mistura não desviar o matiz da cor. Branco é a base do texto.
+ */
 const SURFACE_COLOR = { r: 24, g: 24, b: 24 }
 const WHITE_COLOR = { r: 255, g: 255, b: 255 }
 
@@ -26,8 +28,10 @@ const TEXT_WEIGHT = 0.3
 // contraste mínimo do texto (WCAG AAA para texto normal).
 const MIN_CONTRAST = 7
 
-// cores já convertidas. O "getPaletteColor" lê a cor do DOM e força o navegador a recalcular o estilo da
-// página, então cada cor é calculada uma única vez.
+/*
+ * cores já convertidas. O "getPaletteColor" lê a cor do DOM e força o navegador a recalcular o estilo da
+ * página, então cada cor é calculada uma única vez.
+ */
 const cache = new Map()
 
 /**

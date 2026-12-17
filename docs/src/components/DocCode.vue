@@ -79,8 +79,10 @@ export default {
   }
 }
 
-// Modo escuro: o tema "github.css" do highlight.js é claro, aqui aplicamos a paleta do "github-dark.css" só
-// dentro do "body--dark", sem precisar carregar os dois temas inteiros.
+/*
+ * Modo escuro: o tema "github.css" do highlight.js é claro, aqui aplicamos a paleta do "github-dark.css" só
+ * dentro do "body--dark", sem precisar carregar os dois temas inteiros.
+ */
 .body--dark .doc-code {
   background-color: var(--qas-background-color);
 

@@ -17,9 +17,11 @@
   color: $brand-primary;
 }
 
-// Modo escuro
-// A doc usa os tokens do Asteroid ("--qas-*", ver "ui/src/css/variables/theme.scss"), que são redefinidos no
-// "body--dark" (classe do plugin Dark do Quasar). Aqui ficam só os ajustes globais específicos da doc.
+/*
+ * Modo escuro
+ * A doc usa os tokens do Asteroid ("--qas-*", ver "ui/src/css/variables/theme.scss"), que são redefinidos no
+ * "body--dark" (classe do plugin Dark do Quasar). Aqui ficam só os ajustes globais específicos da doc.
+ */
 .body--dark {
   // a cor da marca da doc é fixa ($brand-primary), no escuro usa o par preenchimento/texto da primária.
   .bg-brand-primary {
@@ -58,8 +60,10 @@
   }
 }
 
-// Os logotipos da doc são azul escuro sobre fundo transparente. No modo escuro invertemos a luminosidade e
-// giramos o matiz em 180° para voltar ao azul, resultando em um azul claro legível no fundo escuro.
+/*
+ * Os logotipos da doc são azul escuro sobre fundo transparente. No modo escuro invertemos a luminosidade e
+ * giramos o matiz em 180° para voltar ao azul, resultando em um azul claro legível no fundo escuro.
+ */
 .body--dark .doc-logo {
   filter: invert(1) hue-rotate(180deg);
 }
