@@ -193,6 +193,11 @@ export default {
     .body--dark & {
       background: var(--qas-surface);
       color: var(--qas-text);
+
+      // contador da aba: a primária é clara no modo escuro, então o texto usa a cor de conteúdo sobre ela.
+      .q-badge {
+        color: var(--qas-on-primary);
+      }
     }
   }
 

@@ -18,7 +18,7 @@
  */
 .body--dark {
   --docsearch-primary-color: var(--qas-primary-text);
-  --docsearch-soft-primary-color: rgba(127, 176, 245, 12%);
+  --docsearch-soft-primary-color: color-mix(in srgb, var(--qas-primary-text) 12%, transparent);
   --docsearch-text-color: var(--qas-text-strong);
   --docsearch-secondary-text-color: var(--qas-text);
   --docsearch-muted-color: var(--qas-text-muted);
@@ -28,7 +28,7 @@
   --docsearch-focus-color: var(--qas-primary-text);
   --docsearch-icon-color: var(--qas-text);
   --docsearch-logo-color: var(--qas-text-strong);
-  --docsearch-container-background: rgba(5, 8, 13, 80%);
+  --docsearch-container-background: color-mix(in srgb, var(--qas-background-color) 80%, transparent);
   --docsearch-modal-background: var(--qas-surface);
   --docsearch-modal-shadow: inset 1px 1px 0 0 var(--qas-border-grey), 0 3px 8px 0 rgba(0, 0, 0, 60%);
   --docsearch-searchbox-background: var(--qas-surface-raised);
@@ -36,7 +36,7 @@
   --docsearch-search-button-background: var(--qas-surface-raised);
   --docsearch-search-button-text-color: var(--qas-text);
   --docsearch-hit-color: var(--qas-text);
-  --docsearch-hit-highlight-color: rgba(127, 176, 245, 12%);
+  --docsearch-hit-highlight-color: color-mix(in srgb, var(--qas-primary-text) 12%, transparent);
   --docsearch-hit-shadow: none;
   --docsearch-hit-background: var(--qas-surface-raised);
   --docsearch-key-background: var(--qas-border-grey);

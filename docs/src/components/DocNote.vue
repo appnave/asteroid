@@ -93,23 +93,23 @@ export default {
   }
 
   .body--dark &--danger {
-    background-color: rgba($negative, 0.12);
-    border-color: rgba($negative, 0.5);
+    background-color: color-mix(in srgb, var(--q-negative) 12%, transparent);
+    border-color: color-mix(in srgb, var(--q-negative) 50%, transparent);
   }
 
   .body--dark &--info {
-    background-color: rgba($primary, 0.18);
-    border-color: rgba($primary, 0.7);
+    background-color: color-mix(in srgb, var(--q-primary) 18%, transparent);
+    border-color: color-mix(in srgb, var(--q-primary) 70%, transparent);
   }
 
   .body--dark &--tip {
-    background-color: rgba($positive, 0.12);
-    border-color: rgba($positive, 0.5);
+    background-color: color-mix(in srgb, var(--q-positive) 12%, transparent);
+    border-color: color-mix(in srgb, var(--q-positive) 50%, transparent);
   }
 
   .body--dark &--warning {
-    background-color: rgba($warning, 0.12);
-    border-color: rgba($warning, 0.5);
+    background-color: color-mix(in srgb, var(--q-warning) 12%, transparent);
+    border-color: color-mix(in srgb, var(--q-warning) 50%, transparent);
   }
 
   > p,
