@@ -38,6 +38,9 @@
   // badges de cor neutra (cinza, preto e branco) no modo escuro
   --qas-badge-neutral-background: #{$grey-4};
   --qas-badge-neutral-border: #{$grey-4};
+  --qas-badge-neutral-strong-background: #{$grey-10}; // cinzas escuros (grey-6 a grey-10 e preto)
+  --qas-badge-neutral-strong-border: #{$grey-10};
+  --qas-badge-neutral-strong-text: #fff;
 }
 
 /*
@@ -82,4 +85,7 @@ body.body--dark {
   --qas-magic-ai-hover: #bfaae0;
   --qas-badge-neutral-background: #3f3f46;
   --qas-badge-neutral-border: #52525b;
+  --qas-badge-neutral-strong-background: #d4d4d8;
+  --qas-badge-neutral-strong-border: #d4d4d8;
+  --qas-badge-neutral-strong-text: #09090b;
 }

@@ -40,16 +40,46 @@ describe('getDarkBadgeColors', () => {
     expect(Math.abs(getHue(textColor) - hue)).toBeLessThan(6)
   })
 
-  it('usa as cores do tema para cinzas, preto e branco', () => {
+  it('usa o cinza neutro do tema para cinzas claros e branco', () => {
     const neutralColors = {
       backgroundColor: 'var(--qas-badge-neutral-background)',
       boxShadow: 'inset 0 0 0 1px var(--qas-badge-neutral-border)',
       color: 'var(--qas-text-strong)'
     }
 
-    expect(getDarkBadgeColors('grey-10')).toEqual(neutralColors)
-    expect(getDarkBadgeColors('black')).toEqual(neutralColors)
+    expect(getDarkBadgeColors('grey-4')).toEqual(neutralColors)
+    expect(getDarkBadgeColors('white')).toEqual(neutralColors)
     expect(getDarkBadgeColors('#9e9e9e')).toEqual(neutralColors)
+  })
+
+  it('usa o cinza claro com texto escuro para cinzas escuros e preto', () => {
+    const strongNeutralColors = {
+      backgroundColor: 'var(--qas-badge-neutral-strong-background)',
+      boxShadow: 'inset 0 0 0 1px var(--qas-badge-neutral-strong-border)',
+      color: 'var(--qas-badge-neutral-strong-text)'
+    }
+
+    expect(getDarkBadgeColors('grey-10')).toEqual(strongNeutralColors)
+    expect(getDarkBadgeColors('grey-6')).toEqual(strongNeutralColors)
+    expect(getDarkBadgeColors('black')).toEqual(strongNeutralColors)
+    expect(getDarkBadgeColors('#424242')).toEqual(strongNeutralColors)
+  })
+
+  it('mantém cor nas cores claras da paleta, sem virar cinza', () => {
+    // indigo-1 e cyan-1, que antes ficavam com a saturação abaixo de 10% no fundo escuro.
+    for (const color of ['#e8eaf6', '#e0f7fa']) {
+      const { r, g, b } = textToRgb(getDarkBadgeColors(color).backgroundColor)
+
+      expect(Math.max(r, g, b) - Math.min(r, g, b)).toBeGreaterThan(14)
+    }
+  })
+
+  it('diferencia tons fortes e claros da mesma cor', () => {
+    // red-2 (claro) e red-14 (forte)
+    const light = textToRgb(getDarkBadgeColors('#ffcdd2').backgroundColor)
+    const strong = textToRgb(getDarkBadgeColors('#d50000').backgroundColor)
+
+    expect(light).not.toEqual(strong)
   })
 
   it('calcula cada cor uma única vez', () => {

@@ -3,8 +3,14 @@ import { colors } from 'quasar'
 // consts
 const { getPaletteColor, luminosity, textToRgb, rgbToHex } = colors
 
-// cores neutras (cinzas, preto e branco) usam as cores do tema escuro.
+/*
+ * Cinzas, preto e branco não têm matiz para manter e usam as cores neutras do tema. Os tons claros (grey-1 a
+ * grey-5 e branco) viram um cinza escuro, e os tons escuros (grey-6 a grey-10 e preto) viram um cinza claro com
+ * texto escuro, para "Vendido" (grey-10) e "Cancelado" (grey-4), por exemplo, continuarem diferentes.
+ */
 const NEUTRAL_COLOR_PREFIXES = ['grey', 'black', 'white', 'dark']
+const STRONG_NEUTRAL_NAMES = ['black', 'dark']
+const STRONG_NEUTRAL_MIN_STEP = 6
 const NEUTRAL_SATURATION = 0.12
 
 const NEUTRAL_COLORS = {
@@ -13,17 +19,27 @@ const NEUTRAL_COLORS = {
   color: 'var(--qas-text-strong)'
 }
 
-/*
- * cinza neutro com o mesmo brilho da superfície do modo escuro (--qas-surface: #18181b). É neutro, sem o toque
- * azulado da superfície, para a mistura não desviar o matiz da cor. Branco é a base do texto.
- */
-const SURFACE_COLOR = { r: 24, g: 24, b: 24 }
-const WHITE_COLOR = { r: 255, g: 255, b: 255 }
+const STRONG_NEUTRAL_COLORS = {
+  backgroundColor: 'var(--qas-badge-neutral-strong-background)',
+  boxShadow: 'inset 0 0 0 1px var(--qas-badge-neutral-strong-border)',
+  color: 'var(--qas-badge-neutral-strong-text)'
+}
 
-// quanto da cor original entra no fundo, na borda e no texto.
-const BACKGROUND_WEIGHT = 0.28
-const BORDER_WEIGHT = 0.5
-const TEXT_WEIGHT = 0.3
+/*
+ * Tom da família usado como referência de saturação. As cores claras da paleta (ex.: indigo-1) têm pouca
+ * saturação e ficariam cinza ao escurecer, então a saturação vem do tom médio da família.
+ */
+const FAMILY_REFERENCE_STEP = 6
+
+// claridade do fundo e da borda no modo escuro.
+const BACKGROUND_LIGHTNESS = 0.2
+const BACKGROUND_LIGHTNESS_RANGE = 0.04
+const BORDER_LIGHTNESS = 0.34
+
+// claridade inicial do texto, que aumenta até atingir o contraste mínimo.
+const TEXT_LIGHTNESS = 0.82
+const TEXT_LIGHTNESS_STEP = 0.02
+const MAX_TEXT_LIGHTNESS = 0.98
 
 // contraste mínimo do texto (WCAG AAA para texto normal).
 const MIN_CONTRAST = 7
@@ -35,15 +51,19 @@ const MIN_CONTRAST = 7
 const cache = new Map()
 
 /**
- * Converte uma cor do badge para a versão do modo escuro, no mesmo padrão do app.nave: o fundo mistura 28% da
- * cor com a superfície, a borda mistura 50% e o texto é um branco tingido da mesma cor, com contraste mínimo
- * de 7:1 (WCAG AAA). Assim um badge amarelo continua amarelo no modo escuro, sem fundo pastel claro.
+ * Converte uma cor do badge para a versão do modo escuro, mantendo o matiz da cor informada:
+ * - o fundo e a borda são tons escuros da mesma cor, com a saturação da família (ex.: "indigo-1" usa a saturação
+ *   do "indigo-6"), para as cores claras da paleta não virarem cinza;
+ * - quanto mais forte a cor no tema claro, mais saturado o fundo, assim "red-2" e "red-14" continuam diferentes;
+ * - o texto é um tom claro da mesma cor, com contraste mínimo de 7:1 (WCAG AAA).
+ *
+ * O "textColor" do badge não é usado no modo escuro, porque foi escolhido para o fundo do tema claro.
  *
  * @param {string} color - cor do badge, da paleta do Quasar (ex.: "red-14", "positive") ou hexadecimal.
  * @returns {{ backgroundColor: string, boxShadow: string, color: string }}
  *
  * @example
- * getDarkBadgeColors('red-14') // { backgroundColor: '#4d1111', boxShadow: 'inset 0 0 0 1px #770c0c', color: '#f2b3b3' }
+ * getDarkBadgeColors('indigo-1') // { backgroundColor: '#333648', boxShadow: 'inset 0 0 0 1px #464b67', color: '#c4cae8' }
  */
 export default function getDarkBadgeColors (color) {
   if (!cache.has(color)) {
@@ -59,28 +79,67 @@ export default function getDarkBadgeColors (color) {
  * @returns {{ backgroundColor: string, boxShadow: string, color: string }}
  */
 function convertColor (color) {
-  if (hasNeutralName(color)) return NEUTRAL_COLORS
+  if (hasNeutralName(color)) return getNeutralColors(color)
 
-  const rgb = textToRgb(color.startsWith('#') ? color : getPaletteColor(color))
+  const rgb = textToRgb(getHex(color))
+  const [hue, saturation, lightness] = rgbToHsl(rgb)
 
-  if (getSaturation(rgb) < NEUTRAL_SATURATION) return NEUTRAL_COLORS
+  if (saturation < NEUTRAL_SATURATION) {
+    return lightness < 0.5 ? STRONG_NEUTRAL_COLORS : NEUTRAL_COLORS
+  }
 
-  const backgroundColor = rgbToHex(mix(rgb, SURFACE_COLOR, BACKGROUND_WEIGHT))
+  const familySaturation = getFamilySaturation(color) ?? saturation
 
-  let textWeight = TEXT_WEIGHT
-  let textColor = rgbToHex(mix(rgb, WHITE_COLOR, textWeight))
+  // 0 para as cores mais claras da paleta (ex.: "red-1") e 1 para as mais fortes (ex.: "red-8").
+  const strength = Math.min(Math.max((0.92 - lightness) / 0.45, 0), 1)
+
+  const background = hslToRgb([
+    hue,
+    familySaturation * (0.35 + 0.25 * strength),
+    BACKGROUND_LIGHTNESS + BACKGROUND_LIGHTNESS_RANGE * (1 - strength)
+  ])
+
+  const border = hslToRgb([hue, familySaturation * (0.4 + 0.3 * strength), BORDER_LIGHTNESS])
+
+  const backgroundColor = rgbToHex(background)
+  const textSaturation = Math.min(familySaturation * 0.9, 1)
+
+  let textLightness = TEXT_LIGHTNESS
+  let textColor = rgbToHex(hslToRgb([hue, textSaturation, textLightness]))
 
   // aproxima o texto do branco até atingir o contraste mínimo.
-  while (getContrast(textColor, backgroundColor) < MIN_CONTRAST && textWeight > 0) {
-    textWeight = Math.max(textWeight - 0.05, 0)
-    textColor = rgbToHex(mix(rgb, WHITE_COLOR, textWeight))
+  while (getContrast(textColor, backgroundColor) < MIN_CONTRAST && textLightness < MAX_TEXT_LIGHTNESS) {
+    textLightness = Math.min(textLightness + TEXT_LIGHTNESS_STEP, MAX_TEXT_LIGHTNESS)
+    textColor = rgbToHex(hslToRgb([hue, textSaturation, textLightness]))
   }
 
   return {
     backgroundColor,
-    boxShadow: `inset 0 0 0 1px ${rgbToHex(mix(rgb, SURFACE_COLOR, BORDER_WEIGHT))}`,
+    boxShadow: `inset 0 0 0 1px ${rgbToHex(border)}`,
     color: textColor
   }
+}
+
+/**
+ * @param {string} color
+ */
+function getHex (color) {
+  return color.startsWith('#') ? color : getPaletteColor(color)
+}
+
+/**
+ * Saturação do tom de referência da família da cor (ex.: "indigo-6" para "indigo-1"). Cores sem número, como
+ * "primary" e as hexadecimais, não têm família.
+ *
+ * @param {string} color
+ * @returns {number|undefined}
+ */
+function getFamilySaturation (color) {
+  const [, family] = color.match(/^([a-z-]+)-\d+$/) || []
+
+  if (!family) return
+
+  return rgbToHsl(textToRgb(getPaletteColor(`${family}-${FAMILY_REFERENCE_STEP}`)))[1]
 }
 
 /**
@@ -91,6 +150,16 @@ function convertColor (color) {
  */
 function hasNeutralName (color) {
   return NEUTRAL_COLOR_PREFIXES.some(prefix => color.startsWith(prefix))
+}
+
+/**
+ * @param {string} color
+ */
+function getNeutralColors (color) {
+  const [, step] = color.match(/^grey-(\d+)$/) || []
+  const isStrong = STRONG_NEUTRAL_NAMES.includes(color) || Number(step) >= STRONG_NEUTRAL_MIN_STEP
+
+  return isStrong ? STRONG_NEUTRAL_COLORS : NEUTRAL_COLORS
 }
 
 /**
@@ -106,33 +175,48 @@ function getContrast (colorA, colorB) {
 }
 
 /**
- * Mistura duas cores RGB.
+ * Converte RGB (0 a 255) para HSL, com matiz, saturação e claridade de 0 a 1.
  *
- * @param {{ r: number, g: number, b: number }} color
- * @param {{ r: number, g: number, b: number }} base
- * @param {number} weight - quanto de "color" entra na mistura, de 0 a 1.
+ * @param {{ r: number, g: number, b: number }} rgb
+ * @returns {[number, number, number]}
  */
-function mix (color, base, weight) {
-  const getChannel = channel => Math.round(color[channel] * weight + base[channel] * (1 - weight))
+function rgbToHsl ({ r, g, b }) {
+  const [red, green, blue] = [r / 255, g / 255, b / 255]
+  const max = Math.max(red, green, blue)
+  const min = Math.min(red, green, blue)
+  const lightness = (max + min) / 2
 
-  return {
-    r: getChannel('r'),
-    g: getChannel('g'),
-    b: getChannel('b')
-  }
+  if (max === min) return [0, 0, lightness]
+
+  const delta = max - min
+  const saturation = lightness > 0.5 ? delta / (2 - max - min) : delta / (max + min)
+
+  let hue = (red - green) / delta + 4
+
+  if (max === red) hue = (green - blue) / delta + (green < blue ? 6 : 0)
+  if (max === green) hue = (blue - red) / delta + 2
+
+  return [hue / 6, saturation, lightness]
 }
 
 /**
- * Saturação da cor em HSL, de 0 a 1.
+ * Converte HSL (valores de 0 a 1) para RGB (0 a 255).
  *
- * @param {{ r: number, g: number, b: number }} rgb
+ * @param {[number, number, number]} hsl
+ * @returns {{ r: number, g: number, b: number }}
  */
-function getSaturation ({ r, g, b }) {
-  const max = Math.max(r, g, b) / 255
-  const min = Math.min(r, g, b) / 255
-  const lightness = (max + min) / 2
+function hslToRgb ([hue, saturation, lightness]) {
+  const amount = saturation * Math.min(lightness, 1 - lightness)
 
-  if (max === min) return 0
+  function getChannel (offset) {
+    const position = (offset + hue * 12) % 12
 
-  return lightness > 0.5 ? (max - min) / (2 - max - min) : (max - min) / (max + min)
+    return Math.round(255 * (lightness - amount * Math.max(-1, Math.min(position - 3, 9 - position, 1))))
+  }
+
+  return {
+    r: getChannel(0),
+    g: getChannel(8),
+    b: getChannel(4)
+  }
 }

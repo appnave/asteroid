@@ -61,6 +61,9 @@ Os tokens ficam em `ui/src/css/variables/theme.scss`. Os valores claros ficam no
 | `--qas-magic-ai-hover` | Hover de botões e itens de magic AI | `#673ab7` (`deep-purple-6`) | `#bfaae0` |
 | `--qas-badge-neutral-background` | Fundo de badges cinza, preto e branco | `#e0e0e0` (`$grey-4`) | `#3f3f46` |
 | `--qas-badge-neutral-border` | Borda de badges cinza, preto e branco | `#e0e0e0` (`$grey-4`) | `#52525b` |
+| `--qas-badge-neutral-strong-background` | Fundo de badges cinza escuro e preto | `#212121` (`$grey-10`) | `#d4d4d8` |
+| `--qas-badge-neutral-strong-border` | Borda de badges cinza escuro e preto | `#212121` (`$grey-10`) | `#d4d4d8` |
+| `--qas-badge-neutral-strong-text` | Texto de badges cinza escuro e preto | `#fff` | `#09090b` |
 
 No tema escuro também são redefinidas variáveis do Quasar:
 
@@ -116,10 +119,10 @@ Fora de badges, os fundos pastel de tons 2 e 3 (ex.: `bg-indigo-2`, `bg-light-bl
 
 ## Badges
 
-No modo escuro o `QasBadge` converte automaticamente a cor recebida na prop `color` (ex.: `red-14`, `yellow-4`, `positive`) para uma versão escura do **mesmo matiz**, no mesmo padrão do app.nave: o fundo mistura 28% da cor com a superfície, a borda de 1px mistura 50% e o texto é um branco tingido da mesma cor. Assim um status amarelo continua amarelo, sem precisar de uma prop de cor para o modo escuro.
+No modo escuro o `QasBadge` converte automaticamente a cor recebida na prop `color` (ex.: `red-14`, `yellow-4`, `positive`) para uma versão escura do **mesmo matiz**, com fundo e borda escuros da mesma cor e texto em um tom claro dela, com contraste mínimo de 7:1. A saturação vem da família da cor (`indigo-1` usa a do `indigo-6`), para as cores claras da paleta não virarem cinza, e o fundo fica mais saturado quanto mais forte a cor, para tons da mesma família (`red-2` e `red-14`) continuarem diferentes. Assim um status amarelo continua amarelo, sem precisar de uma prop de cor para o modo escuro.
 
 - O texto sempre tem contraste mínimo de 7:1 com o fundo (WCAG AAA), por isso a prop `text-color` é ignorada no modo escuro.
-- Cinzas, preto e branco usam as cores do tema (`--qas-badge-neutral-background`, `--qas-badge-neutral-border` e `--qas-text-strong`).
+- Cinzas claros (`grey-1` a `grey-5`) e branco usam o cinza escuro neutro (`--qas-badge-neutral-background`, `--qas-badge-neutral-border` e `--qas-text-strong`). Cinzas escuros (`grey-6` a `grey-10`) e preto usam o cinza claro com texto escuro (`--qas-badge-neutral-strong-*`), para continuarem diferentes dos cinzas claros, como "Vendido" (`grey-10`) e "Cancelado" (`grey-4`).
 - Badges com `use-subtle` não mudam, já usam um fundo translúcido da cor.
 - Tons diferentes da mesma cor (ex.: `red-14` e `red-4`) ficam parecidos no modo escuro, então não diferencie status só pela intensidade da mesma cor.
 
@@ -143,7 +146,7 @@ Itens ativos (`q-item--active`, `q-router-link--active`) e abas ativas (`q-tab--
   background-color: $light-blue-1;
 
   .body--dark & {
-    background-color: rgba(127, 176, 245, 8%);
+    background-color: color-mix(in srgb, var(--qas-primary-text) 8%, transparent);
   }
 }
 ```
