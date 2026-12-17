@@ -185,7 +185,7 @@ onBeforeUnmount(() => {
     }
 
     .body--dark & {
-      --qas-grabbable-fade-color: rgba(13, 18, 28, 70%);
+      --qas-grabbable-fade-color: color-mix(in srgb, var(--qas-background-color) 70%, transparent);
     }
   }
 }
