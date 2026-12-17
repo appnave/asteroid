@@ -420,7 +420,9 @@ export default {
     },
 
     isDark: {
-      handler: 'setThemeColors',
+      handler () {
+        this.setThemeColors()
+      },
       immediate: true
     },
 

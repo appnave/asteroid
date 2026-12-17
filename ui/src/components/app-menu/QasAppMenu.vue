@@ -266,6 +266,7 @@ const normalizedItems = computed(() => {
 
 const behavior = computed(() => screen.untilLarge ? 'mobile' : 'desktop')
 const drawerWidth = computed(() => screen.untilLarge ? 320 : 280)
+
 /**
  * No modo escuro usa o logotipo para fundo escuro quando informado, senão mantém o logotipo padrão.
  */
