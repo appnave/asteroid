@@ -45,7 +45,7 @@ import {
 import { Bar as BarChart, Doughnut as DoughnutChart, Line as LineChart } from 'vue-chartjs'
 
 // Configurações padrões
-import { charts, colors as defaultColors, font } from './config'
+import { charts, colors as defaultColors, DARK_LINE_COLOR_WEIGHT, font, getSoftColor } from './config'
 
 // Plugins
 import zoomPlugin from 'chartjs-plugin-zoom'
@@ -191,7 +191,7 @@ export default {
 
       const [dataset] = this.data
       const labels = this.getXAxisData(dataset.data.map(item => item.x))
-      const colors = this.colorsList.length ? this.colorsList : defaultColors
+      const colors = this.normalizedColors
 
       const datasets = this.data.map(({ label, data }, index) => {
         const backgroundColor = this.isDoughnut ? colors : colors.at(index)
@@ -349,6 +349,20 @@ export default {
 
     isLine () {
       return this.type === 'line'
+    },
+
+    /**
+     * No modo escuro as cores ficam mais suaves, misturadas com o fundo do conteúdo (ver "getSoftColor"). Vale
+     * também para a prop "colors-list".
+     */
+    normalizedColors () {
+      const colors = this.colorsList.length ? this.colorsList : defaultColors
+
+      if (!this.isDark || !this.themeColors.surface) return colors
+
+      const weight = this.isLine ? DARK_LINE_COLOR_WEIGHT : undefined
+
+      return colors.map(color => getSoftColor(color, this.themeColors.surface, weight))
     },
 
     showChart () {
