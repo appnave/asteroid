@@ -245,7 +245,7 @@ function getModelValue (index) {
       .q-checkbox__label,
       .q-checkbox__bg,
       .q-checkbox__inner {
-        color: var(--qas-text-muted);
+        color: var(--qas-text-subtle);
       }
     }
   }

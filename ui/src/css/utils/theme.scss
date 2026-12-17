@@ -18,7 +18,7 @@
 
   .text-grey-6,
   .text-grey-5 {
-    color: var(--qas-text-muted) !important;
+    color: var(--qas-text-subtle) !important;
   }
 
   .text-primary {
@@ -51,24 +51,24 @@
   }
 
   .bg-white {
-    background-color: var(--qas-surface) !important;
+    background-color: var(--qas-content-background-color) !important;
   }
 
   .bg-grey-1,
   .bg-grey-2,
   .bg-grey-3 {
-    background-color: var(--qas-surface-raised) !important;
+    background-color: var(--qas-content-elevated-background-color) !important;
   }
 
   .bg-grey-4 {
-    background-color: var(--qas-disabled-background) !important;
+    background-color: var(--qas-disabled-background-color) !important;
   }
 
   // Fundos pastel claros usados como destaque: no escuro viram um azul escuro para manter o texto legível.
   .bg-light-blue-1,
   .bg-indigo-1,
   .bg-blue-1 {
-    background-color: var(--qas-highlight-background) !important;
+    background-color: var(--qas-highlight-background-color) !important;
   }
 
   /*
@@ -103,7 +103,7 @@
 
   // O indicador do "puxar para atualizar" (QPullToRefresh) tem fundo branco fixo no Quasar.
   .q-pull-to-refresh__puller {
-    background-color: var(--qas-surface-raised);
+    background-color: var(--qas-content-elevated-background-color);
     box-shadow: 0 0 0 1px var(--qas-border-grey);
   }
 

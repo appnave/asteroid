@@ -426,7 +426,7 @@ function useDynamicComponents () {
 
   // dialog fica acima da página, então usa a superfície elevada (no modo escuro é mais clara que a "bg-white")
   &__container {
-    background-color: var(--qas-surface-raised);
+    background-color: var(--qas-content-elevated-background-color);
   }
 
   // tamanho mínimo dos botões de ação (primário e secundário)

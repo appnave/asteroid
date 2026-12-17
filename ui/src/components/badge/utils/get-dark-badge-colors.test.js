@@ -42,7 +42,7 @@ describe('getDarkBadgeColors', () => {
 
   it('usa o cinza neutro do tema para cinzas claros e branco', () => {
     const neutralColors = {
-      backgroundColor: 'var(--qas-badge-neutral-background)',
+      backgroundColor: 'var(--qas-badge-neutral-background-color)',
       boxShadow: 'inset 0 0 0 1px var(--qas-badge-neutral-border)',
       color: 'var(--qas-text-strong)'
     }
@@ -54,7 +54,7 @@ describe('getDarkBadgeColors', () => {
 
   it('usa o cinza claro com texto escuro para cinzas escuros e preto', () => {
     const strongNeutralColors = {
-      backgroundColor: 'var(--qas-badge-neutral-strong-background)',
+      backgroundColor: 'var(--qas-badge-neutral-strong-background-color)',
       boxShadow: 'inset 0 0 0 1px var(--qas-badge-neutral-strong-border)',
       color: 'var(--qas-badge-neutral-strong-text)'
     }

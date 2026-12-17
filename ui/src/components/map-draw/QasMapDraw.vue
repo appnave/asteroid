@@ -499,7 +499,7 @@ function setupMap () {
 <style lang="scss">
 .qas-map-draw {
   width: 100%;
-  background-color: var(--qas-disabled-background);
+  background-color: var(--qas-disabled-background-color);
   position: relative;
 
   &.leaflet-container {
@@ -516,12 +516,12 @@ function setupMap () {
 
   .leaflet-control {
     border: none !important;
-    background: var(--qas-surface-raised);
+    background: var(--qas-content-elevated-background-color);
   }
 
   // O CSS do Leaflet fixa os botões dos controles (zoom e desenho) em branco e preto, no escuro seguem o tema.
   .body--dark & .leaflet-bar a {
-    background-color: var(--qas-surface-raised);
+    background-color: var(--qas-content-elevated-background-color);
     border-color: var(--qas-border-grey);
     color: var(--qas-text-strong);
 
@@ -531,8 +531,8 @@ function setupMap () {
     }
 
     &.leaflet-disabled {
-      background-color: var(--qas-surface-raised);
-      color: var(--qas-text-muted);
+      background-color: var(--qas-content-elevated-background-color);
+      color: var(--qas-text-subtle);
     }
   }
 

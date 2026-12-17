@@ -141,12 +141,12 @@ const skeletonProps = computed(() => {
    * por baixo. O fundo fica sólido, como o cinza do tema claro.
    */
   .body--dark &.q-skeleton--dark {
-    background-color: var(--qas-disabled-background);
+    background-color: var(--qas-disabled-background-color);
   }
 
   // O "blue-grey-4" do contraste fica claro demais no escuro, um tom acima do skeleton mantém o destaque.
   .body--dark &.bg-blue-grey-4 {
-    background-color: var(--qas-badge-neutral-background) !important;
+    background-color: var(--qas-badge-neutral-background-color) !important;
   }
 }
 </style>

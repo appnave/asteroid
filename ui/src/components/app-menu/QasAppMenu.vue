@@ -533,7 +533,7 @@ function useChatMenu () {
   }
 
   &__bottom-list-item:hover &__bottom-list-item-section {
-    color: var(--qas-primary-contrast) !important;
+    color: var(--qas-primary-text-hover) !important;
   }
 
   &__bottom-list-item-section {

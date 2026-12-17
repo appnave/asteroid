@@ -10,7 +10,7 @@
   &--readonly {
     .q-field__inner .q-field__control:hover::before,
     &.q-field--standard .q-field__control:before {
-      border-color: var(--qas-text-muted) !important;
+      border-color: var(--qas-text-subtle) !important;
     }
   }
 
@@ -23,7 +23,7 @@
     .q-field__label,
     .q-field__append,
     .q-field__prepend {
-      color: var(--qas-text-muted) !important;
+      color: var(--qas-text-subtle) !important;
     }
   }
 
@@ -108,7 +108,7 @@
     color: var(--qas-text-strong);
 
     &::placeholder {
-      color: var(--qas-text-muted);
+      color: var(--qas-text-subtle);
     }
   }
 
@@ -160,7 +160,7 @@
   }
 
   &--outlined .q-field__control {
-    background-color: var(--qas-surface);
+    background-color: var(--qas-content-background-color);
     border-radius: $generic-border-radius;
   }
 

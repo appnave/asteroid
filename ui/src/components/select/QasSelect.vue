@@ -556,7 +556,7 @@ export default {
       pointer-events: none;
 
       .q-item {
-        color: var(--qas-text-muted);
+        color: var(--qas-text-subtle);
       }
     }
   }

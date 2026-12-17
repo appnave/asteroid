@@ -57,7 +57,7 @@ export default {
   // botão preto some no fundo escuro, no modo escuro ele inverte para o tom claro de texto.
   .body--dark &__github-btn {
     background-color: var(--qas-text-strong) !important;
-    color: var(--qas-surface) !important;
+    color: var(--qas-content-background-color) !important;
   }
 }
 </style>

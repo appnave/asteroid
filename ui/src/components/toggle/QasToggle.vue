@@ -70,11 +70,11 @@ const toggleAttrs = computed(() => {
 
       .q-toggle__inner,
       .q-toggle__label {
-        color: var(--qas-text-muted);
+        color: var(--qas-text-subtle);
       }
 
       .q-toggle__thumb::after {
-        background-color: var(--qas-text-muted);
+        background-color: var(--qas-text-subtle);
       }
     }
   }

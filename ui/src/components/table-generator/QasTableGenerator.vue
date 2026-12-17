@@ -795,7 +795,7 @@ export default {
    * Fundo de destaque (linhas destacadas, total fixo e grupos de colunas), opaco porque o total fica fixo
    * sobre as linhas ao rolar.
    */
-  --qas-table-generator-highlight-background: var(--qas-highlight-background);
+  --qas-table-generator-highlight-background: var(--qas-highlight-background-color);
 
   .q-table {
     thead tr {
@@ -866,7 +866,7 @@ export default {
     }
 
     tr:hover td::before {
-      background-color: var(--qas-hover-background);
+      background-color: var(--qas-hover-background-color);
     }
 
     &__middle {
@@ -898,7 +898,7 @@ export default {
     }
 
     thead tr:hover {
-      background-color: var(--qas-surface) !important;
+      background-color: var(--qas-content-background-color) !important;
     }
   }
 
@@ -942,7 +942,7 @@ export default {
 
       &:first-child {
         th {
-          background-color: var(--qas-surface);
+          background-color: var(--qas-content-background-color);
           top: 0;
         }
       }

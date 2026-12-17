@@ -21,14 +21,14 @@ const GRADIENT_LEVELS = {
  *
  * @param {object} config
  * @param {object} config.styles
- * @param {string} config.styles.color - cor CSS (RGB|HEX|RGBA ou variável CSS). Default: "var(--qas-surface)"
+ * @param {string} config.styles.color - cor CSS (RGB|HEX|RGBA ou variável CSS). Default: "var(--qas-content-background-color)"
  * @param {string} config.styles.size - tamanho do gradient (mudar somente quando for necessário)
  * @param {1|2|3} config.styles.gradientLevel - nível de intensidade do gradiente (1: suave, 2: médio, 3: forte). Default: 3
  * @param {'y'|'x'} config.orientation - direção do scroll (vertical ou horizontal)
  */
 export default function setScrollGradient (config = {}) {
   const { styles, orientation = 'y' } = config
-  const { color = 'var(--qas-surface)', size = '40px', gradientLevel = 3 } = styles || {}
+  const { color = 'var(--qas-content-background-color)', size = '40px', gradientLevel = 3 } = styles || {}
 
   const isVertical = orientation === 'y'
 
@@ -123,7 +123,7 @@ export default function setScrollGradient (config = {}) {
 
     /*
      * A cor fica no fundo e a transparência na máscara, assim a cor pode ser uma variável CSS
-     * (como a "--qas-surface", que muda no modo escuro) e o gradiente acompanha a troca de tema.
+     * (como a "--qas-content-background-color", que muda no modo escuro) e o gradiente acompanha a troca de tema.
      */
     const maskImage = (
       `linear-gradient(

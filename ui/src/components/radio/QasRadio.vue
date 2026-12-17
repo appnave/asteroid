@@ -122,7 +122,7 @@ const component = computed(() => {
 
       .q-radio__label,
       .q-radio__inner {
-        color: var(--qas-text-muted);
+        color: var(--qas-text-subtle);
       }
     }
   }

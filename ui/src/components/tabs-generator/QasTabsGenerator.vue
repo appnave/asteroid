@@ -217,7 +217,7 @@ function onQuerySlugChange (value) {
       }
 
       &__arrow--faded {
-        color: var(--qas-text-muted);
+        color: var(--qas-text-subtle);
         opacity: 1 !important;
       }
 

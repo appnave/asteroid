@@ -148,9 +148,9 @@ export default {
       background-color: rgba(black, 0.1);
     }
 
-    // superfície do tema escuro ("--qas-surface") com transparência para manter o efeito de blur.
+    // superfície do tema escuro ("--qas-content-background-color") com transparência para manter o efeito de blur.
     .body--dark & {
-      background-color: var(--qas-surface);
+      background-color: var(--qas-content-background-color);
 
       @supports (backdrop-filter: none) {
         background-color: rgba(21, 28, 41, 85%);

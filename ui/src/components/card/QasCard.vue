@@ -198,7 +198,7 @@ const style = computed(() => {
 
   return {
     backgroundImage: props.gradientStatusColor
-      ? `linear-gradient(270deg, ${props.gradientStatusColor} 0%, var(--qas-surface) 60%) !important`
+      ? `linear-gradient(270deg, ${props.gradientStatusColor} 0%, var(--qas-content-background-color) 60%) !important`
       : undefined,
 
     borderLeft: `4px solid ${palletColor} !important`

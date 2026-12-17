@@ -107,7 +107,7 @@
     }
 
     &:disabled {
-      background-color: var(--qas-disabled-background) !important;
+      background-color: var(--qas-disabled-background-color) !important;
       color: var(--qas-text) !important;
     }
   }
@@ -132,7 +132,7 @@
     }
 
     &:disabled {
-      color: var(--qas-text-muted) !important;
+      color: var(--qas-text-subtle) !important;
     }
   }
 
@@ -141,7 +141,7 @@
     padding: 0 !important;
 
     &:disabled {
-      color: var(--qas-text-muted) !important;
+      color: var(--qas-text-subtle) !important;
     }
 
     &-grey-10 {

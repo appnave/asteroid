@@ -172,7 +172,7 @@ export default {
     color: $grey-7;
 
     .body--dark & {
-      background: var(--qas-surface);
+      background: var(--qas-content-background-color);
       color: var(--qas-text);
     }
   }

@@ -1472,7 +1472,7 @@ function getCardsContainerProps (header) {
 
     // Não há token equivalente ao $grey-3, então só no modo escuro o espaço reservado usa a superfície elevada.
     .body--dark &::after {
-      background-color: var(--qas-surface-raised);
+      background-color: var(--qas-content-elevated-background-color);
     }
   }
 }

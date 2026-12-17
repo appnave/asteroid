@@ -43,7 +43,7 @@
 
   // tabelas do markdown (QMarkupTable)
   .q-markup-table.q-table--dark {
-    background-color: var(--qas-surface);
+    background-color: var(--qas-content-background-color);
     color: var(--qas-text);
 
     &,

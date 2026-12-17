@@ -301,7 +301,7 @@ export default {
 .qas-search-box {
   &__container {
     min-height: 48px;
-    background-color: var(--qas-surface);
+    background-color: var(--qas-content-background-color);
     border: 1px solid var(--qas-border-grey);
   }
 }

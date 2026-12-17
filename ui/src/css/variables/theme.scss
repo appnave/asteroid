@@ -6,19 +6,19 @@
  */
 :root {
   // superfícies
-  --qas-surface: #fff;
-  --qas-surface-raised: #fff;
+  --qas-content-background-color: #fff;
+  --qas-content-elevated-background-color: #fff;
 
   // textos
   --qas-text-strong: #{$grey-10};
   --qas-text: #{$grey-8};
-  --qas-text-muted: #{$grey-6};
+  --qas-text-subtle: #{$grey-6};
   --qas-text-disabled: #{$grey-4};
 
   // estados
-  --qas-disabled-background: #{$grey-4};
-  --qas-hover-background: var(--qas-background-color);
-  --qas-highlight-background: #{$light-blue-1};
+  --qas-disabled-background-color: #{$grey-4};
+  --qas-hover-background-color: var(--qas-background-color);
+  --qas-highlight-background-color: #{$light-blue-1};
 
   // primária: no claro o texto e o preenchimento usam a mesma cor da marca
   --qas-primary-text: var(--q-primary);
@@ -36,9 +36,9 @@
   --qas-magic-ai-hover: #{$deep-purple-6};
 
   // badges de cor neutra (cinza, preto e branco) no modo escuro
-  --qas-badge-neutral-background: #{$grey-4};
+  --qas-badge-neutral-background-color: #{$grey-4};
   --qas-badge-neutral-border: #{$grey-4};
-  --qas-badge-neutral-strong-background: #{$grey-10}; // cinzas escuros (grey-6 a grey-10 e preto)
+  --qas-badge-neutral-strong-background-color: #{$grey-10}; // cinzas escuros (grey-6 a grey-10 e preto)
   --qas-badge-neutral-strong-border: #{$grey-10};
   --qas-badge-neutral-strong-text: #fff;
 }
@@ -65,15 +65,15 @@ body.body--dark {
   --qas-magic-ai-gradient: linear-gradient(90deg, #0f54ae 0%, #a3124a 100%);
   --qas-background-color: #09090b;
   --qas-border-grey: #2e2e33;
-  --qas-surface: #18181b;
-  --qas-surface-raised: #222226;
+  --qas-content-background-color: #18181b;
+  --qas-content-elevated-background-color: #222226;
   --qas-text-strong: #fafafa;
   --qas-text: #d4d4d8;
-  --qas-text-muted: #adadb5;
+  --qas-text-subtle: #adadb5;
   --qas-text-disabled: #52525b;
-  --qas-highlight-background: #162740;
-  --qas-disabled-background: #2e2e33;
-  --qas-hover-background: rgba(255, 255, 255, 4%);
+  --qas-highlight-background-color: #162740;
+  --qas-disabled-background-color: #2e2e33;
+  --qas-hover-background-color: rgba(255, 255, 255, 4%);
   --qas-primary-text: #8ab4f8;
   --qas-primary-text-hover: #b4cefb;
   --qas-primary-hover: #93c5fd;
@@ -83,9 +83,9 @@ body.body--dark {
   --qas-negative-hover: #8e0000;
   --qas-magic-ai-text-gradient: linear-gradient(90deg, #8ab4f8 0%, #f48fb1 100%);
   --qas-magic-ai-hover: #bfaae0;
-  --qas-badge-neutral-background: #3f3f46;
+  --qas-badge-neutral-background-color: #3f3f46;
   --qas-badge-neutral-border: #52525b;
-  --qas-badge-neutral-strong-background: #d4d4d8;
+  --qas-badge-neutral-strong-background-color: #d4d4d8;
   --qas-badge-neutral-strong-border: #d4d4d8;
   --qas-badge-neutral-strong-text: #09090b;
 }

@@ -891,7 +891,7 @@ export default {
     &__dnd {
       align-items: center;
       background: $primary !important;
-      background: var(--qas-surface) !important;
+      background: var(--qas-content-background-color) !important;
       border-radius: $generic-border-radius !important;
       display: flex;
       flex-direction: column;

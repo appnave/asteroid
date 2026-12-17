@@ -83,7 +83,7 @@ export default {
 
   // Modo escuro: fundo com a cor do tipo em baixa opacidade sobre a superfície escura.
   .body--dark & {
-    background-color: var(--qas-surface);
+    background-color: var(--qas-content-background-color);
     border-color: var(--qas-border-grey);
 
     .doc-code,

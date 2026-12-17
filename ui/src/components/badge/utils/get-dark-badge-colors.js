@@ -14,13 +14,13 @@ const STRONG_NEUTRAL_MIN_STEP = 6
 const NEUTRAL_SATURATION = 0.12
 
 const NEUTRAL_COLORS = {
-  backgroundColor: 'var(--qas-badge-neutral-background)',
+  backgroundColor: 'var(--qas-badge-neutral-background-color)',
   boxShadow: 'inset 0 0 0 1px var(--qas-badge-neutral-border)',
   color: 'var(--qas-text-strong)'
 }
 
 const STRONG_NEUTRAL_COLORS = {
-  backgroundColor: 'var(--qas-badge-neutral-strong-background)',
+  backgroundColor: 'var(--qas-badge-neutral-strong-background-color)',
   boxShadow: 'inset 0 0 0 1px var(--qas-badge-neutral-strong-border)',
   color: 'var(--qas-badge-neutral-strong-text)'
 }

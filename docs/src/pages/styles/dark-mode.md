@@ -40,16 +40,16 @@ Os tokens ficam em `ui/src/css/variables/theme.scss`. Os valores claros ficam no
 | Token | Uso | Claro | Escuro |
 |-------|-----|-------|--------|
 | `--qas-background-color` | Fundo da página | `rgba(15, 83, 175, 0.03)` | `#09090b` |
-| `--qas-surface` | Superfícies (cards, menus, diálogos, campos) | `#ffffff` | `#18181b` |
-| `--qas-surface-raised` | Superfícies elevadas, sobre outra superfície | `#ffffff` | `#222226` |
+| `--qas-content-background-color` | Superfícies (cards, menus, diálogos, campos) | `#ffffff` | `#18181b` |
+| `--qas-content-elevated-background-color` | Superfícies elevadas, sobre outra superfície | `#ffffff` | `#222226` |
 | `--qas-border-grey` | Bordas e separadores | `#e0e0e0` (`$grey-4`) | `#2e2e33` |
 | `--qas-text-strong` | Títulos e textos de destaque | `#212121` (`$grey-10`) | `#fafafa` |
 | `--qas-text` | Texto padrão | `#424242` (`$grey-8`) | `#d4d4d8` |
-| `--qas-text-muted` | Textos secundários, legendas e placeholders | `#9e9e9e` (`$grey-6`) | `#adadb5` |
+| `--qas-text-subtle` | Textos secundários, legendas e placeholders | `#9e9e9e` (`$grey-6`) | `#adadb5` |
 | `--qas-text-disabled` | Textos desabilitados (ex.: dias fora do mês no QasDate) | `#e0e0e0` (`$grey-4`) | `#52525b` |
-| `--qas-highlight-background` | Fundo de destaque (linhas destacadas e grupos do QasTableGenerator) | `#e1f5fe` (`$light-blue-1`) | `#162740` |
-| `--qas-disabled-background` | Fundo de elementos desabilitados | `#e0e0e0` (`$grey-4`) | `#2e2e33` |
-| `--qas-hover-background` | Fundo de hover de itens | `var(--qas-background-color)` | `rgba(255, 255, 255, 4%)` |
+| `--qas-highlight-background-color` | Fundo de destaque (linhas destacadas e grupos do QasTableGenerator) | `#e1f5fe` (`$light-blue-1`) | `#162740` |
+| `--qas-disabled-background-color` | Fundo de elementos desabilitados | `#e0e0e0` (`$grey-4`) | `#2e2e33` |
+| `--qas-hover-background-color` | Fundo de hover de itens | `var(--qas-background-color)` | `rgba(255, 255, 255, 4%)` |
 | `--qas-primary-text` | Texto e ícones na cor primária | `var(--q-primary)` | `#8ab4f8` |
 | `--qas-primary-text-hover` | Hover de texto na cor primária | `var(--q-primary-contrast)` | `#b4cefb` |
 | `--qas-primary-hover` | Hover de preenchimento na cor primária | `var(--q-primary-contrast)` | `#93c5fd` |
@@ -59,9 +59,9 @@ Os tokens ficam em `ui/src/css/variables/theme.scss`. Os valores claros ficam no
 | `--qas-negative-hover` | Hover de preenchimento na cor negativa | `#f44336` (`red-6`) | `#8e0000` |
 | `--qas-magic-ai-text-gradient` | Gradiente aplicado em textos de magic AI | `var(--qas-magic-ai-gradient)` | `linear-gradient(90deg, #8ab4f8 0%, #f48fb1 100%)` |
 | `--qas-magic-ai-hover` | Hover de botões e itens de magic AI | `#673ab7` (`deep-purple-6`) | `#bfaae0` |
-| `--qas-badge-neutral-background` | Fundo de badges cinza, preto e branco | `#e0e0e0` (`$grey-4`) | `#3f3f46` |
+| `--qas-badge-neutral-background-color` | Fundo de badges cinza, preto e branco | `#e0e0e0` (`$grey-4`) | `#3f3f46` |
 | `--qas-badge-neutral-border` | Borda de badges cinza, preto e branco | `#e0e0e0` (`$grey-4`) | `#52525b` |
-| `--qas-badge-neutral-strong-background` | Fundo de badges cinza escuro e preto | `#212121` (`$grey-10`) | `#d4d4d8` |
+| `--qas-badge-neutral-strong-background-color` | Fundo de badges cinza escuro e preto | `#212121` (`$grey-10`) | `#d4d4d8` |
 | `--qas-badge-neutral-strong-border` | Borda de badges cinza escuro e preto | `#212121` (`$grey-10`) | `#d4d4d8` |
 | `--qas-badge-neutral-strong-text` | Texto de badges cinza escuro e preto | `#fff` | `#09090b` |
 
@@ -84,7 +84,7 @@ O tema escuro segue o padrão do app.nave: fundo neutro quase preto (escala zinc
 
 ```scss
 .app-customer-card {
-  background-color: var(--qas-surface);
+  background-color: var(--qas-content-background-color);
   border: 1px solid var(--qas-border-grey);
   color: var(--qas-text);
 
@@ -93,7 +93,7 @@ O tema escuro segue o padrão do app.nave: fundo neutro quase preto (escala zinc
   }
 
   &__caption {
-    color: var(--qas-text-muted);
+    color: var(--qas-text-subtle);
   }
 }
 ```
@@ -106,14 +106,14 @@ Para que as aplicações recebam o tema escuro sem alterar código, as classes d
 |--------|--------------------|
 | `text-black`, `text-dark`, `text-grey-10`, `text-grey-9` | `--qas-text-strong` |
 | `text-grey-8`, `text-grey-7` | `--qas-text` |
-| `text-grey-6`, `text-grey-5` | `--qas-text-muted` |
+| `text-grey-6`, `text-grey-5` | `--qas-text-subtle` |
 | `text-primary` | `--qas-primary-text` |
 | `text-primary-contrast` | `--qas-primary-text-hover` |
 | `text-negative` | `--qas-negative-text` |
-| `bg-white` | `--qas-surface` |
-| `bg-grey-1`, `bg-grey-2`, `bg-grey-3` | `--qas-surface-raised` |
-| `bg-grey-4` | `--qas-disabled-background` |
-| `bg-light-blue-1`, `bg-indigo-1`, `bg-blue-1` | `--qas-highlight-background` |
+| `bg-white` | `--qas-content-background-color` |
+| `bg-grey-1`, `bg-grey-2`, `bg-grey-3` | `--qas-content-elevated-background-color` |
+| `bg-grey-4` | `--qas-disabled-background-color` |
+| `bg-light-blue-1`, `bg-indigo-1`, `bg-blue-1` | `--qas-highlight-background-color` |
 
 Fora de badges, os fundos pastel de tons 2 e 3 (ex.: `bg-indigo-2`, `bg-light-blue-3`) continuam claros no modo escuro. Por isso, texto escuro sobre eles (`text-black`, `text-grey-8` a `text-grey-10`) não é remapeado e mantém o contraste.
 
@@ -122,7 +122,7 @@ Fora de badges, os fundos pastel de tons 2 e 3 (ex.: `bg-indigo-2`, `bg-light-bl
 No modo escuro o `QasBadge` converte automaticamente a cor recebida na prop `color` (ex.: `red-14`, `yellow-4`, `positive`) para uma versão escura do **mesmo matiz**, com fundo e borda escuros da mesma cor e texto em um tom claro dela, com contraste mínimo de 7:1. A saturação vem da família da cor (`indigo-1` usa a do `indigo-6`), para as cores claras da paleta não virarem cinza, e o fundo fica mais saturado quanto mais forte a cor, para tons da mesma família (`red-2` e `red-14`) continuarem diferentes. Assim um status amarelo continua amarelo, sem precisar de uma prop de cor para o modo escuro.
 
 - O texto sempre tem contraste mínimo de 7:1 com o fundo (WCAG AAA), por isso a prop `text-color` é ignorada no modo escuro.
-- Cinzas claros (`grey-1` a `grey-5`) e branco usam o cinza escuro neutro (`--qas-badge-neutral-background`, `--qas-badge-neutral-border` e `--qas-text-strong`). Cinzas escuros (`grey-6` a `grey-10`) e preto usam o cinza claro com texto escuro (`--qas-badge-neutral-strong-*`), para continuarem diferentes dos cinzas claros, como "Vendido" (`grey-10`) e "Cancelado" (`grey-4`).
+- Cinzas claros (`grey-1` a `grey-5`) e branco usam o cinza escuro neutro (`--qas-badge-neutral-background-color`, `--qas-badge-neutral-border` e `--qas-text-strong`). Cinzas escuros (`grey-6` a `grey-10`) e preto usam o cinza claro com texto escuro (`--qas-badge-neutral-strong-*`), para continuarem diferentes dos cinzas claros, como "Vendido" (`grey-10`) e "Cancelado" (`grey-4`).
 - Badges com `use-subtle` não mudam, já usam um fundo translúcido da cor.
 - Tons diferentes da mesma cor (ex.: `red-14` e `red-4`) ficam parecidos no modo escuro, então não diferencie status só pela intensidade da mesma cor.
 

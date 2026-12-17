@@ -516,7 +516,7 @@ export default {
 
       this.themeColors = {
         border: style.getPropertyValue('--qas-border-grey').trim(),
-        surface: style.getPropertyValue('--qas-surface').trim(),
+        surface: style.getPropertyValue('--qas-content-background-color').trim(),
         text: style.getPropertyValue('--qas-text').trim()
       }
     },

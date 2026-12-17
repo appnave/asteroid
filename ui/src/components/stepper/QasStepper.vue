@@ -124,7 +124,7 @@ function previous () {
     &__caption {
       @include set-typography($caption);
 
-      color: var(--qas-text-muted);
+      color: var(--qas-text-subtle);
     }
 
     &__title,
@@ -279,13 +279,13 @@ function previous () {
   &--disable {
     .q-stepper {
       &__title {
-        color: var(--qas-text-muted);
+        color: var(--qas-text-subtle);
       }
 
       &__line::after,
       &__line::before,
       &__dot {
-        background-color: var(--qas-text-muted) !important;
+        background-color: var(--qas-text-subtle) !important;
       }
     }
   }
