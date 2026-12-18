@@ -28,6 +28,7 @@ asteroid/
 ├── ai-context/          # Contextos para agentes de IA
 ├── CHANGELOG.md         # Changelog unificado (formato Keep a Changelog, pt-BR)
 ├── vitest.config.ts     # Configuração de testes unitários
+├── vitest.ci.config.ts  # Testes do CI: recursos sempre + componentes de test/ci-tests.js
 └── package.json         # Root — scripts de setup, lint e build
 ```
 

@@ -44,7 +44,7 @@ Este _pull request_ introduz algum _breaking change_?
 - [ ] Foi testado manualmente no ambiente de desenvolvimento (`/docs` se v3, v4 ou `ui/dev` se v2);
 - [ ] Foi constatado que esta modificação não gerou erros ou alertas no Console;
 - [ ] Foi verificado se o código segue os padrões de escrita e validado com o ESLint;
-- [ ] Foi escrito teste automatizado;
+- [ ] Foi escrito teste automatizado (se for um componente que entra no critério de `test/ci-tests.js`, adicionado na lista para rodar no CI);
 - [ ] Foi atualizada e testada a documentação;
 - [ ] Foi atualizado o _changelog_ seguindo o padrão "Keep a Changelog";
 - [ ] Fiz meu próprio _code review_ antes de abrir este _pull request_.

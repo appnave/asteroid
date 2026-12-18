@@ -8,6 +8,7 @@
   "scripts": {
     "test": "vitest",
     "run:test": "vitest run",
+    "run:test:ci": "vitest run --config vitest.ci.config.ts",
     "build": "node ./build/build.js",
     "build:docs": "cd docs && npm i && npm run build && cd ..",
     "lint": "npm run lint:scripts",
