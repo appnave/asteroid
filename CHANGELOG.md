@@ -16,7 +16,7 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 
 ## Não publicado
 ### Modificado
-- CI (GitHub Actions): os testes agora rodam somente se estiverem listados em `test/ci-tests.js`. Todo componente novo continua tendo teste, mas apenas os importantes entram no CI. Adicionado o script `npm run run:test:ci` para rodar localmente os mesmos testes do CI. <!-- N/A -->
+- CI (GitHub Actions): os testes agora rodam somente se estiverem listados em `test/ci-tests.js`. Todo componente novo continua tendo teste, mas apenas os importantes entram no CI. Adicionado o script `npm run run:test:ci` para rodar localmente os mesmos testes do CI.
 
 ## [4.0.0-beta.5] - 14-12-2026
 ### BREAKING CHANGES
