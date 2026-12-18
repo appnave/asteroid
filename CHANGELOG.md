@@ -16,7 +16,7 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 
 ## Não publicado
 ### Modificado
-- CI (GitHub Actions): os testes agora rodam somente se estiverem listados em `test/ci-tests.js`. Todo componente novo continua tendo teste, mas apenas os importantes entram no CI. Adicionado o script `npm run run:test:ci` para rodar localmente os mesmos testes do CI.
+- CI (GitHub Actions): os testes de componente agora rodam somente se estiverem listados em `test/ci-tests.js`, que tem os componentes mais usados nos produtos, os que servem de base para outros componentes e os campos do `QasField`. Os testes de helpers, composables, mixins, plugins e app-extension continuam rodando sempre. Adicionado o script `npm run run:test:ci` para rodar localmente os mesmos testes do CI.
 
 ## [4.0.0-beta.5] - 14-12-2026
 ### BREAKING CHANGES
