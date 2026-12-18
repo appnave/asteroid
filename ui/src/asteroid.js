@@ -52,6 +52,7 @@ export const QasGalleryCard = defineAsyncComponent(() => import('./components/ga
 export const QasGrabbable = defineAsyncComponent(() => import('./components/grabbable/QasGrabbable.vue'))
 export const QasGridGenerator = defineAsyncComponent(() => import('./components/grid-generator/QasGridGenerator.vue'))
 export const QasGridItem = defineAsyncComponent(() => import('./components/grid-item/QasGridItem.vue'))
+export const QasHtmlViewer = defineAsyncComponent(() => import('./components/html-viewer/QasHtmlViewer.vue'))
 export const QasHeader = defineAsyncComponent(() => import('./components/header/QasHeader.vue'))
 export const QasInfiniteScroll = defineAsyncComponent(() => import('./components/infinite-scroll/QasInfiniteScroll.vue'))
 export const QasInput = defineAsyncComponent(() => import('./components/input/QasInput.vue'))

@@ -210,6 +210,10 @@ export default [
         path: '/components/header'
       },
       {
+        name: 'HtmlViewer',
+        path: '/components/html-viewer'
+      },
+      {
         name: 'InfiniteScroll',
         path: '/components/infinite-scroll'
       },
