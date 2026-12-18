@@ -14,6 +14,10 @@ Podemos ter pequenas breaking changes sem alterar o `major` version, apesar de s
 Devemos adicionar o comentário `<!-- N/A -->` (Não adicionar), para que não precise adicionar um item do changelog ao lançar uma nova versão stable.
 Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicionados. Caso adicionado na linha, será considerado apenas ela.
 
+## Não publicado
+### Modificado
+- CI (GitHub Actions): os testes de componente agora rodam somente se estiverem listados em `test/ci-tests.js`, que tem os componentes mais usados nos produtos, os que servem de base para outros componentes, os campos do `QasField` e as views. Os testes de helpers, composables, mixins, plugins e app-extension continuam rodando sempre. Adicionado o script `npm run run:test:ci` para rodar localmente os mesmos testes do CI.
+
 ## [4.0.0-beta.5] - 14-12-2026
 ### BREAKING CHANGES
 - `QasDialog`: com `use-form`, o evento `validate` agora emite um boolean no lugar de uma Promise. Se o seu código usa `.then()` no valor recebido pelo `@validate`, troque para usar o boolean direto.
