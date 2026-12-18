@@ -300,7 +300,7 @@ debug('fetching entity %s', this.entity)
 - **Framework:** Vitest + jsdom + @vue/test-utils
 - **Localização:** Testes inline nos helpers e testes em arquivos separados
 - **Coverage:** Foco atual em helpers e componentes simples
-- **Todo componente novo tem teste**, mas **só os testes de componente listados em `test/ci-tests.js` rodam no CI** (GitHub Actions). A lista tem os componentes mais usados nos produtos (vendas, crm, hub, cadastros), os que servem de base para outros componentes e os campos renderizados pelo `QasField`; o critério está no comentário do arquivo. Ao criar um componente que se encaixe nesse critério, adicione o caminho do teste na lista; os demais rodam só localmente.
+- **Todo componente novo tem teste**, mas **só os testes de componente listados em `test/ci-tests.js` rodam no CI** (GitHub Actions). A lista tem os componentes mais usados nos produtos (vendas, crm, hub, cadastros), os que servem de base para outros componentes, os campos renderizados pelo `QasField` e as views (`QasFormView`, `QasListView`, `QasSingleView`, `QasStepperFormView`); o critério está no comentário do arquivo. Ao criar um componente que se encaixe nesse critério, adicione o caminho do teste na lista; os demais rodam só localmente.
 - **Os demais recursos (helpers, composables, mixins, plugins, app-extension) sempre têm teste e sempre rodam no CI**, sem precisar listar.
 - **Scripts:** `npm run run:test` roda todos os testes; `npm run run:test:ci` roda os testes do CI (mesmo comando do CI, que também falha se a lista tiver um arquivo inexistente).
 

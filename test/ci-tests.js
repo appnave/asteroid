@@ -9,7 +9,8 @@
  * nave-vendas, nave-crm, nave-hub e nave-cadastros):
  * - usados diretamente em pelo menos 3 dos 4 produtos e em 20 arquivos ou mais;
  * - usados como base por 5 ou mais componentes do próprio asteroid;
- * - campos renderizados pelo QasField (formulários montados a partir dos fields da API).
+ * - campos renderizados pelo QasField (formulários montados a partir dos fields da API);
+ * - views (QasFormView, QasListView, QasSingleView, QasStepperFormView), que são a base das telas dos produtos.
  *
  * Para incluir um componente, adicione o caminho do teste (a partir da raiz do projeto) no grupo correspondente.
  * Os testes que não estão na lista continuam rodando localmente com `npm run test` / `npm run run:test`.
@@ -17,6 +18,12 @@
  * Para rodar localmente apenas os testes do CI: `npm run run:test:ci`.
  */
 export default [
+  // views
+  'ui/src/components/form-view/QasFormView.test.js',
+  'ui/src/components/list-view/QasListView.test.js',
+  'ui/src/components/single-view/QasSingleView.test.js',
+  'ui/src/components/stepper-form-view/QasStepperFormView.test.js',
+
   // usados nos produtos
   'ui/src/components/actions-menu/QasActionsMenu.test.js',
   'ui/src/components/alert/QasAlert.test.js',
@@ -28,14 +35,11 @@ export default [
   'ui/src/components/field/QasField.test.js',
   'ui/src/components/filters/QasFilters.test.js',
   'ui/src/components/form-generator/QasFormGenerator.test.js',
-  'ui/src/components/form-view/QasFormView.test.js',
   'ui/src/components/grid-generator/QasGridGenerator.test.js',
   'ui/src/components/header/QasHeader.test.js',
   'ui/src/components/label/QasLabel.test.js',
-  'ui/src/components/list-view/QasListView.test.js',
   'ui/src/components/nested-fields/QasNestedFields.test.js',
   'ui/src/components/page-header/QasPageHeader.test.js',
-  'ui/src/components/single-view/QasSingleView.test.js',
   'ui/src/components/table-generator/QasTableGenerator.test.js',
   'ui/src/components/tabs-generator/QasTabsGenerator.test.js',
   'ui/src/components/text-truncate/QasTextTruncate.test.js',
