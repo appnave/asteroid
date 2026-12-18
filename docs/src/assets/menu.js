@@ -178,6 +178,10 @@ export default [
         path: '/components/filters'
       },
       {
+        name: 'FormattedText',
+        path: '/components/formatted-text'
+      },
+      {
         name: 'FormGenerator',
         path: '/components/form-generator'
       },

@@ -1,0 +1,22 @@
+type: component
+
+meta:
+  desc: Exibe um HTML recebido (por exemplo, vindo da API) de forma segura e seguindo o Design System. Remove scripts, eventos, estilos inline e classes, e aplica a tipografia, cores e espaçamentos do DS em títulos, parágrafos, listas, links, códigos e tabelas.
+
+props:
+  color:
+    desc: Cor do texto.
+    type: String
+    default: grey-8
+
+  html:
+    desc: HTML a ser exibido. É sanitizado antes de ser renderizado.
+    type: String
+    default: "''"
+    examples: ["'<h4>Título</h4><p>Descrição</p>'"]
+
+  typography:
+    desc: Tipografia do texto base (parágrafos, listas, tabelas). Os títulos usam tipografias próprias do DS.
+    type: String
+    default: body2
+    examples: ["'body1'", "'body2'"]
