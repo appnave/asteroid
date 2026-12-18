@@ -300,6 +300,8 @@ debug('fetching entity %s', this.entity)
 - **Framework:** Vitest + jsdom + @vue/test-utils
 - **Localização:** Testes inline nos helpers e testes em arquivos separados
 - **Coverage:** Foco atual em helpers e componentes simples
+- **Todo componente novo tem teste**, mas **só os testes listados em `test/ci-tests.js` rodam no CI** (GitHub Actions). Ao criar um teste importante (fluxos críticos, segurança, helpers usados em muitos lugares), adicione o caminho do arquivo nessa lista; os demais rodam só localmente.
+- **Scripts:** `npm run run:test` roda todos os testes; `npm run run:test:ci` roda só os da lista (mesmo comando do CI, que também falha se a lista tiver um arquivo inexistente).
 
 ## Git Flow
 

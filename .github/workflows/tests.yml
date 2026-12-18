@@ -42,5 +42,6 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # roda só os testes listados em test/ci-tests.js
       - name: Testes
-        run: npm run run:test
+        run: npm run run:test:ci
