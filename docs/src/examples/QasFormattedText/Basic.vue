@@ -1,7 +1,7 @@
 <template>
   <div class="container q-py-lg">
     <qas-box>
-      <qas-html-viewer :html="html" />
+      <qas-formatted-text :html="html" />
     </qas-box>
   </div>
 </template>

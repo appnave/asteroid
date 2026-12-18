@@ -8,7 +8,7 @@ import getNormalizedHtml from './helpers/get-normalized-html.js'
 
 import { computed } from 'vue'
 
-defineOptions({ name: 'QasHtmlViewer' })
+defineOptions({ name: 'QasFormattedText' })
 
 const props = defineProps({
   color: {
@@ -29,7 +29,7 @@ const props = defineProps({
 
 // computeds
 const classes = computed(() => {
-  return ['qas-html-viewer', `text-${props.color}`, `text-${props.typography}`]
+  return ['qas-formatted-text', `text-${props.color}`, `text-${props.typography}`]
 })
 
 const normalizedHtml = computed(() => {
@@ -38,7 +38,7 @@ const normalizedHtml = computed(() => {
 </script>
 
 <style lang="scss">
-.qas-html-viewer {
+.qas-formatted-text {
   overflow-wrap: anywhere;
 
   // remove as margens padrão do navegador/Quasar, o espaçamento entre blocos é definido abaixo

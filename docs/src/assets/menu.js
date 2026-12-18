@@ -178,6 +178,10 @@ export default [
         path: '/components/filters'
       },
       {
+        name: 'FormattedText',
+        path: '/components/formatted-text'
+      },
+      {
         name: 'FormGenerator',
         path: '/components/form-generator'
       },
@@ -208,10 +212,6 @@ export default [
       {
         name: 'Header',
         path: '/components/header'
-      },
-      {
-        name: 'HtmlViewer',
-        path: '/components/html-viewer'
       },
       {
         name: 'InfiniteScroll',

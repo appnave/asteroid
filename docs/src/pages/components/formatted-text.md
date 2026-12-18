@@ -1,10 +1,10 @@
 ---
-title: QasHtmlViewer
+title: QasFormattedText
 ---
 
 Componente para exibir HTML recebido da API (descrições, instruções, conteúdos de configuração) seguindo o Design System, no lugar de uma `div` com `v-html`.
 
-<doc-api file="html-viewer/QasHtmlViewer" name="QasHtmlViewer" />
+<doc-api file="formatted-text/QasFormattedText" name="QasFormattedText" />
 
 :::info
 Antes de renderizar, o HTML é sanitizado: tags como `script`, `style` e `iframe` são removidas com o conteúdo, tags desconhecidas são removidas mantendo o texto, e atributos `style`, `class`, `id`, eventos (`onclick`…) e URLs inseguras (`javascript:`) são descartados. Links externos abrem em uma nova aba.
@@ -25,6 +25,6 @@ Títulos, links, negritos, códigos, citações e tabelas recebem as classes uti
 
 ## Uso
 
-<doc-example file="QasHtmlViewer/Basic" title="Básico" />
+<doc-example file="QasFormattedText/Basic" title="Básico" />
 
-<doc-example file="QasHtmlViewer/Sanitize" title="Sanitização" />
+<doc-example file="QasFormattedText/Sanitize" title="Sanitização" />

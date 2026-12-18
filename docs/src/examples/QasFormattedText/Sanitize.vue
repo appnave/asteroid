@@ -5,7 +5,7 @@
         <div class="q-mb-sm text-grey-10 text-subtitle2">HTML recebido</div>
 
         <qas-box>
-          <qas-html-viewer :html="sourceHtml" typography="caption" />
+          <qas-formatted-text :html="sourceHtml" typography="caption" />
         </qas-box>
       </div>
 
@@ -13,7 +13,7 @@
         <div class="q-mb-sm text-grey-10 text-subtitle2">Resultado</div>
 
         <qas-box>
-          <qas-html-viewer :html="html" />
+          <qas-formatted-text :html="html" />
         </qas-box>
       </div>
     </div>
