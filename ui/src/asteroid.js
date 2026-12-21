@@ -45,6 +45,7 @@ export const QasErrorMessage = defineAsyncComponent(() => import('./components/e
 export const QasExpansionItem = defineAsyncComponent(() => import('./components/expansion-item/QasExpansionItem.vue'))
 export const QasField = defineAsyncComponent(() => import('./components/field/QasField.vue'))
 export const QasFilters = defineAsyncComponent(() => import('./components/filters/QasFilters.vue'))
+export const QasFormattedText = defineAsyncComponent(() => import('./components/formatted-text/QasFormattedText.vue'))
 export const QasFormGenerator = defineAsyncComponent(() => import('./components/form-generator/QasFormGenerator.vue'))
 export const QasFormView = defineAsyncComponent(() => import('./components/form-view/QasFormView.vue'))
 export const QasGallery = defineAsyncComponent(() => import('./components/gallery/QasGallery.vue'))
