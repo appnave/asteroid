@@ -14,7 +14,7 @@ Podemos ter pequenas breaking changes sem alterar o `major` version, apesar de s
 Devemos adicionar o comentário `<!-- N/A -->` (Não adicionar), para que não precise adicionar um item do changelog ao lançar uma nova versão stable.
 Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicionados. Caso adicionado na linha, será considerado apenas ela.
 
-## Não publicado
+## [4.0.0-beta.6] - 21-12-2026
 ### Adicionado
 - `QasFormattedText`: novo componente para exibir HTML vindo da API (ex: descrições e instruções de configuração) seguindo o Design System. O HTML é sanitizado (remove scripts, estilos inline, eventos e URLs inseguras) e recebe as classes de tipografia, cores e espaçamento do DS.
 
@@ -138,3 +138,4 @@ Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicio
 [4.0.0-beta.3]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.2...v4.0.0-beta.3?expand=1
 [4.0.0-beta.4]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.4-alpha.1...v4.0.0-beta.4?expand=1
 [4.0.0-beta.5]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.5-alpha.3...v4.0.0-beta.5?expand=1
+[4.0.0-beta.6]: https://github.com/bildvitta/asteroid/compare/v4.0.0-beta.6-alpha.4...v4.0.0-beta.6?expand=1
