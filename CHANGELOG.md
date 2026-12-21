@@ -15,6 +15,9 @@ Devemos adicionar o comentário `<!-- N/A -->` (Não adicionar), para que não p
 Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicionados. Caso adicionado na linha, será considerado apenas ela.
 
 ## Não publicado
+### Adicionado
+- `QasFormattedText`: novo componente para exibir HTML vindo da API (ex: descrições e instruções de configuração) seguindo o Design System. O HTML é sanitizado (remove scripts, estilos inline, eventos e URLs inseguras) e recebe as classes de tipografia, cores e espaçamento do DS.
+
 ### Modificado
 - CI (GitHub Actions): os testes de componente agora rodam somente se estiverem listados em `test/ci-tests.js`, que tem os componentes mais usados nos produtos, os que servem de base para outros componentes, os campos do `QasField` e as views. Os testes de helpers, composables, mixins, plugins e app-extension continuam rodando sempre. Adicionado o script `npm run run:test:ci` para rodar localmente os mesmos testes do CI.
 

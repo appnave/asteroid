@@ -48,6 +48,5 @@ const html = `
 {{/each}}</code></pre>
 <p>Insira a tag no ponto do template em que as assinaturas devem aparecer.</p>
 </div>
-tem menu de contexto
 `
 </script>

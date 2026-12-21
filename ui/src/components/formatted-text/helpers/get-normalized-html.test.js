@@ -60,6 +60,12 @@ describe('getNormalizedHtml', () => {
     expect(link.hasAttribute('href')).toBe(false)
   })
 
+  it('remove URLs relativas ao protocolo (//dominio.com) dos links', () => {
+    const link = parse('<a href="//dominio.com">x</a>').querySelector('a')
+
+    expect(link.hasAttribute('href')).toBe(false)
+  })
+
   it('abre links externos em uma nova aba', () => {
     const link = parse('<a href="https://nave.com.br">x</a>').querySelector('a')
 

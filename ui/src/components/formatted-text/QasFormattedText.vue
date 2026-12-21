@@ -83,7 +83,7 @@ const normalizedHtml = computed(() => {
 
   hr {
     border: 0;
-    border-top: 1px solid var(--qas-border-grey);
+    border-top: 1px solid $border-grey;
   }
 
   img {
@@ -100,7 +100,7 @@ const normalizedHtml = computed(() => {
 
   td,
   th {
-    border-bottom: 1px solid var(--qas-border-grey);
+    border-bottom: 1px solid $border-grey;
     padding: var(--qas-spacing-sm);
   }
 }

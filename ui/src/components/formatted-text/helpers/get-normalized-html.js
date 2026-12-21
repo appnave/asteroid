@@ -89,7 +89,7 @@ const tagClassesMap = {
 }
 
 const urlAttributesList = ['href', 'src']
-const safeUrlRegex = /^(https?:|mailto:|tel:|\/|#)/i
+const safeUrlRegex = /^(https?:|mailto:|tel:|\/(?!\/)|#)/i
 const externalUrlRegex = /^https?:/i
 
 /**
