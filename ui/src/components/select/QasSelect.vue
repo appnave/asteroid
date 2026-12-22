@@ -362,6 +362,16 @@ export default {
       this.togglePopupContentClass(value)
     },
 
+    /**
+     * Após uma busca, as opções continuam filtradas mesmo com o popup fechado. Se o valor for alterado por fora
+     * (ex: query da rota) para uma opção que não está na busca, seria exibido o value no lugar do label.
+     */
+    modelValue () {
+      if (this.isPopupContentOpen || !this.hasFuse) return
+
+      this.mx_filteredOptions = this.options
+    },
+
     required () {
       if (!this.canSetDefaultOption) return
 

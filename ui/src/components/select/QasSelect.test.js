@@ -145,6 +145,25 @@ describe('QasSelect', () => {
       expect(options).toHaveLength(fruits.length)
     })
 
+    it('exibe o label quando o valor muda por fora depois de uma busca', async () => {
+      const { wrapper } = await mountSelect({ props: { options: fruits, modelValue: 'morango' } })
+
+      await typeSearch(wrapper, 'morango')
+      await wrapper.setProps({ modelValue: 'banana' })
+
+      expect(getQSelect(wrapper).text()).toContain('Banana')
+    })
+
+    it('mantém a busca ao selecionar com o popup aberto', async () => {
+      const { wrapper } = await mountSelect({ props: { options: fruits, multiple: true, modelValue: [] } })
+
+      getQSelect(wrapper).vm.$emit('popupShow')
+      const options = await typeSearch(wrapper, 'morango')
+      await wrapper.setProps({ modelValue: ['morango'] })
+
+      expect(getQSelect(wrapper).props('options')).toEqual(options)
+    })
+
     it('usa o ícone da prop "icon" no lugar do de pesquisa', async () => {
       const { wrapper } = await mountSelect({ props: { icon: 'sym_r_person' } })
 

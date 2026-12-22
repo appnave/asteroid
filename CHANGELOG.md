@@ -14,6 +14,10 @@ Podemos ter pequenas breaking changes sem alterar o `major` version, apesar de s
 Devemos adicionar o comentário `<!-- N/A -->` (Não adicionar), para que não precise adicionar um item do changelog ao lançar uma nova versão stable.
 Caso adicionado no escopo inicial, todos os conteúdos abaixo não serão adicionados. Caso adicionado na linha, será considerado apenas ela.
 
+## Não publicado
+### Corrigido
+- `QasSelect`: Corrigido o texto exibido, que mostrava o `value` (ex: uuid) no lugar do `label` quando o valor era alterado por fora depois de uma busca nas opções.
+
 ## [4.0.0-beta.6] - 21-12-2026
 ### Adicionado
 - `QasFormattedText`: novo componente para exibir HTML vindo da API (ex: descrições e instruções de configuração) seguindo o Design System. O HTML é sanitizado (remove scripts, estilos inline, eventos e URLs inseguras) e recebe as classes de tipografia, cores e espaçamento do DS.
