@@ -6,10 +6,11 @@
 import QasSelect from '../select/QasSelect.vue'
 
 import useDefaultFilters from '../../composables/use-default-filters'
+import useOverlayNavigation from '../../composables/use-overlay-navigation'
 
 import { extend } from 'quasar'
 import { watch, ref, nextTick } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
+import { useRouter } from 'vue-router'
 
 defineOptions({ name: 'QasSelectFilter' })
 
@@ -39,14 +40,20 @@ const model = defineModel({ type: [String, Array], default: '' })
 
 // composables
 const router = useRouter()
-const route = useRoute()
+
+/**
+ * Utiliza a rota da própria tela, mesmo com um overlay aberto por cima, pois a rota do overlay não tem o filtro
+ * na query e limparia o valor selecionado.
+ */
+const { route } = useOverlayNavigation()
+
 const { setFilterQuery, triggerDefaultFiltersChange, filterQuery } = useDefaultFilters()
 
 // refs
 const internalModel = ref(getDefaultInternalFilters())
 
 // watch
-watch(() => route.query[props.name], onQueryChange, { immediate: true })
+watch(() => route.value.query[props.name], onQueryChange, { immediate: true })
 
 // functions
 /**
@@ -54,7 +61,7 @@ watch(() => route.query[props.name], onQueryChange, { immediate: true })
  * seja atualizado com o novo valor, pois cai no watch que atualiza o model interno e externo.
  */
 function onUpdateModel (value) {
-  const { ...query } = route.query
+  const { ...query } = route.value.query
 
   router.push({ query: { ...query, [props.name]: value } })
 }
@@ -70,7 +77,7 @@ function setModels (value) {
 }
 
 function getDefaultInternalFilters () {
-  return getNormalizedQuery(route.query[props.name]) || model.value
+  return getNormalizedQuery(route.value.query[props.name]) || model.value
 }
 
 /**

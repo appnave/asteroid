@@ -64,6 +64,25 @@ describe('QasSelectFilter', () => {
     expect(useDefaultFilters().filterQuery.value.company).toBe('b')
   })
 
+  it('mantém o valor selecionado ao abrir um overlay por cima da tela', async () => {
+    const { wrapper, router } = await mountSelectFilter({
+      route: '/?company=b',
+      routes: [
+        {
+          path: '/customer',
+          component: { template: '<div />' },
+          meta: { backgroundRoute: { query: { company: 'b' } } }
+        }
+      ]
+    })
+
+    await router.push('/customer?overlay=true')
+    await flushPromises()
+
+    expect(getSelect(wrapper).props('modelValue')).toBe('b')
+    expect(useDefaultFilters().filterQuery.value.company).toBe('b')
+  })
+
   it('avisa quem escuta a mudança de filtros padrão, só quando muda', async () => {
     const callback = vi.fn()
     const { onDefaultFiltersChange, removeOnDefaultFiltersChange } = useDefaultFilters()
