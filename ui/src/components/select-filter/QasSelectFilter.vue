@@ -41,10 +41,7 @@ const model = defineModel({ type: [String, Array], default: '' })
 // composables
 const router = useRouter()
 
-/**
- * Utiliza a rota da própria tela, mesmo com um overlay aberto por cima, pois a rota do overlay não tem o filtro
- * na query e limparia o valor selecionado. A query fica indefinida quando o overlay não informa a tela de trás.
- */
+// Rota da própria tela, mesmo com um overlay aberto por cima.
 const { route } = useOverlayNavigation()
 
 const { setFilterQuery, triggerDefaultFiltersChange, filterQuery } = useDefaultFilters()
