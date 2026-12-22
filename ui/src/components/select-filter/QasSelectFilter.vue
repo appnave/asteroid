@@ -43,7 +43,7 @@ const router = useRouter()
 
 /**
  * Utiliza a rota da própria tela, mesmo com um overlay aberto por cima, pois a rota do overlay não tem o filtro
- * na query e limparia o valor selecionado.
+ * na query e limparia o valor selecionado. A query fica indefinida quando o overlay não informa a tela de trás.
  */
 const { route } = useOverlayNavigation()
 
@@ -53,7 +53,7 @@ const { setFilterQuery, triggerDefaultFiltersChange, filterQuery } = useDefaultF
 const internalModel = ref(getDefaultInternalFilters())
 
 // watch
-watch(() => route.value.query[props.name], onQueryChange, { immediate: true })
+watch(() => route.value.query?.[props.name], onQueryChange, { immediate: true })
 
 // functions
 /**
@@ -77,7 +77,7 @@ function setModels (value) {
 }
 
 function getDefaultInternalFilters () {
-  return getNormalizedQuery(route.value.query[props.name]) || model.value
+  return getNormalizedQuery(route.value.query?.[props.name]) || model.value
 }
 
 /**

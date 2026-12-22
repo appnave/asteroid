@@ -83,6 +83,18 @@ describe('QasSelectFilter', () => {
     expect(useDefaultFilters().filterQuery.value.company).toBe('b')
   })
 
+  it('não gera erro quando o overlay não informa a rota da tela de trás', async () => {
+    const { router } = await mountSelectFilter({
+      route: '/?company=b',
+      routes: [{ path: '/customer', component: { template: '<div />' } }]
+    })
+
+    await router.push('/customer?overlay=true')
+    await flushPromises()
+
+    expect(useDefaultFilters().filterQuery.value.company).toBeUndefined()
+  })
+
   it('avisa quem escuta a mudança de filtros padrão, só quando muda', async () => {
     const callback = vi.fn()
     const { onDefaultFiltersChange, removeOnDefaultFiltersChange } = useDefaultFilters()
