@@ -96,10 +96,17 @@ describe('QasNumericInput', () => {
       expect(wrapper.find('.q-field__label').text()).toBe('Valor')
     })
 
-    it('com erro, a dica fica com a cor de erro', async () => {
-      const wrapper = await mountNumericInput({ props: { label: 'Valor', tip: 'Valor em reais' }, attrs: { error: true } })
+    // "" é o valor recebido ao usar somente `error` no template
+    it.each([[true], ['']])('com erro (%j), a dica fica com a cor de erro', async error => {
+      const wrapper = await mountNumericInput({ props: { label: 'Valor', tip: 'Valor em reais' }, attrs: { error } })
 
       expect(wrapper.findComponent(QasTip).props('color')).toBe('negative')
+    })
+
+    it('sem erro, a dica mantém a cor padrão', async () => {
+      const wrapper = await mountNumericInput({ props: { label: 'Valor', tip: 'Valor em reais' }, attrs: { error: false } })
+
+      expect(wrapper.findComponent(QasTip).props('color')).toBe('grey-8')
     })
   })
 

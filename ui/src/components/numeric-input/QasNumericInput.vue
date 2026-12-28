@@ -150,11 +150,16 @@ export default {
       return placeholder || getPlaceholder(this.mode)
     },
 
+    // O "error" não é uma prop deste componente, então ao usar somente `error` no template o valor recebido é "".
+    hasError () {
+      return this.$attrs.error === '' || !!this.$attrs.error
+    },
+
     tipProps () {
       return {
         text: this.tip,
 
-        ...(this.$attrs.error && { color: 'negative' })
+        ...(this.hasError && { color: 'negative' })
       }
     }
   },
