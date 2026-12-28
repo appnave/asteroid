@@ -26,3 +26,9 @@ Utilize a propriedade `use-negative` com o valor `true` para permitir valores ne
 :::
 
 <doc-example file="QasNumericInput/Negative" title="Valores negativos" />
+
+:::tip
+Utilize a propriedade `tip` para exibir uma dica ao lado da label.
+:::
+
+<doc-example file="QasNumericInput/WithTip" title="Com dica" />

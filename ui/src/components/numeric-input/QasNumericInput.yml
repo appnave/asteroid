@@ -53,6 +53,11 @@ props:
     default: false
     type: Boolean
 
+  tip:
+    desc: Texto exibido no tip ao lado da label.
+    default: ''
+    type: String
+
   use-negative:
     desc: Controla se pode ou não números negativos.
     default: false
