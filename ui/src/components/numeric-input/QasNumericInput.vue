@@ -11,10 +11,22 @@
     <template v-if="iconRight" #append>
       <q-icon :name="iconRight" size="xs" />
     </template>
+
+    <template v-if="tip" #label>
+      <div class="items-center no-wrap q-gutter-x-xs row">
+        <div>
+          {{ formattedLabel }}
+        </div>
+
+        <qas-tip v-bind="tipProps" />
+      </div>
+    </template>
   </q-field>
 </template>
 
 <script>
+import QasTip from '../tip/QasTip.vue'
+
 import AutoNumeric from 'autonumeric'
 import { getRequiredLabel, getPlaceholder } from '../../helpers'
 
@@ -27,6 +39,10 @@ const defaultModes = {
 
 export default {
   name: 'QasNumericInput',
+
+  components: {
+    QasTip
+  },
 
   props: {
     autonumericOptions: {
@@ -89,6 +105,11 @@ export default {
     iconRight: {
       type: String,
       default: ''
+    },
+
+    tip: {
+      type: String,
+      default: ''
     }
   },
 
@@ -127,6 +148,14 @@ export default {
       const { placeholder } = this.$attrs
 
       return placeholder || getPlaceholder(this.mode)
+    },
+
+    tipProps () {
+      return {
+        text: this.tip,
+
+        ...(this.$attrs.error && { color: 'negative' })
+      }
     }
   },
 

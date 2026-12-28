@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 
 import QasNumericInput from './QasNumericInput.vue'
+import QasTip from '../tip/QasTip.vue'
 
 import { mountQas } from '../../../../test/utils/mount-qas.js'
 
@@ -77,6 +78,28 @@ describe('QasNumericInput', () => {
       await blur(wrapper)
 
       expect(wrapper.emitted('update:modelValue').at(-1)).toEqual([0])
+    })
+  })
+
+  describe('tip', () => {
+    it('com "tip", exibe a dica ao lado do label', async () => {
+      const wrapper = await mountNumericInput({ props: { label: 'Valor', required: true, tip: 'Valor em reais' } })
+
+      expect(wrapper.findComponent(QasTip).props('text')).toBe('Valor em reais')
+      expect(wrapper.find('.q-field__label').text()).toContain('Valor*')
+    })
+
+    it('sem "tip", exibe somente o label', async () => {
+      const wrapper = await mountNumericInput({ props: { label: 'Valor' } })
+
+      expect(wrapper.findComponent(QasTip).exists()).toBe(false)
+      expect(wrapper.find('.q-field__label').text()).toBe('Valor')
+    })
+
+    it('com erro, a dica fica com a cor de erro', async () => {
+      const wrapper = await mountNumericInput({ props: { label: 'Valor', tip: 'Valor em reais' }, attrs: { error: true } })
+
+      expect(wrapper.findComponent(QasTip).props('color')).toBe('negative')
     })
   })
 
